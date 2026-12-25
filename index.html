@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ستاسو د اعلاناتو، کارموندنې او خدماتو مرکز</title>
+    <title>Afghan Rahimy Ads | د اعلاناتو، کارموندنې او خدماتو مرکز</title>
     <style>
         :root {
             --primary: #2563eb;
@@ -42,7 +42,7 @@
         }
 
         .logo {
-            font-size: 1.5rem;
+            font-size: 1.45rem;
             font-weight: 700;
             color: #60a5fa;
         }
@@ -209,13 +209,20 @@
         }
 
         .ad-img {
-            height: 150px;
+            height: 185px;
             background: #334155;
             display: flex;
             align-items: center;
             justify-content: center;
             font-size: 3.5rem;
             position: relative;
+            overflow: hidden;
+        }
+
+        .ad-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
         }
 
         .ad-badge {
@@ -227,6 +234,7 @@
             border-radius: 6px;
             font-size: 0.8rem;
             color: #60a5fa;
+            z-index: 2;
         }
 
         .vip-badge {
@@ -239,6 +247,7 @@
             padding: 3px 10px;
             border-radius: 6px;
             font-size: 0.8rem;
+            z-index: 2;
         }
 
         .ad-body {
@@ -264,7 +273,7 @@
             background: var(--whatsapp);
             color: #0f172a;
             text-decoration: none;
-            padding: 0.6rem;
+            padding: 0.65rem;
             border-radius: 8px;
             font-weight: bold;
         }
@@ -304,24 +313,25 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background: rgba(0, 0, 0, 0.75);
+            background: rgba(0, 0, 0, 0.8);
             z-index: 200;
             justify-content: center;
             align-items: center;
             padding: 1rem;
+            overflow-y: auto;
         }
 
         .modal-content {
             background: var(--card-bg);
-            padding: 1.8rem;
+            padding: 1.6rem;
             border-radius: 14px;
             width: 100%;
-            max-width: 450px;
+            max-width: 460px;
             border: 1px solid #475569;
         }
 
         .form-group {
-            margin-bottom: 1rem;
+            margin-bottom: 0.85rem;
         }
 
         .form-group label {
@@ -332,7 +342,7 @@
 
         .form-group input, .form-group select {
             width: 100%;
-            padding: 0.7rem;
+            padding: 0.65rem;
             border-radius: 8px;
             border: 1px solid #475569;
             background: var(--dark);
@@ -342,7 +352,7 @@
         .modal-actions {
             display: flex;
             gap: 10px;
-            margin-top: 1.5rem;
+            margin-top: 1.2rem;
         }
 
         .btn-cancel {
@@ -355,6 +365,13 @@
             flex: 1;
         }
 
+        .loading-text {
+            text-align: center;
+            color: #60a5fa;
+            padding: 2rem;
+            font-size: 1.1rem;
+        }
+
         footer {
             text-align: center;
             padding: 2rem;
@@ -365,14 +382,14 @@
 
         @media (max-width: 600px) {
             nav a { display: none; }
-            .hero h1 { font-size: 1.7rem; }
+            .hero h1 { font-size: 1.65rem; }
         }
     </style>
 </head>
 <body>
 
     <header>
-        <div class="logo">🌟 بازار او خدمات</div>
+        <div class="logo">🌟 Afghan Rahimy Ads</div>
         <nav>
             <a href="#ads">اعلانات</a>
             <a href="#extras">کارموندنه او خبرتیاوې</a>
@@ -381,7 +398,7 @@
     </header>
 
     <section class="hero">
-        <h1>هر څه دلته واخلئ، وپلورئ او اعلان یې کړئ</h1>
+        <h1>Afghan Rahimy Ads - ستاسو د باور وړ آنلاین بازار</h1>
         <p>د موټرو، موبایلونو، کورونو، کارموندنې او مسلکي خدماتو تر ټولو لوی آنلاین مرکز</p>
         <div class="search-box">
             <input type="text" id="searchInput" onkeyup="filterAds()" placeholder="څه شی لټوئ؟ (لکه: کرولا، آیفون، اپلیکیشن، کندهار...)">
@@ -392,11 +409,11 @@
     <div class="featured-banner">
         <div class="featured-card">
             <div>
-                <span class="featured-tag">⭐ تر ټولو مهم اعلان</span>
+                <span class="featured-tag">⭐ ځانګړی اعلان - Afghan Rahimy Ads</span>
                 <h2>موږ د نورو د کاروبارونو لپاره اپلیکیشنونه، ویب سایټونه او ډیټابیسونه جوړوو!</h2>
                 <p>د خپل شرکت، دوکان یا سوداګرۍ لپاره عصري موبایل اپلیکیشن، مسلکي ویب سایټ او خوندي ډیټابیس سیستم په لوړ کیفیت جوړ کړئ.</p>
             </div>
-            <a href="https://wa.me/93700000000" target="_blank" class="btn-whatsapp" style="padding: 0.8rem 1.5rem;">💬 همدا اوس اړیکه ونیسئ</a>
+            <a href="https://wa.me/93707065851?text=سلام، ستاسو د اپلیکیشن، ویب سایټ او ډیټابیس جوړولو خدماتو په اړه معلومات غواړم." target="_blank" class="btn-whatsapp" style="padding: 0.8rem 1.5rem;">💬 همدا اوس اړیکه ونیسئ</a>
         </div>
     </div>
 
@@ -410,6 +427,7 @@
 
     <div class="container" id="ads">
         <h2 class="section-title">تازه او ځانګړي اعلانات</h2>
+        <div id="loadingStatus" class="loading-text">اعلانات پورته کېږي...</div>
         <div class="ads-grid" id="adsGrid"></div>
 
         <div class="extra-section" id="extras">
@@ -428,8 +446,8 @@
             <div class="info-box">
                 <h3>📢 مهمې خبرتیاوې او خدمات</h3>
                 <div class="info-item">
-                    <strong>د کاروبارونو ډیجیټل کول</strong>
-                    <p style="color: #94a3b8; font-size: 0.9rem;">موږ ستاسو د کاروبار لپاره اپلیکیشنونه، ویب سایټونه او ډیټابیسونه جوړوو.</p>
+                    <strong>د کاروبارونو ډیجیټل کول (Afghan Rahimy Ads)</strong>
+                    <p style="color: #94a3b8; font-size: 0.9rem;">موږ ستاسو د کاروبار لپاره اپلیکیشنونه، ویب سایټونه او ډیټابیسونه جوړوو. اړیکه: 0707065851</p>
                 </div>
                 <div class="info-item">
                     <strong>خپل کاروبار دلته مشهور کړئ!</strong>
@@ -443,11 +461,11 @@
         <div class="modal-content">
             <h2 style="margin-bottom: 1rem;">نوی اعلان ثبت کړئ</h2>
             <div class="form-group">
-                <label>د توکي یا خدمت نوم</label>
+                <label>د توکي یا خدمت نوم *</label>
                 <input type="text" id="adTitle" placeholder="د بېلګې په توګه: کرولا موټر">
             </div>
             <div class="form-group">
-                <label>کټګوري</label>
+                <label>کټګوري *</label>
                 <select id="adCategory">
                     <option value="خدمات">مسلکي خدمات</option>
                     <option value="موټر">موټر او وسایط</option>
@@ -456,105 +474,204 @@
                 </select>
             </div>
             <div class="form-group">
-                <label>بیه (په افغانیو)</label>
+                <label>بیه (په افغانیو) *</label>
                 <input type="text" id="adPrice" placeholder="د بېلګې په توګه: ۳۵۰,۰۰۰ افغانۍ">
             </div>
             <div class="form-group">
-                <label>ښار او پته</label>
+                <label>ښار او پته *</label>
                 <input type="text" id="adLocation" placeholder="د بېلګې په توګه: کندهار">
             </div>
             <div class="form-group">
-                <label>د واټساپ شمېره</label>
-                <input type="text" id="adPhone" placeholder="93700000000">
+                <label>د واټساپ شمېره *</label>
+                <input type="text" id="adPhone" placeholder="93707065851">
+            </div>
+            <div class="form-group">
+                <label>د توکي عکس وټاکئ (اختیاري)</label>
+                <input type="file" id="adImageFile" accept="image/*">
             </div>
             <div class="modal-actions">
-                <button class="btn-add" style="flex: 1;" onclick="addNewAd()">اعلان خپور کړئ</button>
+                <button class="btn-add" id="submitBtn" style="flex: 1;" onclick="addNewAd()">اعلان خپور کړئ</button>
                 <button class="btn-cancel" onclick="closeModal()">بندول</button>
             </div>
         </div>
     </div>
 
     <footer>
-        <p>© ۲۰۲۶ ټول حقوق خوندي دي - ستاسو د اعلاناتو، کارموندنې او خدماتو مرکز</p>
+        <p>© ۲۰۲۶ Afghan Rahimy Ads - ټول حقوق خوندي دي | واټساپ: 0707065851</p>
     </footer>
 
-    <script>
-        let adsData = [
-            { title: "موږ د نورو د کاروبارونو لپاره اپلیکیشنونه، ویب سایټونه او ډیټابیسونه جوړوو", category: "خدمات", price: "په مناسب قیمت او لوړ کیفیت", location: "کندهار او ټول افغانستان", icon: "💻", phone: "93700000000", vip: true },
-            { title: "ټویوټا کرولا ماډل ۲۰۱۵", category: "موټر", price: "۴۵۰,۰۰۰ افغانۍ", location: "کندهار، عینو مېنه", icon: "🚗", phone: "93700000000", vip: false },
-            { title: "آیفون ۱۴ پرو مکس (پاک)", category: "موبایل", price: "۵۲,۰۰۰ افغانۍ", location: "کابل، شهر نو", icon: "📱", phone: "93700000000", vip: false },
-            { title: "عصري کور د کرایې لپاره", category: "کورونه", price: "۱۵,۰۰۰ افغانۍ / میاشت", location: "هرات، جاده ولایت", icon: "🏠", phone: "93700000000", vip: false }
+    <!-- Firebase SDKs -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+        import { getFirestore, collection, addDoc, getDocs, query, orderBy, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyDZtKhq25p3ua6qZX__u7Pe3n-CKcoi_3E",
+            authDomain: "afghan-rahimy-ads.firebaseapp.com",
+            projectId: "afghan-rahimy-ads",
+            storageBucket: "afghan-rahimy-ads.firebasestorage.app",
+            messagingSenderId: "1014484844596",
+            appId: "1:1014484844596:web:4a2145d2b2292938720a61",
+            measurementId: "G-BYMFQ9VXRN"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        const defaultAds = [
+            { title: "موږ د نورو د کاروبارونو لپاره اپلیکیشنونه، ویب سایټونه او ډیټابیسونه جوړوو", category: "خدمات", price: "په مناسب قیمت او لوړ کیفیت", location: "کندهار او ټول افغانستان", icon: "💻", imageUrl: "", phone: "93707065851", vip: true },
+            { title: "ټویوټا کرولا ماډل ۲۰۱۵", category: "موټر", price: "۴۵۰,۰۰۰ افغانۍ", location: "کندهار، عینو مېنه", icon: "🚗", imageUrl: "", phone: "93707065851", vip: false },
+            { title: "آیفون ۱۴ پرو مکس (پاک)", category: "موبایل", price: "۵۲,۰۰۰ افغانۍ", location: "کابل، شهر نو", icon: "📱", imageUrl: "", phone: "93707065851", vip: false },
+            { title: "عصري کور د کرایې لپاره", category: "کورونه", price: "۱۵,۰۰۰ افغانۍ / میاشت", location: "هرات، جاده ولایت", icon: "🏠", imageUrl: "", phone: "93707065851", vip: false }
         ];
 
-        function renderAds(data) {
+        let allAds = [...defaultAds];
+
+        async function loadAds() {
+            const loadingEl = document.getElementById('loadingStatus');
+            try {
+                const q = query(collection(db, "ads"), orderBy("createdAt", "desc"));
+                const querySnapshot = await getDocs(q);
+                const dbAds = [];
+                querySnapshot.forEach((doc) => {
+                    dbAds.push(doc.data());
+                });
+                allAds = [defaultAds[0], ...dbAds, ...defaultAds.slice(1)];
+            } catch (error) {
+                console.error("Error loading from Firebase:", error);
+            }
+            loadingEl.style.display = 'none';
+            renderAds(allAds);
+        }
+
+        window.renderAds = function(data) {
             const grid = document.getElementById('adsGrid');
             grid.innerHTML = '';
             data.forEach(ad => {
+                const mediaHtml = ad.imageUrl 
+                    ? `<img src="${ad.imageUrl}" alt="${ad.title}">` 
+                    : `${ad.icon || '📦'}`;
+                const cleanPhone = (ad.phone || "93707065851").replace(/[^0-9]/g, '');
                 grid.innerHTML += `
                     <div class="ad-card ${ad.vip ? 'vip' : ''}">
                         <div class="ad-img">
                             <span class="ad-badge">${ad.category}</span>
                             ${ad.vip ? '<span class="vip-badge">⭐ ځانګړی اعلان</span>' : ''}
-                            ${ad.icon}
+                            ${mediaHtml}
                         </div>
                         <div class="ad-body">
                             <h3>${ad.title}</h3>
                             <div class="ad-price">${ad.price}</div>
                             <p class="ad-loc">📍 ${ad.location}</p>
-                            <a href="https://wa.me/${ad.phone}" target="_blank" class="btn-whatsapp">💬 واټساپ کې اړیکه</a>
+                            <a href="https://wa.me/${cleanPhone}?text=سلام، ستاسو د (${ad.title}) اعلان په اړه معلومات غواړم." target="_blank" class="btn-whatsapp">💬 واټساپ کې اړیکه</a>
                         </div>
                     </div>
                 `;
             });
-        }
+        };
 
-        function filterCategory(cat, btn) {
+        window.filterCategory = function(cat, btn) {
             document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
             btn.classList.add('active');
             if (cat === 'all') {
-                renderAds(adsData);
+                renderAds(allAds);
             } else {
-                const filtered = adsData.filter(ad => ad.category === cat);
+                const filtered = allAds.filter(ad => ad.category === cat);
                 renderAds(filtered);
             }
-        }
+        };
 
-        function filterAds() {
+        window.filterAds = function() {
             const term = document.getElementById('searchInput').value.toLowerCase();
-            const filtered = adsData.filter(ad =>
+            const filtered = allAds.filter(ad =>
                 ad.title.toLowerCase().includes(term) ||
                 ad.location.toLowerCase().includes(term) ||
                 ad.category.toLowerCase().includes(term)
             );
             renderAds(filtered);
+        };
+
+        window.openModal = function() { document.getElementById('adModal').style.display = 'flex'; };
+        window.closeModal = function() { document.getElementById('adModal').style.display = 'none'; };
+
+        function compressImage(file) {
+            return new Promise((resolve) => {
+                const reader = new FileReader();
+                reader.readAsDataURL(file);
+                reader.onload = (event) => {
+                    const img = new Image();
+                    img.src = event.target.result;
+                    img.onload = () => {
+                        const canvas = document.createElement('canvas');
+                        const maxWidth = 600;
+                        const scale = maxWidth / img.width;
+                        canvas.width = img.width > maxWidth ? maxWidth : img.width;
+                        canvas.height = img.width > maxWidth ? img.height * scale : img.height;
+                        const ctx = canvas.getContext('2d');
+                        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                        resolve(canvas.toDataURL('image/jpeg', 0.7));
+                    };
+                };
+            });
         }
 
-        function openModal() { document.getElementById('adModal').style.display = 'flex'; }
-        function closeModal() { document.getElementById('adModal').style.display = 'none'; }
-
-        function addNewAd() {
-            const title = document.getElementById('adTitle').value;
+        window.addNewAd = async function() {
+            const title = document.getElementById('adTitle').value.trim();
             const category = document.getElementById('adCategory').value;
-            const price = document.getElementById('adPrice').value;
-            const location = document.getElementById('adLocation').value;
-            const phone = document.getElementById('adPhone').value || "93700000000";
+            const price = document.getElementById('adPrice').value.trim();
+            const location = document.getElementById('adLocation').value.trim();
+            const phone = document.getElementById('adPhone').value.trim() || "93707065851";
+            const fileInput = document.getElementById('adImageFile');
+            const submitBtn = document.getElementById('submitBtn');
 
             if (!title || !price || !location) {
-                alert("مهرباني وکړئ ټول اړین معلومات ډک کړئ!");
+                alert("مهرباني وکړئ ټول اړین معلومات (*) ډک کړئ!");
                 return;
             }
 
+            submitBtn.disabled = true;
+            submitBtn.innerText = "خپرېږي...";
+
+            let imageUrl = "";
+            if (fileInput.files && fileInput.files[0]) {
+                imageUrl = await compressImage(fileInput.files[0]);
+            }
+
             const icons = { "موټر": "🚗", "موبایل": "📱", "کورونه": "🏠", "خدمات": "💻" };
-            adsData.unshift({ title, category, price, location, icon: icons[category] || "📦", phone, vip: false });
-            renderAds(adsData);
-            closeModal();
+            const newAdObj = {
+                title,
+                category,
+                price,
+                location,
+                icon: icons[category] || "📦",
+                imageUrl,
+                phone,
+                vip: false
+            };
 
-            document.getElementById('adTitle').value = '';
-            document.getElementById('adPrice').value = '';
-            document.getElementById('adLocation').value = '';
-        }
+            try {
+                await addDoc(collection(db, "ads"), {
+                    ...newAdObj,
+                    createdAt: serverTimestamp()
+                });
+                allAds.splice(1, 0, newAdObj);
+                renderAds(allAds);
+                closeModal();
 
-        renderAds(adsData);
+                document.getElementById('adTitle').value = '';
+                document.getElementById('adPrice').value = '';
+                document.getElementById('adLocation').value = '';
+                document.getElementById('adPhone').value = '';
+                fileInput.value = '';
+            } catch (e) {
+                alert("په ډیټابیس کې د خوندي کولو پر مهال تېروتنه وشوه: " + e.message + "\nډاډ ترلاسه کړئ چې Firestore Database مو په Test Mode کې جوړ کړی وي.");
+            }
+
+            submitBtn.disabled = false;
+            submitBtn.innerText = "اعلان خپور کړئ";
+        };
+
+        loadAds();
     </script>
 
 </body>
