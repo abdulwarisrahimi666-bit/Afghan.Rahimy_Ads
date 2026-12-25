@@ -45,22 +45,19 @@
             top: 0;
             z-index: 100;
             flex-wrap: wrap;
-            gap: 10px;
+            gap: 8px;
         }
 
         .logo {
-            font-size: 1.35rem;
+            font-size: 1.3rem;
             font-weight: 700;
             color: #60a5fa;
-            display: flex;
-            align-items: center;
-            gap: 6px;
         }
 
         .header-controls {
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 6px;
             flex-wrap: wrap;
         }
 
@@ -76,11 +73,10 @@
             background: transparent;
             color: var(--text-muted);
             border: none;
-            padding: 0.45rem 0.65rem;
+            padding: 0.4rem 0.6rem;
             cursor: pointer;
-            font-size: 0.85rem;
+            font-size: 0.82rem;
             font-weight: bold;
-            transition: 0.2s;
         }
 
         .lang-btn.active {
@@ -91,26 +87,32 @@
         .btn-add {
             background: var(--accent);
             color: #fff;
-            padding: 0.5rem 0.95rem;
+            padding: 0.48rem 0.9rem;
             border: none;
             border-radius: 8px;
-            font-size: 0.88rem;
+            font-size: 0.85rem;
             cursor: pointer;
             font-weight: bold;
-            transition: 0.3s;
         }
 
-        .btn-add:hover {
-            background: #059669;
+        .btn-vip-plan {
+            background: var(--gold);
+            color: #0f172a;
+            padding: 0.48rem 0.85rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            cursor: pointer;
+            font-weight: bold;
         }
 
         .btn-auth {
             background: #1d4ed8;
             color: white;
-            padding: 0.5rem 0.85rem;
+            padding: 0.48rem 0.8rem;
             border: none;
             border-radius: 8px;
-            font-size: 0.85rem;
+            font-size: 0.82rem;
             cursor: pointer;
             font-weight: bold;
         }
@@ -122,10 +124,10 @@
         .btn-admin {
             background: #334155;
             color: #fbbf24;
-            padding: 0.5rem 0.8rem;
+            padding: 0.48rem 0.75rem;
             border: 1px solid #475569;
             border-radius: 8px;
-            font-size: 0.85rem;
+            font-size: 0.82rem;
             cursor: pointer;
             font-weight: bold;
         }
@@ -139,13 +141,13 @@
         /* Hero & Search */
         .hero {
             text-align: center;
-            padding: 3rem 5% 2rem;
+            padding: 2.8rem 5% 2rem;
             background: radial-gradient(circle at top, #1e3a8a 0%, #0f172a 75%);
         }
 
         .hero h1 {
-            font-size: 2.1rem;
-            margin-bottom: 0.7rem;
+            font-size: 2rem;
+            margin-bottom: 0.6rem;
         }
 
         .hero p {
@@ -156,7 +158,7 @@
 
         .search-box {
             max-width: 620px;
-            margin: 1.6rem auto 0;
+            margin: 1.5rem auto 0;
             display: flex;
             gap: 10px;
         }
@@ -192,7 +194,7 @@
             background: linear-gradient(135deg, #1e3a8a 0%, #172554 100%);
             border: 2px solid var(--gold);
             border-radius: 16px;
-            padding: 1.6rem;
+            padding: 1.5rem;
             display: flex;
             flex-wrap: wrap;
             align-items: center;
@@ -213,7 +215,7 @@
         }
 
         .vip-text h2 {
-            font-size: 1.45rem;
+            font-size: 1.4rem;
             color: #fff;
             margin-bottom: 0.3rem;
         }
@@ -230,7 +232,7 @@
             padding: 0.8rem 1.4rem;
             border-radius: 10px;
             font-weight: bold;
-            font-size: 1rem;
+            font-size: 0.95rem;
             display: inline-flex;
             align-items: center;
             gap: 8px;
@@ -292,6 +294,11 @@
             position: relative;
         }
 
+        .ad-card.pinned {
+            border: 2px solid var(--gold);
+            box-shadow: 0 0 18px rgba(245, 158, 11, 0.25);
+        }
+
         .ad-img {
             height: 185px;
             background: #334155;
@@ -321,20 +328,48 @@
             z-index: 2;
         }
 
-        .delete-btn {
+        .pinned-tag {
+            position: absolute;
+            bottom: 8px;
+            inset-inline-start: 10px;
+            background: var(--gold);
+            color: #0f172a;
+            padding: 2px 8px;
+            border-radius: 5px;
+            font-size: 0.75rem;
+            font-weight: bold;
+            z-index: 2;
+        }
+
+        .admin-actions {
             position: absolute;
             top: 10px;
             inset-inline-end: 10px;
+            display: flex;
+            gap: 5px;
+            z-index: 5;
+        }
+
+        .delete-btn {
             background: var(--danger);
             color: white;
             border: none;
-            padding: 5px 10px;
+            padding: 5px 9px;
             border-radius: 6px;
-            font-size: 0.8rem;
+            font-size: 0.78rem;
             font-weight: bold;
             cursor: pointer;
-            z-index: 5;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+        }
+
+        .pin-btn {
+            background: var(--gold);
+            color: #0f172a;
+            border: none;
+            padding: 5px 9px;
+            border-radius: 6px;
+            font-size: 0.78rem;
+            font-weight: bold;
+            cursor: pointer;
         }
 
         .ad-body {
@@ -422,8 +457,21 @@
             padding: 1.6rem;
             border-radius: 14px;
             width: 100%;
-            max-width: 440px;
+            max-width: 450px;
             border: 1px solid #475569;
+        }
+
+        .plan-card {
+            background: var(--dark);
+            border: 1px solid var(--gold);
+            padding: 1rem;
+            border-radius: 10px;
+            margin-bottom: 0.9rem;
+        }
+
+        .plan-card h4 {
+            color: var(--gold);
+            margin-bottom: 0.3rem;
         }
 
         .auth-tabs {
@@ -496,8 +544,8 @@
         }
 
         @media (max-width: 600px) {
-            .hero h1 { font-size: 1.6rem; }
-            .logo { font-size: 1.15rem; }
+            .hero h1 { font-size: 1.55rem; }
+            .logo { font-size: 1.1rem; }
         }
     </style>
 </head>
@@ -511,6 +559,7 @@
                 <button class="lang-btn" onclick="setLanguage('fa', this)">دری</button>
                 <button class="lang-btn" onclick="setLanguage('en', this)">EN</button>
             </div>
+            <button class="btn-vip-plan" id="btnVipPlan" onclick="openVipModal()">⭐ VIP پلانونه</button>
             <button class="btn-auth" id="btnUserAuth" onclick="openAuthModal()">👤 Sign In / Up</button>
             <button class="btn-add" id="btnPostAd" onclick="handlePostAdClick()">+ نوی اعلان</button>
             <button class="btn-admin" id="btnAdminToggle" onclick="handleAdminClick()">🔐 مدیر</button>
@@ -578,6 +627,29 @@
         </div>
     </div>
 
+    <!-- Modal for VIP Pricing Plans -->
+    <div class="modal" id="vipModal">
+        <div class="modal-content">
+            <h2 id="vipModalTitle" style="margin-bottom: 0.5rem; color: var(--gold);">⭐ خپل اعلان ځانګړی (VIP) کړئ</h2>
+            <p id="vipModalDesc" style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 1rem;">عادي اعلانات وړیا دي، خو د چټک پلور لپاره خپل اعلان د پاڼې په سر کې کلک (Pin) کړئ:</p>
+            
+            <div class="plan-card">
+                <h4 id="plan1Title">🥇 اوونیز VIP پلان — ۵۰۰ افغانۍ</h4>
+                <p id="plan1Desc" style="font-size: 0.85rem; color: #cbd5e1;">ستاسو اعلان به د ۷ ورځو لپاره په طلايي چوکاټ کې د پاڼې په سر کې وي.</p>
+            </div>
+
+            <div class="plan-card">
+                <h4 id="plan2Title">💎 میاشتنی سوداګریز پلان — ۱,۵۰۰ افغانۍ</h4>
+                <p id="plan2Desc" style="font-size: 0.85rem; color: #cbd5e1;">ستاسو د شرکت یا دوکان لوی بېنر به د ۳۰ ورځو لپاره په لومړۍ پاڼه کې وي.</p>
+            </div>
+
+            <div class="modal-actions">
+                <a href="https://wa.me/93707065851?text=سلام،%20غواړم%20خپل%20اعلان%20VIP%20کړم." target="_blank" class="btn-whatsapp" style="flex: 2; padding: 0.7rem;" id="btnVipOrder">💬 واټساپ کې فرمایش ورکړئ</a>
+                <button class="btn-cancel" id="btnVipClose" onclick="closeVipModal()">بندول</button>
+            </div>
+        </div>
+    </div>
+
     <!-- Modal for User Sign In / Sign Up -->
     <div class="modal" id="authModal">
         <div class="modal-content">
@@ -591,7 +663,7 @@
                 <input type="email" id="authEmail" placeholder="example@gmail.com">
             </div>
             <div class="form-group">
-                <label id="lblAuthPass">پټنوم (Password - لږ تر لږه ۶ توري)</label>
+                <label id="lblAuthPass">پټنوم (لږ تر لږه ۶ توري)</label>
                 <input type="password" id="authPass" placeholder="••••••">
             </div>
             <div class="modal-actions">
@@ -662,7 +734,7 @@
 
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-        import { getFirestore, collection, addDoc, getDocs, deleteDoc, doc, query, orderBy } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+        import { getFirestore, collection, addDoc, getDocs, deleteDoc, updateDoc, doc, query, orderBy } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
         import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
 
         const firebaseConfig = {
@@ -687,199 +759,87 @@
             const app = initializeApp(firebaseConfig);
             db = getFirestore(app);
             auth = getAuth(app);
-
             onAuthStateChanged(auth, (user) => {
                 currentUser = user;
                 updateAuthButton();
                 renderAds(adsData);
             });
-        } catch (e) {
-            console.log("Firebase Init Error:", e);
-        }
+        } catch (e) { console.log(e); }
 
         const translations = {
             ps: {
-                dir: "rtl",
-                postAd: "+ نوی اعلان",
-                signInUp: "👤 Sign In / Up",
-                signOutUser: "👤 وتل",
-                adminBtn: "🔐 مدیر",
-                adminLogout: "🚪 وتل (مدیر)",
-                heroTitle: "Afghan Rahimy Ads - ستاسو د باور وړ آنلاین بازار",
+                dir: "rtl", vipPlanBtn: "⭐ VIP پلانونه", postAd: "+ نوی اعلان", signInUp: "👤 Sign In / Up", signOutUser: "👤 وتل",
+                adminBtn: "🔐 مدیر", adminLogout: "🚪 وتل (مدیر)", heroTitle: "Afghan Rahimy Ads - ستاسو د باور وړ آنلاین بازار",
                 heroSub: "د موټرو، موبایلونو، کورونو، کارموندنې او مسلکي خدماتو تر ټولو لوی آنلاین مرکز",
-                searchPlaceholder: "څه شی لټوئ؟ (لکه: کرولا، آیفون، اپلیکیشن، کندهار...)",
-                searchBtn: "لټون",
+                searchPlaceholder: "څه شی لټوئ؟ (لکه: کرولا، آیفون، اپلیکیشن، کندهار...)", searchBtn: "لټون",
                 vipBadge: "⭐ ځانګړی اعلان - Afghan Rahimy Ads",
                 vipTitle: "موږ د نورو د کاروبارونو لپاره اپلیکیشنونه، ویب سایټونه او ډیټابیسونه جوړوو!",
                 vipSub: "د خپل شرکت، دوکان یا سوداګرۍ لپاره عصري موبایل اپلیکیشن، مسلکي ویب سایټ او خوندي ډیټابیس سیستم په لوړ کیفیت جوړ کړئ.",
-                vipBtn: "💬 همدا اوس اړیکه ونیسئ",
-                catAll: "ټول اعلانات",
-                catTech: "مسلکي خدمات",
-                catCars: "موټر او وسایط",
-                catMobiles: "موبایل او الکترونیک",
-                catHomes: "کورونه او ځمکې",
-                latestAds: "تازه اعلانات",
-                contactWa: "💬 واټساپ کې اړیکه",
-                deleteBtn: "🗑️ ډیلیټ",
-                jobsTitle: "💼 د کارموندنې اعلانونه (Jobs)",
-                job1Title: "د کمپیوټر او ډیزاین کارکوونکی",
-                job1Desc: "کندهار ښار - معاش: ۱۵,۰۰۰ افغانۍ",
-                job2Title: "د پلور او مارکېټینګ استازی",
-                job2Desc: "کابل - معاش: ۲۰,۰۰۰ افغانۍ",
-                noticesTitle: "📢 مهمې خبرتیاوې او خدمات",
-                notice1Title: "د سافټویر او ویب سایټ جوړولو خدمات",
-                notice1Desc: "موږ ستاسو د کاروبار لپاره اپلیکیشنونه، ویب سایټونه او ډیټابیسونه ډیزاین او جوړوو.",
-                notice2Title: "خپل کاروبار دلته مشهور کړئ!",
-                notice2Desc: "خپل توکي او خدمات زموږ په آنلاین بازار کې په وړیا ډول ثبت کړئ.",
-                modalTitle: "نوی اعلان ثبت کړئ",
-                lblTitle: "د توکي یا خدمت نوم",
-                lblCat: "کټګوري",
-                lblPrice: "بیه (په افغانیو یا ډالرو)",
-                lblLoc: "ښار او پته",
-                lblPhone: "د واټساپ شمېره",
-                lblImg: "د توکي عکس انتخاب کړئ (اختیاري)",
-                submitAd: "اعلان خپور کړئ",
-                saving: "خوندي کېږي...",
-                cancel: "بندول",
-                adminModalTitle: "🔐 د مدیر ننوتل (Admin)",
-                lblAdminPass: "د مدیر پټنوم (Password) ولیکئ:",
-                btnAdminLogin: "ننوتل",
-                footer: "© ۲۰۲۶ Afghan Rahimy Ads - ټول حقوق خوندي دي | اړیکه: +93707065851",
-                confirmDelete: "ایا ډاډه یاست چې دا اعلان ډیلیټ کړئ؟",
-                wrongPass: "پټنوم غلط دی!",
-                adminSuccess: "تاسو د مدیر په توګه داخل شوئ! اوس کولای شئ اعلانات ډیلیټ کړئ.",
+                vipBtn: "💬 همدا اوس اړیکه ونیسئ", catAll: "ټول اعلانات", catTech: "مسلکي خدمات", catCars: "موټر او وسایط",
+                catMobiles: "موبایل او الکترونیک", catHomes: "کورونه او ځمکې", latestAds: "تازه اعلانات",
+                contactWa: "💬 واټساپ کې اړیکه", deleteBtn: "🗑️ ډیلیټ", pinnedTag: "⭐ VIP اعلان",
+                vipModalTitle: "⭐ خپل اعلان ځانګړی (VIP) کړئ",
+                vipModalDesc: "عادي اعلانات وړیا دي، خو د چټک پلور لپاره خپل اعلان د پاڼې په سر کې کلک (Pin) کړئ:",
+                plan1Title: "🥇 اوونیز VIP پلان — ۵۰۰ افغانۍ", plan1Desc: "ستاسو اعلان به د ۷ ورځو لپاره په طلايي چوکاټ کې د پاڼې په سر کې وي.",
+                plan2Title: "💎 میاشتنی سوداګریز پلان — ۱,۵۰۰ افغانۍ", plan2Desc: "ستاسو د شرکت یا دوکان لوی بېنر به د ۳۰ ورځو لپاره په لومړۍ پاڼه کې وي.",
+                btnVipOrder: "💬 واټساپ کې فرمایش ورکړئ", cancel: "بندول",
                 loginRequired: "مهرباني وکړئ لومړی په خپل ایمېل (Sign In یا Sign Up) داخل شئ ترڅو اعلان ثبت کړای شئ!",
-                authNotice: "د اعلان ثبتولو لپاره خپل ایمېل او پټنوم داخل کړئ:",
-                lblAuthEmail: "ایمېل ادرس (Email)",
-                lblAuthPass: "پټنوم (لږ تر لږه ۶ توري)",
-                confirmLogout: "ایا غواړئ له خپل ایمېل اکاونټ څخه ووځئ؟"
+                adminSuccess: "تاسو د مدیر په توګه داخل شوئ! اوس کولای شئ اعلانات VIP یا ډیلیټ کړئ."
             },
             fa: {
-                dir: "rtl",
-                postAd: "+ اعلان جدید",
-                signInUp: "👤 Sign In / Up",
-                signOutUser: "👤 خروج",
-                adminBtn: "🔐 مدیر",
-                adminLogout: "🚪 خروج (مدیر)",
-                heroTitle: "Afghan Rahimy Ads - بازار آنلاین قابل اعتماد شما",
+                dir: "rtl", vipPlanBtn: "⭐ پلان‌های VIP", postAd: "+ اعلان جدید", signInUp: "👤 Sign In / Up", signOutUser: "👤 خروج",
+                adminBtn: "🔐 مدیر", adminLogout: "🚪 خروج (مدیر)", heroTitle: "Afghan Rahimy Ads - بازار آنلاین قابل اعتماد شما",
                 heroSub: "بزرگترین مرکز آنلاین موترها، موبایل‌ها، خانه‌ها، کاریابی و خدمات مسلکی",
-                searchPlaceholder: "چه چیزی جستجو می‌کنید؟ (مثلاً: کرولا، آیفون، اپلیکیشن، کندهار...)",
-                searchBtn: "جستجو",
+                searchPlaceholder: "چه چیزی جستجو می‌کنید؟ (مثلاً: کرولا، آیفون، اپلیکیشن، کندهار...)", searchBtn: "جستجو",
                 vipBadge: "⭐ اعلان ویژه - Afghan Rahimy Ads",
                 vipTitle: "ما برای کسب‌وکارهای دیگر اپلیکیشن، وب‌سایت و دیتابیس می‌سازیم!",
                 vipSub: "برای شرکت، فروشگاه یا تجارت خود اپلیکیشن موبایل مدرن، وب‌سایت مسلکی و سیستم دیتابیس مطمئن با کیفیت عالی بسازید.",
-                vipBtn: "💬 همین حالا تماس بگیرید",
-                catAll: "همه اعلانات",
-                catTech: "خدمات مسلکی",
-                catCars: "موتر و وسایط",
-                catMobiles: "موبایل و الکترونیک",
-                catHomes: "خانه و زمین",
-                latestAds: "تازه‌ترین اعلانات",
-                contactWa: "💬 تماس در واتساپ",
-                deleteBtn: "🗑️ حذف",
-                jobsTitle: "💼 اعلانات کاریابی (Jobs)",
-                job1Title: "کارمند کمپیوتر و دیزاین",
-                job1Desc: "شهر کندهار - معاش: ۱۵,۰۰۰ افغانی",
-                job2Title: "نماینده فروش و بازاریابی",
-                job2Desc: "کابل - معاش: ۲۰,۰۰۰ افغانی",
-                noticesTitle: "📢 اطلاعیه‌ها و خدمات مهم",
-                notice1Title: "خدمات ساخت نرم‌افزار و وب‌سایت",
-                notice1Desc: "ما برای کسب‌وکار شما اپلیکیشن‌ها، وب‌سایت‌ها و دیتابیس‌ها را طراحی و می‌سازیم.",
-                notice2Title: "کسب‌وکار خود را اینجا مشهور سازید!",
-                notice2Desc: "اجناس و خدمات خود را در بازار آنلاین ما به صورت رایگان ثبت کنید.",
-                modalTitle: "ثبت اعلان جدید",
-                lblTitle: "نام جنس یا خدمات",
-                lblCat: "کتگوری",
-                lblPrice: "قیمت (به افغانی یا دالر)",
-                lblLoc: "شهر و آدرس",
-                lblPhone: "شماره واتساپ",
-                lblImg: "انتخاب عکس جنس (اختیاری)",
-                submitAd: "نشر اعلان",
-                saving: "در حال ذخیره...",
-                cancel: "بستن",
-                adminModalTitle: "🔐 ورود مدیر (Admin)",
-                lblAdminPass: "رمز عبور مدیر را وارد کنید:",
-                btnAdminLogin: "ورود",
-                footer: "© ۲۰۲۶ Afghan Rahimy Ads - تمامی حقوق محفوظ است | تماس: +93707065851",
-                confirmDelete: "آیا مطمئن هستید که می‌خواهید این اعلان را حذف کنید؟",
-                wrongPass: "رمز عبور اشتباه است!",
-                adminSuccess: "شما به عنوان مدیر وارد شدید! اکنون می‌توانید اعلانات را حذف کنید.",
+                vipBtn: "💬 همین حالا تماس بگیرید", catAll: "همه اعلانات", catTech: "خدمات مسلکی", catCars: "موتر و وسایط",
+                catMobiles: "موبایل و الکترونیک", catHomes: "خانه و زمین", latestAds: "تازه‌ترین اعلانات",
+                contactWa: "💬 تماس در واتساپ", deleteBtn: "🗑️ حذف", pinnedTag: "⭐ اعلان VIP",
+                vipModalTitle: "⭐ اعلان خود را ویژه (VIP) سازید",
+                vipModalDesc: "اعلانات عادی رایگان است، اما برای فروش سریع اعلان خود را در صدر صفحه سنجاق (Pin) کنید:",
+                plan1Title: "🥇 پلان هفته‌وار VIP — ۵۰۰ افغانی", plan1Desc: "اعلان شما به مدت ۷ روز در چوکات طلایی در صدر صفحه قرار می‌گیرد.",
+                plan2Title: "💎 پلان ماهوار تجارتی — ۱,۵۰۰ افغانی", plan2Desc: "بنر بزرگ شرکت یا فروشگاه شما به مدت ۳۰ روز در صفحه اول نمایش داده می‌شود.",
+                btnVipOrder: "💬 سفارش در واتساپ", cancel: "بستن",
                 loginRequired: "لطفاً ابتدا با ایمیل خود وارد شوید (Sign In / Up) تا بتوانید اعلان ثبت کنید!",
-                authNotice: "برای ثبت اعلان ایمیل و رمز عبور خود را وارد کنید:",
-                lblAuthEmail: "آدرس ایمیل (Email)",
-                lblAuthPass: "رمز عبور (حداقل ۶ حرف)",
-                confirmLogout: "آیا می‌خواهید از حساب ایمیل خود خارج شوید؟"
+                adminSuccess: "شما به عنوان مدیر وارد شدید! اکنون می‌توانید اعلانات را VIP یا حذف کنید."
             },
             en: {
-                dir: "ltr",
-                postAd: "+ Post Ad",
-                signInUp: "👤 Sign In / Up",
-                signOutUser: "👤 Logout",
-                adminBtn: "🔐 Admin",
-                adminLogout: "🚪 Logout",
-                heroTitle: "Afghan Rahimy Ads - Your Trusted Online Marketplace",
+                dir: "ltr", vipPlanBtn: "⭐ VIP Plans", postAd: "+ Post Ad", signInUp: "👤 Sign In / Up", signOutUser: "👤 Logout",
+                adminBtn: "🔐 Admin", adminLogout: "🚪 Logout", heroTitle: "Afghan Rahimy Ads - Your Trusted Online Marketplace",
                 heroSub: "The largest online hub for vehicles, electronics, real estate, jobs, and professional services",
-                searchPlaceholder: "What are you looking for? (e.g. Corolla, iPhone, App, Kandahar...)",
-                searchBtn: "Search",
+                searchPlaceholder: "What are you looking for? (e.g. Corolla, iPhone, App, Kandahar...)", searchBtn: "Search",
                 vipBadge: "⭐ Featured Ad - Afghan Rahimy Ads",
                 vipTitle: "We Build Apps, Websites & Databases for Businesses!",
                 vipSub: "Get a modern mobile app, professional website, and secure database system built for your company or business.",
-                vipBtn: "💬 Contact Us Now",
-                catAll: "All Ads",
-                catTech: "Services",
-                catCars: "Vehicles",
-                catMobiles: "Electronics",
-                catHomes: "Real Estate",
-                latestAds: "Latest Advertisements",
-                contactWa: "💬 Contact on WhatsApp",
-                deleteBtn: "🗑️ Delete",
-                jobsTitle: "💼 Job Opportunities",
-                job1Title: "Computer & Graphic Designer",
-                job1Desc: "Kandahar City - Salary: 15,000 AFN",
-                job2Title: "Sales & Marketing Representative",
-                job2Desc: "Kabul - Salary: 20,000 AFN",
-                noticesTitle: "📢 Important Notices & Services",
-                notice1Title: "Software & Web Development Services",
-                notice1Desc: "We design and build custom mobile apps, websites, and databases for your business.",
-                notice2Title: "Promote Your Business Here!",
-                notice2Desc: "List your products and services for free on our online marketplace.",
-                modalTitle: "Post a New Ad",
-                lblTitle: "Item or Service Title",
-                lblCat: "Category",
-                lblPrice: "Price (AFN or USD)",
-                lblLoc: "City & Location",
-                lblPhone: "WhatsApp Number",
-                lblImg: "Select Image (Optional)",
-                submitAd: "Publish Ad",
-                saving: "Saving...",
-                cancel: "Cancel",
-                adminModalTitle: "🔐 Admin Login",
-                lblAdminPass: "Enter Admin Password:",
-                btnAdminLogin: "Login",
-                footer: "© 2026 Afghan Rahimy Ads - All Rights Reserved | Contact: +93707065851",
-                confirmDelete: "Are you sure you want to delete this ad?",
-                wrongPass: "Incorrect password!",
-                adminSuccess: "Logged in as Admin! You can now delete any post directly on the page.",
+                vipBtn: "💬 Contact Us Now", catAll: "All Ads", catTech: "Services", catCars: "Vehicles",
+                catMobiles: "Electronics", catHomes: "Real Estate", latestAds: "Latest Advertisements",
+                contactWa: "💬 Contact on WhatsApp", deleteBtn: "🗑️ Delete", pinnedTag: "⭐ VIP Ad",
+                vipModalTitle: "⭐ Upgrade to a VIP Ad",
+                vipModalDesc: "Regular ads are free, or pin your ad to the top of the page for faster sales:",
+                plan1Title: "🥇 Weekly VIP Plan — 500 AFN", plan1Desc: "Your ad stays pinned at the top in a gold frame for 7 days.",
+                plan2Title: "💎 Monthly Business Banner — 1,500 AFN", plan2Desc: "Feature your company banner on the homepage for 30 days.",
+                btnVipOrder: "💬 Order on WhatsApp", cancel: "Cancel",
                 loginRequired: "Please Sign In or Sign Up with your email first to post an ad!",
-                authNotice: "Enter your email and password to post ads:",
-                lblAuthEmail: "Email Address",
-                lblAuthPass: "Password (min 6 characters)",
-                confirmLogout: "Do you want to sign out of your email account?"
+                adminSuccess: "Logged in as Admin! You can now pin (VIP) or delete any post."
             }
         };
 
         let adsData = [
-            { id: "sample1", isSample: true, authorEmail: "admin@rahimyads.com", title: "د اپلیکیشنونو، ویب سایټونو او ډیټابیسونو جوړول", category: "خدمات", price: "مناسبه بیه", location: "کندهار او ټول افغانستان", icon: "💻", image: "", phone: "93707065851" },
-            { id: "sample2", isSample: true, authorEmail: "admin@rahimyads.com", title: "ټویوټا کرولا ماډل ۲۰۱۵ (Toyota Corolla)", category: "موټر", price: "۴۵۰,۰۰۰ افغانۍ", location: "کندهار، عینو مېنه", icon: "🚗", image: "", phone: "93707065851" },
-            { id: "sample3", isSample: true, authorEmail: "admin@rahimyads.com", title: "آیفون ۱۴ پرو مکس (iPhone 14 Pro Max)", category: "موبایل", price: "۵۲,۰۰۰ افغانۍ", location: "کابل، شهر نو", icon: "📱", image: "", phone: "93707065851" }
+            { id: "sample1", isSample: true, isPinned: true, authorEmail: "admin@rahimyads.com", title: "د اپلیکیشنونو، ویب سایټونو او ډیټابیسونو جوړول", category: "خدمات", price: "مناسبه بیه", location: "کندهار او ټول افغانستان", icon: "💻", image: "", phone: "93707065851" },
+            { id: "sample2", isSample: true, isPinned: false, authorEmail: "admin@rahimyads.com", title: "ټویوټا کرولا ماډل ۲۰۱۵ (Toyota Corolla)", category: "موټر", price: "۴۵۰,۰۰۰ افغانۍ", location: "کندهار، عینو مېنه", icon: "🚗", image: "", phone: "93707065851" },
+            { id: "sample3", isSample: true, isPinned: false, authorEmail: "admin@rahimyads.com", title: "آیفون ۱۴ پرو مکس (iPhone 14 Pro Max)", category: "موبایل", price: "۵۲,۰۰۰ افغانۍ", location: "کابل، شهر نو", icon: "📱", image: "", phone: "93707065851" }
         ];
+
+        window.openVipModal = () => document.getElementById('vipModal').style.display = 'flex';
+        window.closeVipModal = () => document.getElementById('vipModal').style.display = 'none';
 
         function updateAuthButton() {
             const t = translations[currentLang];
             const btn = document.getElementById('btnUserAuth');
             if (currentUser) {
-                const shortEmail = currentUser.email.split('@')[0];
-                btn.innerText = `${t.signOutUser} (${shortEmail})`;
+                btn.innerText = `${t.signOutUser} (${currentUser.email.split('@')[0]})`;
                 btn.classList.add('logged');
             } else {
                 btn.innerText = t.signInUp;
@@ -887,55 +847,31 @@
             }
         }
 
-        window.openAuthModal = function() {
-            const t = translations[currentLang];
-            if (currentUser) {
-                if (confirm(t.confirmLogout)) {
-                    signOut(auth);
-                }
-            } else {
-                document.getElementById('authModal').style.display = 'flex';
-            }
+        window.openAuthModal = () => {
+            if (currentUser) { if (confirm("Sign out?")) signOut(auth); }
+            else document.getElementById('authModal').style.display = 'flex';
         };
+        window.closeAuthModal = () => document.getElementById('authModal').style.display = 'none';
 
-        window.closeAuthModal = function() {
-            document.getElementById('authModal').style.display = 'none';
-        };
-
-        window.switchAuthTab = function(mode) {
+        window.switchAuthTab = (mode) => {
             authMode = mode;
             document.getElementById('tabSignIn').classList.toggle('active', mode === 'signin');
             document.getElementById('tabSignUp').classList.toggle('active', mode === 'signup');
             document.getElementById('btnSubmitAuth').innerText = mode === 'signin' ? 'Sign In' : 'Sign Up';
         };
 
-        window.submitAuth = async function() {
+        window.submitAuth = async () => {
             const email = document.getElementById('authEmail').value.trim();
             const pass = document.getElementById('authPass').value;
-            const btn = document.getElementById('btnSubmitAuth');
-
-            if (!email || pass.length < 6) {
-                alert("مهرباني وکړئ سم ایمېل او لږ تر لږه ۶ توري پټنوم ولیکئ! / Please enter a valid email and 6+ char password.");
-                return;
-            }
-
-            btn.disabled = true;
+            if (!email || pass.length < 6) { alert("Valid email & 6+ char password required!"); return; }
             try {
-                if (authMode === 'signup') {
-                    await createUserWithEmailAndPassword(auth, email, pass);
-                } else {
-                    await signInWithEmailAndPassword(auth, email, pass);
-                }
+                if (authMode === 'signup') await createUserWithEmailAndPassword(auth, email, pass);
+                else await signInWithEmailAndPassword(auth, email, pass);
                 closeAuthModal();
-                document.getElementById('authEmail').value = '';
-                document.getElementById('authPass').value = '';
-            } catch (error) {
-                alert("تېروتنه / Error: " + error.message);
-            }
-            btn.disabled = false;
+            } catch (e) { alert(e.message); }
         };
 
-        window.handlePostAdClick = function() {
+        window.handlePostAdClick = () => {
             const t = translations[currentLang];
             if (!currentUser && !isAdmin) {
                 alert(t.loginRequired);
@@ -945,16 +881,14 @@
             document.getElementById('adModal').style.display = 'flex';
         };
 
-        window.setLanguage = function(lang, btn) {
+        window.setLanguage = (lang, btn) => {
             currentLang = lang;
             document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
             btn.classList.add('active');
-
             const t = translations[lang];
             document.getElementById('mainHtml').setAttribute('dir', t.dir);
-            document.getElementById('mainHtml').setAttribute('lang', lang);
-
             updateAuthButton();
+            document.getElementById('btnVipPlan').innerText = t.vipPlanBtn;
             document.getElementById('btnPostAd').innerText = t.postAd;
             document.getElementById('btnAdminToggle').innerText = isAdmin ? t.adminLogout : t.adminBtn;
             document.getElementById('heroTitle').innerText = t.heroTitle;
@@ -971,154 +905,117 @@
             document.getElementById('catMobiles').innerText = t.catMobiles;
             document.getElementById('catHomes').innerText = t.catHomes;
             document.getElementById('latestAdsTitle').innerText = t.latestAds;
-            document.getElementById('jobsTitle').innerText = t.jobsTitle;
-            document.getElementById('job1Title').innerText = t.job1Title;
-            document.getElementById('job1Desc').innerText = t.job1Desc;
-            document.getElementById('job2Title').innerText = t.job2Title;
-            document.getElementById('job2Desc').innerText = t.job2Desc;
-            document.getElementById('noticesTitle').innerText = t.noticesTitle;
-            document.getElementById('notice1Title').innerText = t.notice1Title;
-            document.getElementById('notice1Desc').innerText = t.notice1Desc;
-            document.getElementById('notice2Title').innerText = t.notice2Title;
-            document.getElementById('notice2Desc').innerText = t.notice2Desc;
-            document.getElementById('modalTitle').innerText = t.modalTitle;
-            document.getElementById('lblTitle').innerText = t.lblTitle;
-            document.getElementById('lblCat').innerText = t.lblCat;
-            document.getElementById('lblPrice').innerText = t.lblPrice;
-            document.getElementById('lblLoc').innerText = t.lblLoc;
-            document.getElementById('lblPhone').innerText = t.lblPhone;
-            document.getElementById('lblImg').innerText = t.lblImg;
-            document.getElementById('submitAdBtn').innerText = t.submitAd;
-            document.getElementById('btnCancel').innerText = t.cancel;
-            document.getElementById('adminModalTitle').innerText = t.adminModalTitle;
-            document.getElementById('lblAdminPass').innerText = t.lblAdminPass;
-            document.getElementById('btnAdminLogin').innerText = t.btnAdminLogin;
-            document.getElementById('btnAdminCancel').innerText = t.cancel;
-            document.getElementById('authNotice').innerText = t.authNotice;
-            document.getElementById('lblAuthEmail').innerText = t.lblAuthEmail;
-            document.getElementById('lblAuthPass').innerText = t.lblAuthPass;
-            document.getElementById('btnCancelAuth').innerText = t.cancel;
-            document.getElementById('footerText').innerText = t.footer;
-
+            document.getElementById('vipModalTitle').innerText = t.vipModalTitle;
+            document.getElementById('vipModalDesc').innerText = t.vipModalDesc;
+            document.getElementById('plan1Title').innerText = t.plan1Title;
+            document.getElementById('plan1Desc').innerText = t.plan1Desc;
+            document.getElementById('plan2Title').innerText = t.plan2Title;
+            document.getElementById('plan2Desc').innerText = t.plan2Desc;
+            document.getElementById('btnVipOrder').innerText = t.btnVipOrder;
+            document.getElementById('btnVipClose').innerText = t.cancel;
             renderAds(adsData);
         };
 
-        window.handleAdminClick = function() {
+        window.handleAdminClick = () => {
             const t = translations[currentLang];
             if (isAdmin) {
                 isAdmin = false;
-                const btn = document.getElementById('btnAdminToggle');
-                btn.innerText = t.adminBtn;
-                btn.classList.remove('logged-in');
+                document.getElementById('btnAdminToggle').innerText = t.adminBtn;
+                document.getElementById('btnAdminToggle').classList.remove('logged-in');
                 renderAds(adsData);
-            } else {
-                document.getElementById('adminModal').style.display = 'flex';
-            }
+            } else document.getElementById('adminModal').style.display = 'flex';
         };
+        window.closeAdminModal = () => document.getElementById('adminModal').style.display = 'none';
 
-        window.closeAdminModal = function() {
-            document.getElementById('adminModal').style.display = 'none';
-            document.getElementById('adminPassInput').value = '';
-        };
-
-        window.verifyAdmin = function() {
+        window.verifyAdmin = () => {
             const t = translations[currentLang];
-            const pass = document.getElementById('adminPassInput').value;
-            if (pass === ADMIN_PASSWORD) {
+            if (document.getElementById('adminPassInput').value === ADMIN_PASSWORD) {
                 isAdmin = true;
-                const btn = document.getElementById('btnAdminToggle');
-                btn.innerText = t.adminLogout;
-                btn.classList.add('logged-in');
+                document.getElementById('btnAdminToggle').innerText = t.adminLogout;
+                document.getElementById('btnAdminToggle').classList.add('logged-in');
                 closeAdminModal();
                 alert(t.adminSuccess);
                 renderAds(adsData);
-            } else {
-                alert(t.wrongPass);
-            }
+            } else alert("Wrong Password!");
         };
 
-        window.deletePost = async function(id, isSample) {
-            const t = translations[currentLang];
-            if (!confirm(t.confirmDelete)) return;
-
+        window.togglePin = async (id, isSample, currentState) => {
+            const newState = !currentState;
             if (!isSample && db) {
-                try {
-                    await deleteDoc(doc(db, "ads", id));
-                } catch (e) {
-                    console.error("Delete error:", e);
-                }
+                try { await updateDoc(doc(db, "ads", id), { isPinned: newState }); } catch (e) {}
+            }
+            adsData = adsData.map(ad => ad.id === id ? { ...ad, isPinned: newState } : ad);
+            renderAds(adsData);
+        };
+
+        window.deletePost = async (id, isSample) => {
+            if (!confirm("Delete this post?")) return;
+            if (!isSample && db) {
+                try { await deleteDoc(doc(db, "ads", id)); } catch (e) {}
             }
             adsData = adsData.filter(ad => ad.id !== id);
             renderAds(adsData);
         };
 
         async function loadFirebaseAds() {
-            if (!db) {
-                renderAds(adsData);
-                return;
-            }
+            if (!db) { renderAds(adsData); return; }
             try {
                 const q = query(collection(db, "ads"), orderBy("createdAt", "desc"));
-                const querySnapshot = await getDocs(q);
+                const snap = await getDocs(q);
                 const dbAds = [];
-                querySnapshot.forEach((docSnap) => {
-                    dbAds.push({ id: docSnap.id, isSample: false, ...docSnap.data() });
-                });
+                snap.forEach(d => dbAds.push({ id: d.id, isSample: false, ...d.data() }));
                 adsData = [...dbAds, ...adsData];
-                renderAds(adsData);
-            } catch (err) {
-                console.log("Loading default ads:", err);
-                renderAds(adsData);
-            }
+            } catch (e) {}
+            renderAds(adsData);
         }
 
         function compressImage(file) {
             return new Promise((resolve) => {
                 const reader = new FileReader();
                 reader.readAsDataURL(file);
-                reader.onload = (event) => {
+                reader.onload = (e) => {
                     const img = new Image();
-                    img.src = event.target.result;
+                    img.src = e.target.result;
                     img.onload = () => {
                         const canvas = document.createElement('canvas');
                         const maxWidth = 600;
-                        const scaleSize = maxWidth / img.width;
+                        const scale = maxWidth / img.width;
                         canvas.width = maxWidth;
-                        canvas.height = img.height * scaleSize;
-                        const ctx = canvas.getContext('2d');
-                        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                        canvas.height = img.height * scale;
+                        canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
                         resolve(canvas.toDataURL('image/jpeg', 0.7));
                     };
                 };
             });
         }
 
-        window.renderAds = function(data) {
+        window.renderAds = (data) => {
             const t = translations[currentLang];
             const grid = document.getElementById('adsGrid');
             grid.innerHTML = '';
-            data.forEach(ad => {
-                const mediaHtml = ad.image 
-                    ? `<img src="${ad.image}" alt="${ad.title}">` 
-                    : `${ad.icon || '📦'}`;
+            const sorted = [...data].sort((a, b) => (b.isPinned ? 1 : 0) - (a.isPinned ? 1 : 0));
+            sorted.forEach(ad => {
+                const mediaHtml = ad.image ? `<img src="${ad.image}" alt="${ad.title}">` : `${ad.icon || '📦'}`;
+                const pinnedBadge = ad.isPinned ? `<span class="pinned-tag">${t.pinnedTag}</span>` : '';
                 const canDelete = isAdmin || (currentUser && ad.authorEmail === currentUser.email && !ad.isSample);
-                const deleteHtml = canDelete 
-                    ? `<button class="delete-btn" onclick="deletePost('${ad.id}', ${ad.isSample})">${t.deleteBtn}</button>` 
-                    : '';
-                const authorHtml = ad.authorEmail ? `<div class="ad-author">✉️ ${ad.authorEmail}</div>` : '';
+                const adminBtns = `<div class="admin-actions">
+                    ${isAdmin ? `<button class="pin-btn" onclick="togglePin('${ad.id}', ${ad.isSample}, ${ad.isPinned})">⭐ VIP</button>` : ''}
+                    ${canDelete ? `<button class="delete-btn" onclick="deletePost('${ad.id}', ${ad.isSample})">${t.deleteBtn}</button>` : ''}
+                </div>`;
                 grid.innerHTML += `
-                    <div class="ad-card">
+                    <div class="ad-card ${ad.isPinned ? 'pinned' : ''}">
                         <div>
                             <div class="ad-img">
                                 <span class="ad-badge">${ad.category}</span>
-                                ${deleteHtml}
+                                ${pinnedBadge}
+                                ${adminBtns}
                                 ${mediaHtml}
                             </div>
                             <div class="ad-body">
                                 <h3>${ad.title}</h3>
                                 <div class="ad-price">${ad.price}</div>
                                 <p class="ad-loc">📍 ${ad.location}</p>
-                                ${authorHtml}
+                                <div class="ad-author">✉️ ${ad.authorEmail || ''}</div>
                             </div>
                         </div>
                         <div style="padding: 0 1.1rem 1.1rem;">
@@ -1129,31 +1026,20 @@
             });
         };
 
-        window.filterCategory = function(cat, btn) {
+        window.filterCategory = (cat, btn) => {
             document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
             btn.classList.add('active');
-            if (cat === 'all') {
-                renderAds(adsData);
-            } else {
-                const filtered = adsData.filter(ad => ad.category === cat);
-                renderAds(filtered);
-            }
+            renderAds(cat === 'all' ? adsData : adsData.filter(ad => ad.category === cat));
         };
 
-        window.filterAds = function() {
+        window.filterAds = () => {
             const term = document.getElementById('searchInput').value.toLowerCase();
-            const filtered = adsData.filter(ad => 
-                ad.title.toLowerCase().includes(term) || 
-                ad.location.toLowerCase().includes(term) ||
-                ad.category.toLowerCase().includes(term)
-            );
-            renderAds(filtered);
+            renderAds(adsData.filter(ad => ad.title.toLowerCase().includes(term) || ad.location.toLowerCase().includes(term)));
         };
 
-        window.closeModal = function() { document.getElementById('adModal').style.display = 'none'; };
+        window.closeModal = () => document.getElementById('adModal').style.display = 'none';
 
-        window.addNewAd = async function() {
-            const t = translations[currentLang];
+        window.addNewAd = async () => {
             const title = document.getElementById('adTitle').value;
             const category = document.getElementById('adCategory').value;
             const price = document.getElementById('adPrice').value;
@@ -1162,31 +1048,18 @@
             const fileInput = document.getElementById('adImageFile');
             const submitBtn = document.getElementById('submitAdBtn');
 
-            if (!title || !price || !location) {
-                alert("Please fill in all required fields!");
-                return;
-            }
-
-            submitBtn.innerText = t.saving;
+            if (!title || !price || !location) { alert("Fill all fields!"); return; }
             submitBtn.disabled = true;
 
             let base64Image = "";
-            if (fileInput.files && fileInput.files[0]) {
-                base64Image = await compressImage(fileInput.files[0]);
-            }
+            if (fileInput.files && fileInput.files[0]) base64Image = await compressImage(fileInput.files[0]);
 
             const icons = { "موټر": "🚗", "موبایل": "📱", "کورونه": "🏠", "خدمات": "💻" };
-            const authorEmail = currentUser ? currentUser.email : "admin@rahimyads.com";
             const newAdObj = {
-                title,
-                category,
-                price,
-                location,
-                phone,
-                authorEmail,
-                image: base64Image,
-                icon: icons[category] || "📦",
-                createdAt: Date.now()
+                title, category, price, location, phone,
+                isPinned: false,
+                authorEmail: currentUser ? currentUser.email : "admin@rahimyads.com",
+                image: base64Image, icon: icons[category] || "📦", createdAt: Date.now()
             };
 
             let savedId = "local_" + Date.now();
@@ -1194,20 +1067,16 @@
                 try {
                     const docRef = await addDoc(collection(db, "ads"), newAdObj);
                     savedId = docRef.id;
-                } catch (err) {
-                    console.log("Saved locally:", err);
-                }
+                } catch (e) {}
             }
 
             adsData.unshift({ id: savedId, isSample: false, ...newAdObj });
             renderAds(adsData);
             closeModal();
-
             document.getElementById('adTitle').value = '';
             document.getElementById('adPrice').value = '';
             document.getElementById('adLocation').value = '';
             fileInput.value = '';
-            submitBtn.innerText = t.submitAd;
             submitBtn.disabled = false;
         };
 
