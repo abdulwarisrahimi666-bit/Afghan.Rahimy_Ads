@@ -9,12 +9,10 @@
         
         :root {
             --bg-main: #050814;
-            --bg-secondary: #0b1126;
-            --glass: rgba(17, 25, 54, 0.72);
-            --glass-border: rgba(255, 255, 255, 0.1);
+            --glass: rgba(17, 25, 54, 0.75);
+            --glass-border: rgba(255, 255, 255, 0.12);
             --primary: #3b82f6;
             --cyan: #06b6d4;
-            --purple: #8b5cf6;
             --gold: #f59e0b;
             --gold-light: #fcd34d;
             --text: #f8fafc;
@@ -23,558 +21,144 @@
             --danger: #ef4444;
         }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Noto Naskh Arabic', 'Poppins', sans-serif;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Noto Naskh Arabic', 'Poppins', sans-serif; }
+        body { background-color: var(--bg-main); color: var(--text); line-height: 1.6; overflow-x: hidden; position: relative; }
 
-        body {
-            background-color: var(--bg-main);
-            color: var(--text);
-            line-height: 1.6;
-            overflow-x: hidden;
-            position: relative;
-        }
-
-        /* Animated Background Glows */
-        .bg-orb {
-            position: fixed;
-            border-radius: 50%;
-            filter: blur(110px);
-            z-index: -1;
-            opacity: 0.45;
-            animation: floatOrb 12s infinite alternate ease-in-out;
-        }
+        .bg-orb { position: fixed; border-radius: 50%; filter: blur(110px); z-index: -1; opacity: 0.45; animation: floatOrb 12s infinite alternate ease-in-out; }
         .orb-1 { width: 380px; height: 380px; background: #2563eb; top: -100px; right: -80px; }
         .orb-2 { width: 320px; height: 320px; background: #7c3aed; bottom: 10%; left: -80px; animation-delay: 3s; }
-        .orb-3 { width: 260px; height: 260px; background: #0891b2; top: 45%; right: 20%; animation-delay: 6s; }
+        @keyframes floatOrb { 0% { transform: translate(0, 0) scale(1); } 100% { transform: translate(30px, 40px) scale(1.12); } }
 
-        @keyframes floatOrb {
-            0% { transform: translate(0, 0) scale(1); }
-            100% { transform: translate(30px, 40px) scale(1.12); }
-        }
-
-        /* Top Dates Bar (Hijri Shamsi, Hijri Qamari, Gregorian + Live Clock) */
         .top-dates-bar {
             background: linear-gradient(90deg, #090d24, #131c42, #090d24);
             border-bottom: 1px solid rgba(59, 130, 246, 0.25);
             padding: 0.5rem 4%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 8px;
-            font-size: 0.85rem;
-            color: #e2e8f0;
+            display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+            font-size: 0.85rem; color: #e2e8f0;
         }
-
-        .dates-group {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            flex-wrap: wrap;
-        }
-
-        .date-pill {
-            background: rgba(255, 255, 255, 0.06);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            padding: 3px 10px;
-            border-radius: 20px;
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-        }
-
+        .dates-group { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+        .date-pill { background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.1); padding: 3px 10px; border-radius: 20px; }
         .date-pill span.label { color: #38bdf8; font-weight: 600; }
-        .live-clock {
-            color: var(--gold-light);
-            font-weight: bold;
-            background: rgba(245, 158, 11, 0.12);
-            border: 1px solid rgba(245, 158, 11, 0.3);
-            padding: 3px 12px;
-            border-radius: 20px;
-        }
+        .live-clock { color: var(--gold-light); font-weight: bold; background: rgba(245, 158, 11, 0.12); border: 1px solid rgba(245, 158, 11, 0.3); padding: 3px 12px; border-radius: 20px; }
 
-        /* Glassmorphism Header */
         header {
-            background: rgba(8, 13, 33, 0.82);
+            background: rgba(8, 13, 33, 0.85);
             backdrop-filter: blur(18px);
-            -webkit-backdrop-filter: blur(18px);
             padding: 0.9rem 4%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
+            display: flex; justify-content: space-between; align-items: center;
             border-bottom: 1px solid var(--glass-border);
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            flex-wrap: wrap;
-            gap: 10px;
+            position: sticky; top: 0; z-index: 100; flex-wrap: wrap; gap: 8px;
         }
 
         .logo {
-            font-size: 1.45rem;
-            font-weight: 800;
+            font-size: 1.4rem; font-weight: 800;
             background: linear-gradient(90deg, #60a5fa, #38bdf8, #fbbf24);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            display: flex;
-            align-items: center;
-            gap: 6px;
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
         }
 
-        .header-controls {
-            display: flex;
-            align-items: center;
-            gap: 7px;
-            flex-wrap: wrap;
-        }
+        .header-controls { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+        .lang-switch { display: flex; background: rgba(255, 255, 255, 0.06); border: 1px solid var(--glass-border); border-radius: 10px; overflow: hidden; }
+        .lang-btn { background: transparent; color: var(--text-muted); border: none; padding: 0.4rem 0.6rem; cursor: pointer; font-size: 0.82rem; font-weight: bold; }
+        .lang-btn.active { background: linear-gradient(135deg, var(--primary), var(--cyan)); color: white; }
 
-        .lang-switch {
-            display: flex;
-            background: rgba(255, 255, 255, 0.06);
-            border: 1px solid var(--glass-border);
-            border-radius: 10px;
-            overflow: hidden;
-        }
-
-        .lang-btn {
-            background: transparent;
-            color: var(--text-muted);
-            border: none;
-            padding: 0.42rem 0.65rem;
-            cursor: pointer;
-            font-size: 0.82rem;
-            font-weight: bold;
-            transition: 0.25s;
-        }
-
-        .lang-btn.active {
-            background: linear-gradient(135deg, var(--primary), var(--cyan));
-            color: white;
-        }
-
-        .btn-glow {
-            border: none;
-            border-radius: 10px;
-            padding: 0.5rem 0.95rem;
-            font-size: 0.85rem;
-            font-weight: bold;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-        }
-
-        .btn-glow:hover { transform: translateY(-2px); filter: brightness(1.1); }
-
-        .btn-add {
-            background: linear-gradient(135deg, #10b981, #059669);
-            color: #fff;
-            box-shadow: 0 4px 15px rgba(16, 185, 129, 0.35);
-        }
-
-        .btn-vip-plan {
-            background: linear-gradient(135deg, #f59e0b, #d97706);
-            color: #050814;
-            box-shadow: 0 4px 15px rgba(245, 158, 11, 0.35);
-        }
-
-        .btn-auth {
-            background: linear-gradient(135deg, #3b82f6, #6366f1);
-            color: white;
-        }
+        .btn-glow { border: none; border-radius: 10px; padding: 0.48rem 0.9rem; font-size: 0.84rem; font-weight: bold; cursor: pointer; transition: 0.3s; display: inline-flex; align-items: center; gap: 5px; }
+        .btn-add { background: linear-gradient(135deg, #10b981, #059669); color: #fff; }
+        .btn-vip-plan { background: linear-gradient(135deg, #f59e0b, #d97706); color: #050814; }
+        .btn-auth { background: linear-gradient(135deg, #3b82f6, #6366f1); color: white; }
         .btn-auth.logged { background: linear-gradient(135deg, #0d9488, #0f766e); }
-
-        .btn-admin {
-            background: rgba(255, 255, 255, 0.08);
-            color: var(--gold-light);
-            border: 1px solid rgba(251, 191, 36, 0.35);
-        }
+        .btn-admin { background: rgba(255, 255, 255, 0.08); color: var(--gold-light); border: 1px solid rgba(251, 191, 36, 0.35); }
         .btn-admin.logged-in { background: var(--danger); color: white; border-color: var(--danger); }
 
-        /* Hero Section */
-        .hero {
-            text-align: center;
-            padding: 3.5rem 5% 2.5rem;
-            position: relative;
-        }
-
-        .hero-tag {
-            display: inline-block;
-            background: rgba(56, 189, 248, 0.12);
-            border: 1px solid rgba(56, 189, 248, 0.35);
-            color: #38bdf8;
-            padding: 4px 14px;
-            border-radius: 30px;
-            font-size: 0.85rem;
-            margin-bottom: 1rem;
-        }
-
+        .hero { text-align: center; padding: 3rem 5% 2rem; }
         .hero h1 {
-            font-size: 2.4rem;
-            font-weight: 800;
-            margin-bottom: 0.8rem;
+            font-size: 2.3rem; font-weight: 800; margin-bottom: 0.7rem;
             background: linear-gradient(to left, #ffffff, #cbd5e1, #93c5fd);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
         }
-
-        .hero p {
-            color: var(--text-muted);
-            max-width: 720px;
-            margin: auto;
-            font-size: 1.05rem;
-        }
+        .hero p { color: var(--text-muted); max-width: 720px; margin: auto; }
 
         .search-box {
-            max-width: 660px;
-            margin: 1.8rem auto 0;
-            display: flex;
-            gap: 8px;
-            background: var(--glass);
-            backdrop-filter: blur(16px);
-            padding: 6px;
-            border-radius: 14px;
-            border: 1px solid rgba(96, 165, 250, 0.35);
-            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+            max-width: 650px; margin: 1.6rem auto 0; display: flex; gap: 8px;
+            background: var(--glass); padding: 6px; border-radius: 14px; border: 1px solid rgba(96, 165, 250, 0.35);
         }
+        .search-box input { flex: 1; padding: 0.75rem 1rem; border: none; background: transparent; color: white; font-size: 0.96rem; outline: none; }
+        .search-box button { padding: 0 1.5rem; background: linear-gradient(135deg, var(--primary), var(--cyan)); color: white; border: none; border-radius: 10px; cursor: pointer; font-weight: bold; }
 
-        .search-box input {
-            flex: 1;
-            padding: 0.75rem 1rem;
-            border: none;
-            background: transparent;
-            color: white;
-            font-size: 0.98rem;
-            outline: none;
-        }
-
-        .search-box button {
-            padding: 0 1.6rem;
-            background: linear-gradient(135deg, var(--primary), var(--cyan));
-            color: white;
-            border: none;
-            border-radius: 10px;
-            cursor: pointer;
-            font-weight: bold;
-            font-size: 0.95rem;
-            transition: 0.3s;
-        }
-
-        /* VIP Royal Banner */
-        .vip-banner {
-            max-width: 1220px;
-            margin: 1rem auto 1.5rem;
-            padding: 0 5%;
-        }
-
+        .vip-banner { max-width: 1220px; margin: 1rem auto 1.5rem; padding: 0 5%; }
         .vip-card {
-            background: linear-gradient(135deg, rgba(30, 58, 138, 0.75) 0%, rgba(15, 23, 42, 0.92) 100%);
-            backdrop-filter: blur(16px);
-            border: 2px solid transparent;
-            background-clip: padding-box;
-            position: relative;
-            border-radius: 20px;
-            padding: 1.8rem;
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: space-between;
-            gap: 1.4rem;
-            box-shadow: 0 15px 35px rgba(245, 158, 11, 0.18);
+            background: linear-gradient(135deg, rgba(30, 58, 138, 0.78) 0%, rgba(15, 23, 42, 0.94) 100%);
+            border: 2px solid var(--gold); border-radius: 20px; padding: 1.6rem;
+            display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.2rem;
+            box-shadow: 0 15px 35px rgba(245, 158, 11, 0.2);
         }
-
-        .vip-card::before {
-            content: "";
-            position: absolute;
-            inset: -2px;
-            border-radius: 21px;
-            background: linear-gradient(90deg, #f59e0b, #38bdf8, #8b5cf6, #f59e0b);
-            background-size: 300% 300%;
-            z-index: -1;
-            animation: borderGlow 5s linear infinite;
-        }
-
-        @keyframes borderGlow {
-            0% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-            100% { background-position: 0% 50%; }
-        }
-
-        .vip-badge {
-            background: linear-gradient(135deg, #fbbf24, #d97706);
-            color: #050814;
-            padding: 4px 14px;
-            border-radius: 20px;
-            font-size: 0.85rem;
-            font-weight: 800;
-            display: inline-block;
-            margin-bottom: 0.6rem;
-        }
-
-        .vip-text h2 { font-size: 1.45rem; color: #fff; margin-bottom: 0.4rem; }
+        .vip-badge { background: linear-gradient(135deg, #fbbf24, #d97706); color: #050814; padding: 4px 14px; border-radius: 20px; font-size: 0.85rem; font-weight: 800; display: inline-block; margin-bottom: 0.5rem; }
+        .vip-text h2 { font-size: 1.4rem; color: #fff; margin-bottom: 0.3rem; }
         .vip-text p { color: #cbd5e1; font-size: 0.95rem; max-width: 720px; }
+        .vip-btn { background: linear-gradient(135deg, #25D366, #16a34a); color: #050814; text-decoration: none; padding: 0.8rem 1.4rem; border-radius: 12px; font-weight: 800; display: inline-flex; align-items: center; gap: 8px; }
 
-        .vip-btn {
-            background: linear-gradient(135deg, #25D366, #16a34a);
-            color: #050814;
-            text-decoration: none;
-            padding: 0.85rem 1.5rem;
-            border-radius: 12px;
-            font-weight: 800;
-            font-size: 0.98rem;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            box-shadow: 0 8px 20px rgba(37, 211, 102, 0.35);
-            transition: 0.3s;
-        }
-        .vip-btn:hover { transform: scale(1.04); }
+        .categories { display: flex; justify-content: center; gap: 0.7rem; padding: 1rem 5% 1.5rem; flex-wrap: wrap; }
+        .cat-btn { background: var(--glass); color: var(--text); padding: 0.55rem 1.25rem; border-radius: 30px; border: 1px solid var(--glass-border); cursor: pointer; font-size: 0.9rem; }
+        .cat-btn.active { background: linear-gradient(135deg, var(--primary), var(--cyan)); border-color: transparent; font-weight: bold; }
 
-        /* Categories */
-        .categories {
-            display: flex;
-            justify-content: center;
-            gap: 0.75rem;
-            padding: 1rem 5% 1.5rem;
-            flex-wrap: wrap;
-        }
-
-        .cat-btn {
-            background: var(--glass);
-            color: var(--text);
-            padding: 0.6rem 1.3rem;
-            border-radius: 30px;
-            border: 1px solid var(--glass-border);
-            cursor: pointer;
-            font-size: 0.92rem;
-            transition: 0.3s;
-        }
-
-        .cat-btn:hover { border-color: var(--cyan); }
-        .cat-btn.active {
-            background: linear-gradient(135deg, var(--primary), var(--cyan));
-            border-color: transparent;
-            box-shadow: 0 5px 15px rgba(59, 130, 246, 0.4);
-            font-weight: bold;
-        }
-
-        /* Main Container & Cards */
         .container { padding: 1rem 5% 2.5rem; max-width: 1220px; margin: auto; }
-        .section-title {
-            font-size: 1.5rem;
-            margin-bottom: 1.5rem;
-            border-inline-start: 4px solid var(--cyan);
-            padding-inline-start: 14px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
+        .section-title { font-size: 1.45rem; margin-bottom: 1.4rem; border-inline-start: 4px solid var(--cyan); padding-inline-start: 14px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
 
-        .ads-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-            gap: 1.6rem;
-        }
-
+        .ads-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1.5rem; }
         .ad-card {
-            background: var(--glass);
-            backdrop-filter: blur(14px);
-            border-radius: 18px;
-            overflow: hidden;
-            border: 1px solid var(--glass-border);
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            position: relative;
-            transition: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+            background: var(--glass); border-radius: 18px; overflow: hidden; border: 1px solid var(--glass-border);
+            display: flex; flex-direction: column; justify-content: space-between; position: relative; transition: 0.3s;
         }
+        .ad-card:hover { transform: translateY(-6px); border-color: rgba(56, 189, 248, 0.5); }
+        .ad-card.pinned { border: 2px solid var(--gold); box-shadow: 0 10px 28px rgba(245, 158, 11, 0.22); }
 
-        .ad-card:hover {
-            transform: translateY(-7px);
-            border-color: rgba(56, 189, 248, 0.5);
-            box-shadow: 0 18px 35px rgba(0, 0, 0, 0.5);
-        }
+        .ad-img { height: 190px; background: linear-gradient(135deg, #1e293b, #0f172a); display: flex; align-items: center; justify-content: center; font-size: 3.6rem; position: relative; overflow: hidden; }
+        .ad-img img { width: 100%; height: 100%; object-fit: cover; }
+        .ad-badge { position: absolute; top: 12px; inset-inline-start: 12px; background: rgba(5, 8, 20, 0.85); padding: 4px 11px; border-radius: 8px; font-size: 0.8rem; color: #38bdf8; z-index: 2; }
+        .pinned-tag { position: absolute; bottom: 10px; inset-inline-start: 12px; background: linear-gradient(135deg, #fbbf24, #d97706); color: #050814; padding: 3px 10px; border-radius: 6px; font-size: 0.78rem; font-weight: 800; z-index: 2; }
+        .time-badge { position: absolute; bottom: 10px; inset-inline-end: 12px; background: rgba(5, 8, 20, 0.85); color: #e2e8f0; padding: 3px 9px; border-radius: 6px; font-size: 0.76rem; z-index: 2; }
 
-        .ad-card.pinned {
-            border: 2px solid var(--gold);
-            box-shadow: 0 10px 28px rgba(245, 158, 11, 0.22);
-        }
-
-        .ad-img {
-            height: 195px;
-            background: linear-gradient(135deg, #1e293b, #0f172a);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 3.8rem;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .ad-img img { width: 100%; height: 100%; object-fit: cover; transition: 0.4s; }
-        .ad-card:hover .ad-img img { transform: scale(1.06); }
-
-        .ad-badge {
-            position: absolute;
-            top: 12px;
-            inset-inline-start: 12px;
-            background: rgba(5, 8, 20, 0.85);
-            backdrop-filter: blur(6px);
-            padding: 4px 11px;
-            border-radius: 8px;
-            font-size: 0.8rem;
-            color: #38bdf8;
-            border: 1px solid rgba(56, 189, 248, 0.3);
-            z-index: 2;
-        }
-
-        .pinned-tag {
-            position: absolute;
-            bottom: 10px;
-            inset-inline-start: 12px;
-            background: linear-gradient(135deg, #fbbf24, #d97706);
-            color: #050814;
-            padding: 3px 10px;
-            border-radius: 6px;
-            font-size: 0.78rem;
-            font-weight: 800;
-            z-index: 2;
-        }
-
-        .time-badge {
-            position: absolute;
-            bottom: 10px;
-            inset-inline-end: 12px;
-            background: rgba(5, 8, 20, 0.85);
-            color: #e2e8f0;
-            padding: 3px 9px;
-            border-radius: 6px;
-            font-size: 0.76rem;
-            border: 1px solid rgba(255, 255, 255, 0.12);
-            z-index: 2;
-        }
-
-        .admin-actions {
-            position: absolute;
-            top: 12px;
-            inset-inline-end: 12px;
-            display: flex;
-            gap: 6px;
-            z-index: 5;
-        }
-
+        .admin-actions { position: absolute; top: 12px; inset-inline-end: 12px; display: flex; gap: 6px; z-index: 5; }
         .delete-btn { background: var(--danger); color: white; border: none; padding: 5px 9px; border-radius: 7px; font-size: 0.78rem; font-weight: bold; cursor: pointer; }
         .pin-btn { background: var(--gold); color: #050814; border: none; padding: 5px 9px; border-radius: 7px; font-size: 0.78rem; font-weight: bold; cursor: pointer; }
 
         .ad-body { padding: 1.2rem; }
-        .ad-body h3 { font-size: 1.15rem; margin-bottom: 0.3rem; color: #fff; }
         .ad-price { color: #34d399; font-size: 1.2rem; font-weight: 800; margin: 0.35rem 0; }
-        .ad-meta {
-            display: flex;
-            flex-direction: column;
-            gap: 4px;
-            font-size: 0.85rem;
-            color: var(--text-muted);
-            margin-top: 0.6rem;
-            padding-top: 0.6rem;
-            border-top: 1px solid rgba(255, 255, 255, 0.08);
-        }
+        .ad-meta { display: flex; flex-direction: column; gap: 4px; font-size: 0.85rem; color: var(--text-muted); margin-top: 0.6rem; padding-top: 0.6rem; border-top: 1px solid rgba(255, 255, 255, 0.08); }
+        .btn-whatsapp { display: block; text-align: center; background: linear-gradient(135deg, #25D366, #16a34a); color: #050814; text-decoration: none; padding: 0.65rem; border-radius: 10px; font-weight: 800; font-size: 0.95rem; }
 
-        .btn-whatsapp {
-            display: block;
-            text-align: center;
-            background: linear-gradient(135deg, #25D366, #16a34a);
-            color: #050814;
-            text-decoration: none;
-            padding: 0.68rem;
-            border-radius: 10px;
-            font-weight: 800;
-            font-size: 0.95rem;
-            transition: 0.3s;
-        }
-        .btn-whatsapp:hover { filter: brightness(1.08); }
+        /* Payment Box Style */
+        .pay-method-box { background: #1e293b; border: 1px solid #38bdf8; border-radius: 12px; padding: 0.9rem; margin-bottom: 1rem; font-size: 0.88rem; }
+        .pay-method-box p { margin-bottom: 0.35rem; }
+        .copy-num { background: #0f172a; color: var(--gold-light); padding: 2px 8px; border-radius: 6px; font-family: monospace; font-weight: bold; }
 
-        /* Extra Info Boxes */
-        .extra-section { margin-top: 3.5rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
-        .info-box {
-            background: var(--glass);
-            backdrop-filter: blur(14px);
-            padding: 1.5rem;
-            border-radius: 18px;
-            border: 1px solid var(--glass-border);
-        }
-        .info-box h3 { color: #38bdf8; margin-bottom: 1rem; font-size: 1.2rem; }
-        .info-item { padding: 0.8rem 0; border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
-        .info-item:last-child { border-bottom: none; }
-
-        /* Modals */
-        .modal {
-            display: none;
-            position: fixed;
-            top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(2, 6, 23, 0.86);
-            backdrop-filter: blur(8px);
-            z-index: 200;
-            justify-content: center;
-            align-items: center;
-            padding: 1rem;
-            overflow-y: auto;
-        }
-        .modal-content {
-            background: #0f172a;
-            padding: 1.7rem;
-            border-radius: 18px;
-            width: 100%;
-            max-width: 460px;
-            border: 1px solid rgba(96, 165, 250, 0.35);
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
-        }
-
-        .plan-card { background: #1e293b; border: 1px solid var(--gold); padding: 1rem; border-radius: 12px; margin-bottom: 0.9rem; }
-        .plan-card h4 { color: var(--gold-light); margin-bottom: 0.3rem; }
+        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(2, 6, 23, 0.88); z-index: 200; justify-content: center; align-items: center; padding: 1rem; overflow-y: auto; }
+        .modal-content { background: #0f172a; padding: 1.6rem; border-radius: 18px; width: 100%; max-width: 470px; border: 1px solid rgba(96, 165, 250, 0.35); max-height: 92vh; overflow-y: auto; }
+        .plan-card { background: #1e293b; border: 1px solid var(--gold); padding: 0.9rem; border-radius: 12px; margin-bottom: 0.8rem; }
+        .plan-card h4 { color: var(--gold-light); margin-bottom: 0.25rem; }
 
         .auth-tabs { display: flex; gap: 8px; margin-bottom: 1.2rem; background: #1e293b; padding: 5px; border-radius: 10px; }
         .auth-tab { flex: 1; padding: 0.55rem; border: none; background: transparent; color: var(--text-muted); border-radius: 8px; cursor: pointer; font-weight: bold; }
         .auth-tab.active { background: var(--primary); color: white; }
 
-        .form-group { margin-bottom: 0.9rem; }
-        .form-group label { display: block; margin-bottom: 0.3rem; font-size: 0.88rem; color: #cbd5e1; }
-        .form-group input, .form-group select {
-            width: 100%; padding: 0.7rem; border-radius: 10px;
-            border: 1px solid #334155; background: #1e293b; color: white; outline: none;
-        }
-        .form-group input:focus { border-color: var(--cyan); }
+        .form-group { margin-bottom: 0.85rem; }
+        .form-group label { display: block; margin-bottom: 0.3rem; font-size: 0.86rem; color: #cbd5e1; }
+        .form-group input, .form-group select { width: 100%; padding: 0.68rem; border-radius: 10px; border: 1px solid #334155; background: #1e293b; color: white; outline: none; }
 
-        .modal-actions { display: flex; gap: 10px; margin-top: 1.3rem; }
+        .modal-actions { display: flex; gap: 10px; margin-top: 1.2rem; }
         .btn-cancel { background: #334155; color: white; border: none; padding: 0.68rem 1.1rem; border-radius: 10px; cursor: pointer; flex: 1; font-weight: bold; }
 
-        footer {
-            text-align: center;
-            padding: 2rem 1rem;
-            margin-top: 3rem;
-            border-top: 1px solid var(--glass-border);
-            color: var(--text-muted);
-            font-size: 0.9rem;
-            background: rgba(5, 8, 20, 0.9);
-        }
+        /* Admin Payments List */
+        .payment-record { background: #1e293b; border: 1px solid #475569; padding: 0.8rem; border-radius: 10px; margin-bottom: 0.7rem; font-size: 0.85rem; }
+        .payment-record img { max-width: 100%; border-radius: 8px; margin-top: 0.5rem; max-height: 160px; object-fit: contain; }
 
-        @media (max-width: 650px) {
-            .hero h1 { font-size: 1.65rem; }
-            .top-dates-bar { justify-content: center; text-align: center; }
-        }
+        footer { text-align: center; padding: 2rem 1rem; margin-top: 3rem; border-top: 1px solid var(--glass-border); color: var(--text-muted); font-size: 0.9rem; }
+        @media (max-width: 650px) { .hero h1 { font-size: 1.6rem; } .top-dates-bar { justify-content: center; text-align: center; } }
     </style>
 </head>
 <body>
 
-    <!-- Background Orbs -->
     <div class="bg-orb orb-1"></div>
     <div class="bg-orb orb-2"></div>
-    <div class="bg-orb orb-3"></div>
 
     <!-- Top 3 Calendars Bar -->
     <div class="top-dates-bar">
@@ -586,7 +170,7 @@
         <div class="live-clock" id="liveClock">🕒 00:00:00</div>
     </div>
 
-    <!-- Sticky Glass Header -->
+    <!-- Header -->
     <header>
         <div class="logo">💎 Afghan Rahimy Ads</div>
         <div class="header-controls">
@@ -595,7 +179,7 @@
                 <button class="lang-btn" onclick="setLanguage('fa', this)">دری</button>
                 <button class="lang-btn" onclick="setLanguage('en', this)">EN</button>
             </div>
-            <button class="btn-glow btn-vip-plan" id="btnVipPlan" onclick="openVipModal()">⭐ VIP پلانونه</button>
+            <button class="btn-glow btn-vip-plan" id="btnVipPlan" onclick="openVipModal()">💳 پیسې تحویل / VIP</button>
             <button class="btn-glow btn-auth" id="btnUserAuth" onclick="openAuthModal()">👤 Sign In / Up</button>
             <button class="btn-glow btn-add" id="btnPostAd" onclick="handlePostAdClick()">+ نوی اعلان</button>
             <button class="btn-glow btn-admin" id="btnAdminToggle" onclick="handleAdminClick()">🔐 مدیر</button>
@@ -604,7 +188,6 @@
 
     <!-- Hero -->
     <section class="hero">
-        <span class="hero-tag" id="heroTag">✨ د افغانستان تر ټولو عصري ډیجیټل بازار</span>
         <h1 id="heroTitle">Afghan Rahimy Ads - ستاسو د باور وړ آنلاین بازار</h1>
         <p id="heroSub">د موټرو، موبایلونو، کورونو، کارموندنې او مسلکي تخنیکي خدماتو تر ټولو ستر آنلاین مرکز</p>
         <div class="search-box">
@@ -638,52 +221,63 @@
 
     <!-- Ads Grid -->
     <div class="container" id="ads">
-        <h2 class="section-title" id="latestAdsTitle">تازه اعلانات</h2>
+        <div class="section-title">
+            <span id="latestAdsTitle">تازه اعلانات</span>
+            <button id="btnViewPayments" style="display:none; background:#f59e0b; color:#050814; border:none; padding:6px 14px; border-radius:8px; font-weight:bold; cursor:pointer;" onclick="openPaymentsAdminModal()">💰 راغلي رسیدونه (Payments)</button>
+        </div>
         <div class="ads-grid" id="adsGrid"></div>
+    </div>
 
-        <div class="extra-section" id="extras">
-            <div class="info-box">
-                <h3 id="jobsTitle">💼 د کارموندنې اعلانونه (Jobs)</h3>
-                <div class="info-item">
-                    <strong>د کمپیوټر او ډیزاین کارکوونکی</strong>
-                    <p style="color: #94a3b8; font-size: 0.9rem;">کندهار ښار - معاش: ۱۵,۰۰۰ افغانۍ</p>
-                </div>
-                <div class="info-item">
-                    <strong>د پلور او مارکېټینګ استازی</strong>
-                    <p style="color: #94a3b8; font-size: 0.9rem;">کابل - معاش: ۲۰,۰۰۰ افغانۍ</p>
-                </div>
+    <!-- Payment & VIP Modal -->
+    <div class="modal" id="vipModal">
+        <div class="modal-content">
+            <h2 style="margin-bottom: 0.4rem; color: var(--gold-light);">💳 د پیسو تحویلولو او VIP کولو سیستم</h2>
+            <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.9rem;">خپل اعلان د پاڼې په سر کې کلک (VIP) کړئ یا د خدماتو فیس لاندې حسابونو ته ولېږئ:</p>
+            
+            <div class="plan-card">
+                <h4>🥇 اوونیز VIP پلان — ۵۰۰ افغانۍ | 💎 میاشتنی — ۱,۵۰۰ افغانۍ</h4>
+                <p style="font-size: 0.82rem; color: #cbd5e1;">ستاسو اعلان به په طلايي چوکاټ کې تر ټولو پورته کلک پاتې شي.</p>
             </div>
 
-            <div class="info-box">
-                <h3 id="noticesTitle">📢 مهمې خبرتیاوې او خدمات</h3>
-                <div class="info-item">
-                    <strong>د سافټویر او ویب سایټ جوړولو خدمات</strong>
-                    <p style="color: #94a3b8; font-size: 0.9rem;">موږ ستاسو د کاروبار لپاره اپلیکیشنونه، ویب سایټونه او ډیټابیسونه ډیزاین او جوړوو.</p>
-                </div>
-                <div class="info-item">
-                    <strong>خپل کاروبار دلته مشهور کړئ!</strong>
-                    <p style="color: #94a3b8; font-size: 0.9rem;">خپل توکي او خدمات زموږ په آنلاین بازار کې په وړیا ډول ثبت کړئ.</p>
-                </div>
+            <div class="pay-method-box">
+                <p><strong>📱 روشن M-Paisa / اتصالات mHawala / حساب:</strong> <span class="copy-num">0707065851</span></p>
+                <p><strong>🏦 د پیسو لېږلو وروسته خپل رسید دلته ثبت کړئ:</strong></p>
+            </div>
+
+            <div class="form-group">
+                <label>ستاسو نوم یا د اعلان نوم</label>
+                <input type="text" id="paySenderName" placeholder="د بېلګې په توګه: احمد - کرولا ۲۰۱۵">
+            </div>
+            <div class="form-group">
+                <label>تادیه شوې اندازه (په افغانیو)</label>
+                <input type="text" id="payAmount" placeholder="۵۰۰ افغانۍ">
+            </div>
+            <div class="form-group">
+                <label>د تادیې لاره او د رسید شمېره (Transaction ID)</label>
+                <input type="text" id="payMethod" placeholder="M-Paisa / عزیزي بانک / شمېره">
+            </div>
+            <div class="form-group">
+                <label>د رسید سکرین شاټ یا عکس پورته کړئ (اختیاري)</label>
+                <input type="file" id="payReceiptFile" accept="image/*">
+            </div>
+
+            <div class="modal-actions">
+                <button class="btn-glow btn-add" style="flex: 2; justify-content: center;" id="btnSubmitPayment" onclick="submitPaymentReceipt()">✅ رسید ثبت کړئ</button>
+                <button class="btn-cancel" onclick="closeVipModal()">بندول</button>
+            </div>
+            <div style="margin-top: 0.8rem; text-align: center;">
+                <a href="https://wa.me/93707065851?text=سلام،%20ما%20د%20VIP%20اعلان%20پیسې%20تحویل%20کړې." target="_blank" style="color: #25D366; font-size: 0.88rem; text-decoration: none; font-weight: bold;">💬 یا مستقیم په واټساپ کې رسید راولېږئ</a>
             </div>
         </div>
     </div>
 
-    <!-- VIP Modal -->
-    <div class="modal" id="vipModal">
+    <!-- Admin Payments Viewer Modal -->
+    <div class="modal" id="paymentsAdminModal">
         <div class="modal-content">
-            <h2 id="vipModalTitle" style="margin-bottom: 0.5rem; color: var(--gold-light);">⭐ خپل اعلان ځانګړی (VIP) کړئ</h2>
-            <p id="vipModalDesc" style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 1rem;">عادي اعلانات وړیا دي، خو د چټک پلور لپاره خپل اعلان د پاڼې په سر کې کلک (Pin) کړئ:</p>
-            <div class="plan-card">
-                <h4 id="plan1Title">🥇 اوونیز VIP پلان — ۵۰۰ افغانۍ</h4>
-                <p id="plan1Desc" style="font-size: 0.85rem; color: #cbd5e1;">ستاسو اعلان به د ۷ ورځو لپاره په طلايي چوکاټ کې د پاڼې په سر کې وي.</p>
-            </div>
-            <div class="plan-card">
-                <h4 id="plan2Title">💎 میاشتنی سوداګریز پلان — ۱,۵۰۰ افغانۍ</h4>
-                <p id="plan2Desc" style="font-size: 0.85rem; color: #cbd5e1;">ستاسو د شرکت یا دوکان لوی بېنر به د ۳۰ ورځو لپاره په لومړۍ پاڼه کې وي.</p>
-            </div>
+            <h2 style="margin-bottom: 1rem; color: var(--gold-light);">💰 د مشتریانو تحویل شوې پیسې</h2>
+            <div id="paymentsListContainer"><p style="color:#94a3b8;">تر اوسه کوم رسید نشته.</p></div>
             <div class="modal-actions">
-                <a href="https://wa.me/93707065851?text=سلام،%20غواړم%20خپل%20اعلان%20VIP%20کړم." target="_blank" class="btn-whatsapp" style="flex: 2; padding: 0.7rem;" id="btnVipOrder">💬 واټساپ کې فرمایش ورکړئ</a>
-                <button class="btn-cancel" id="btnVipClose" onclick="closeVipModal()">بندول</button>
+                <button class="btn-cancel" onclick="closePaymentsAdminModal()">بندول</button>
             </div>
         </div>
     </div>
@@ -695,7 +289,6 @@
                 <button class="auth-tab active" id="tabSignIn" onclick="switchAuthTab('signin')">Sign In (ننوتل)</button>
                 <button class="auth-tab" id="tabSignUp" onclick="switchAuthTab('signup')">Sign Up (نوی اکاونټ)</button>
             </div>
-            <p id="authNotice" style="font-size: 0.85rem; color: #94a3b8; margin-bottom: 1rem;">د اعلان ثبتولو لپاره خپل ایمېل او پټنوم داخل کړئ:</p>
             <div class="form-group">
                 <label>ایمېل ادرس (Email)</label>
                 <input type="email" id="authEmail" placeholder="example@gmail.com">
@@ -775,52 +368,25 @@
         import { getFirestore, collection, addDoc, getDocs, deleteDoc, updateDoc, doc, query, orderBy } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
         import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
 
-        // 1. Three Calendars & Live Clock Logic
+        // 3 Calendars + Clock
         function updateThreeCalendars() {
             const now = new Date();
-            try {
-                const shamsi = new Intl.DateTimeFormat('fa-AF-u-ca-persian', { year: 'numeric', month: 'long', day: 'numeric' }).format(now);
-                document.getElementById('shamsiDate').innerText = shamsi;
-            } catch (e) { document.getElementById('shamsiDate').innerText = "۱۴۰۵ هـ ش"; }
-
-            try {
-                const qamari = new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura', { year: 'numeric', month: 'long', day: 'numeric' }).format(now);
-                document.getElementById('qamariDate').innerText = qamari;
-            } catch (e) { document.getElementById('qamariDate').innerText = "۱۴۴۸ هـ ق"; }
-
-            const gregorian = new Intl.DateTimeFormat('en-US', { year: 'numeric', month: 'short', day: 'numeric', weekday: 'short' }).format(now);
-            document.getElementById('gregorianDate').innerText = gregorian;
-
-            const timeStr = now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-            document.getElementById('liveClock').innerText = `🕒 ${timeStr}`;
+            try { document.getElementById('shamsiDate').innerText = new Intl.DateTimeFormat('fa-AF-u-ca-persian', { year: 'numeric', month: 'long', day: 'numeric' }).format(now); } catch (e) { document.getElementById('shamsiDate').innerText = "۱۴۰۵ هـ ش"; }
+            try { document.getElementById('qamariDate').innerText = new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura', { year: 'numeric', month: 'long', day: 'numeric' }).format(now); } catch (e) { document.getElementById('qamariDate').innerText = "۱۴۴۸ هـ ق"; }
+            document.getElementById('gregorianDate').innerText = new Intl.DateTimeFormat('en-US', { year: 'numeric', month: 'short', day: 'numeric', weekday: 'short' }).format(now);
+            document.getElementById('liveClock').innerText = `🕒 ${now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', second: '2-digit' })}`;
         }
         setInterval(updateThreeCalendars, 1000);
         updateThreeCalendars();
 
-        // 2. Relative Time Formatter ("Time Ago" for Posts)
         function formatTimeAgo(timestamp, lang) {
             if (!timestamp) return lang === 'en' ? 'Recently' : 'تازه';
-            const diffSec = Math.floor((Date.now() - timestamp) / 1000);
-            const mins = Math.floor(diffSec / 60);
+            const mins = Math.floor((Date.now() - timestamp) / 60000);
             const hours = Math.floor(mins / 60);
             const days = Math.floor(hours / 24);
-
-            if (lang === 'ps') {
-                if (mins < 1) return "همدا اوس";
-                if (mins < 60) return `${mins} دقیقې مخکې`;
-                if (hours < 24) return `${hours} ساعته مخکې`;
-                return `${days} ورځې مخکې`;
-            } else if (lang === 'fa') {
-                if (mins < 1) return "همین حالا";
-                if (mins < 60) return `${mins} دقیقه پیش`;
-                if (hours < 24) return `${hours} ساعت پیش`;
-                return `${days} روز پیش`;
-            } else {
-                if (mins < 1) return "Just now";
-                if (mins < 60) return `${mins}m ago`;
-                if (hours < 24) return `${hours}h ago`;
-                return `${days}d ago`;
-            }
+            if (lang === 'ps') return mins < 1 ? "همدا اوس" : mins < 60 ? `${mins} دقیقې مخکې` : hours < 24 ? `${hours} ساعته مخکې` : `${days} ورځې مخکې`;
+            if (lang === 'fa') return mins < 1 ? "همین حالا" : mins < 60 ? `${mins} دقیقه پیش` : hours < 24 ? `${hours} ساعت پیش` : `${days} روز پیش`;
+            return mins < 1 ? "Just now" : mins < 60 ? `${mins}m ago` : hours < 24 ? `${hours}h ago` : `${days}d ago`;
         }
 
         function formatExactDate(timestamp) {
@@ -829,7 +395,6 @@
             return d.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }) + " • " + d.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
         }
 
-        // 3. Firebase Config
         const firebaseConfig = {
             apiKey: "AIzaSyDZtKhq25p3ua6qZX__u7Pe3n-CKcoi_3E",
             authDomain: "afghan-rahimy-ads.firebaseapp.com",
@@ -857,61 +422,69 @@
                 updateAuthButton();
                 renderAds(adsData);
             });
-        } catch (e) { console.log(e); }
+        } catch (e) {}
 
         const translations = {
             ps: {
-                dir: "rtl", heroTag: "✨ د افغانستان تر ټولو عصري ډیجیټل بازار",
-                vipPlanBtn: "⭐ VIP پلانونه", postAd: "+ نوی اعلان", signInUp: "👤 Sign In / Up", signOutUser: "👤 وتل",
+                dir: "rtl", vipPlanBtn: "💳 پیسې تحویل / VIP", postAd: "+ نوی اعلان", signInUp: "👤 Sign In / Up", signOutUser: "👤 وتل",
                 adminBtn: "🔐 مدیر", adminLogout: "🚪 وتل (مدیر)", heroTitle: "Afghan Rahimy Ads - ستاسو د باور وړ آنلاین بازار",
                 heroSub: "د موټرو، موبایلونو، کورونو، کارموندنې او مسلکي تخنیکي خدماتو تر ټولو ستر آنلاین مرکز",
-                searchPlaceholder: "څه شی لټوئ؟ (لکه: کرولا، آیفون، اپلیکیشن، کندهار...)", searchBtn: "لټون",
+                searchPlaceholder: "څه شی لټوئ؟...", searchBtn: "لټون",
                 vipBadge: "👑 ځانګړی اعلان - Afghan Rahimy Ads",
                 vipTitle: "موږ د نورو د کاروبارونو لپاره اپلیکیشنونه، ویب سایټونه او ډیټابیسونه جوړوو!",
                 vipSub: "د خپل شرکت، دوکان یا سوداګرۍ لپاره عصري موبایل اپلیکیشن، مسلکي ویب سایټ او خوندي ډیټابیس سیستم په لوړ کیفیت جوړ کړئ.",
                 vipBtn: "💬 همدا اوس اړیکه ونیسئ", catAll: "ټول اعلانات", catTech: "مسلکي خدمات", catCars: "موټر او وسایط",
                 catMobiles: "موبایل او الکترونیک", catHomes: "کورونه او ځمکې", latestAds: "تازه اعلانات",
                 contactWa: "💬 واټساپ کې اړیکه", deleteBtn: "🗑️ ډیلیټ", pinnedTag: "⭐ VIP اعلان",
-                loginRequired: "مهرباني وکړئ لومړی په خپل ایمېل (Sign In یا Sign Up) داخل شئ ترڅو اعلان ثبت کړای شئ!",
-                adminSuccess: "تاسو د مدیر په توګه داخل شوئ! اوس کولای شئ اعلانات VIP یا ډیلیټ کړئ."
+                loginRequired: "مهرباني وکړئ لومړی په خپل ایمېل (Sign In یا Sign Up) داخل شئ!",
+                adminSuccess: "تاسو د مدیر په توګه داخل شوئ!"
             },
             fa: {
-                dir: "rtl", heroTag: "✨ مدرن‌ترین بازار دیجیتال افغانستان",
-                vipPlanBtn: "⭐ پلان‌های VIP", postAd: "+ اعلان جدید", signInUp: "👤 Sign In / Up", signOutUser: "👤 خروج",
+                dir: "rtl", vipPlanBtn: "💳 پرداخت / VIP", postAd: "+ اعلان جدید", signInUp: "👤 Sign In / Up", signOutUser: "👤 خروج",
                 adminBtn: "🔐 مدیر", adminLogout: "🚪 خروج (مدیر)", heroTitle: "Afghan Rahimy Ads - بازار آنلاین قابل اعتماد شما",
                 heroSub: "بزرگترین مرکز آنلاین موترها، موبایل‌ها، خانه‌ها، کاریابی و خدمات مسلکی",
-                searchPlaceholder: "چه چیزی جستجو می‌کنید؟ (مثلاً: کرولا، آیفون، اپلیکیشن، کندهار...)", searchBtn: "جستجو",
+                searchPlaceholder: "جستجو...", searchBtn: "جستجو",
                 vipBadge: "👑 اعلان ویژه - Afghan Rahimy Ads",
                 vipTitle: "ما برای کسب‌وکارهای دیگر اپلیکیشن، وب‌سایت و دیتابیس می‌سازیم!",
-                vipSub: "برای شرکت، فروشگاه یا تجارت خود اپلیکیشن موبایل مدرن، وب‌سایت مسلکی و سیستم دیتابیس مطمئن با کیفیت عالی بسازید.",
+                vipSub: "برای شرکت، فروشگاه یا تجارت خود اپلیکیشن موبایل مدرن، وب‌سایت مسلکی و سیستم دیتابیس مطمئن بسازید.",
                 vipBtn: "💬 همین حالا تماس بگیرید", catAll: "همه اعلانات", catTech: "خدمات مسلکی", catCars: "موتر و وسایط",
                 catMobiles: "موبایل و الکترونیک", catHomes: "خانه و زمین", latestAds: "تازه‌ترین اعلانات",
                 contactWa: "💬 تماس در واتساپ", deleteBtn: "🗑️ حذف", pinnedTag: "⭐ اعلان VIP",
-                loginRequired: "لطفاً ابتدا با ایمیل خود وارد شوید (Sign In / Up) تا بتوانید اعلان ثبت کنید!",
-                adminSuccess: "شما به عنوان مدیر وارد شدید! اکنون می‌توانید اعلانات را VIP یا حذف کنید."
+                loginRequired: "لطفاً ابتدا با ایمیل خود وارد شوید!",
+                adminSuccess: "شما به عنوان مدیر وارد شدید!"
             },
             en: {
-                dir: "ltr", heroTag: "✨ Afghanistan's Most Modern Digital Marketplace",
-                vipPlanBtn: "⭐ VIP Plans", postAd: "+ Post Ad", signInUp: "👤 Sign In / Up", signOutUser: "👤 Logout",
+                dir: "ltr", vipPlanBtn: "💳 Payment / VIP", postAd: "+ Post Ad", signInUp: "👤 Sign In / Up", signOutUser: "👤 Logout",
                 adminBtn: "🔐 Admin", adminLogout: "🚪 Logout", heroTitle: "Afghan Rahimy Ads - Your Trusted Online Marketplace",
-                heroSub: "The largest online hub for vehicles, electronics, real estate, jobs, and professional tech services",
-                searchPlaceholder: "What are you looking for? (e.g. Corolla, iPhone, App, Kandahar...)", searchBtn: "Search",
+                heroSub: "The largest online hub for vehicles, electronics, real estate, jobs, and tech services",
+                searchPlaceholder: "Search...", searchBtn: "Search",
                 vipBadge: "👑 Featured Ad - Afghan Rahimy Ads",
                 vipTitle: "We Build Apps, Websites & Databases for Businesses!",
-                vipSub: "Get a modern mobile app, professional website, and secure database system built for your company or business.",
+                vipSub: "Get a modern mobile app, professional website, and secure database system built for your business.",
                 vipBtn: "💬 Contact Us Now", catAll: "All Ads", catTech: "Services", catCars: "Vehicles",
                 catMobiles: "Electronics", catHomes: "Real Estate", latestAds: "Latest Advertisements",
                 contactWa: "💬 Contact on WhatsApp", deleteBtn: "🗑️ Delete", pinnedTag: "⭐ VIP Ad",
-                loginRequired: "Please Sign In or Sign Up with your email first to post an ad!",
-                adminSuccess: "Logged in as Admin! You can now pin (VIP) or delete any post."
+                loginRequired: "Please Sign In or Sign Up first!",
+                adminSuccess: "Logged in as Admin!"
             }
         };
 
-        let adsData = [
+        // Persistent Hidden List for Built-in Sample Posts so when Admin deletes them, they stay deleted forever!
+        const defaultSamples = [
             { id: "sample1", isSample: true, isPinned: true, createdAt: Date.now() - 3600000, authorEmail: "admin@rahimyads.com", title: "د اپلیکیشنونو، ویب سایټونو او ډیټابیسونو جوړول", category: "خدمات", price: "مناسبه بیه", location: "کندهار او ټول افغانستان", icon: "💻", image: "", phone: "93707065851" },
             { id: "sample2", isSample: true, isPinned: false, createdAt: Date.now() - 18000000, authorEmail: "admin@rahimyads.com", title: "ټویوټا کرولا ماډل ۲۰۱۵ (Toyota Corolla)", category: "موټر", price: "۴۵۰,۰۰۰ افغانۍ", location: "کندهار، عینو مېنه", icon: "🚗", image: "", phone: "93707065851" },
             { id: "sample3", isSample: true, isPinned: false, createdAt: Date.now() - 86400000, authorEmail: "admin@rahimyads.com", title: "آیفون ۱۴ پرو مکس (iPhone 14 Pro Max)", category: "موبایل", price: "۵۲,۰۰۰ افغانۍ", location: "کابل، شهر نو", icon: "📱", image: "", phone: "93707065851" }
         ];
+
+        function getHiddenSamples() {
+            try { return JSON.parse(localStorage.getItem('rahimy_hidden_samples') || '[]'); } catch (e) { return []; }
+        }
+        function hideSampleForever(id) {
+            const list = getHiddenSamples();
+            if (!list.includes(id)) { list.push(id); localStorage.setItem('rahimy_hidden_samples', JSON.stringify(list)); }
+        }
+
+        let adsData = defaultSamples.filter(s => !getHiddenSamples().includes(s.id));
 
         window.openVipModal = () => document.getElementById('vipModal').style.display = 'flex';
         window.closeVipModal = () => document.getElementById('vipModal').style.display = 'none';
@@ -919,13 +492,8 @@
         function updateAuthButton() {
             const t = translations[currentLang];
             const btn = document.getElementById('btnUserAuth');
-            if (currentUser) {
-                btn.innerText = `${t.signOutUser} (${currentUser.email.split('@')[0]})`;
-                btn.classList.add('logged');
-            } else {
-                btn.innerText = t.signInUp;
-                btn.classList.remove('logged');
-            }
+            if (currentUser) { btn.innerText = `${t.signOutUser} (${currentUser.email.split('@')[0]})`; btn.classList.add('logged'); }
+            else { btn.innerText = t.signInUp; btn.classList.remove('logged'); }
         }
 
         window.openAuthModal = () => {
@@ -954,11 +522,7 @@
 
         window.handlePostAdClick = () => {
             const t = translations[currentLang];
-            if (!currentUser && !isAdmin) {
-                alert(t.loginRequired);
-                document.getElementById('authModal').style.display = 'flex';
-                return;
-            }
+            if (!currentUser && !isAdmin) { alert(t.loginRequired); document.getElementById('authModal').style.display = 'flex'; return; }
             document.getElementById('adModal').style.display = 'flex';
         };
 
@@ -969,7 +533,6 @@
             const t = translations[lang];
             document.getElementById('mainHtml').setAttribute('dir', t.dir);
             updateAuthButton();
-            document.getElementById('heroTag').innerText = t.heroTag;
             document.getElementById('btnVipPlan').innerText = t.vipPlanBtn;
             document.getElementById('btnPostAd').innerText = t.postAd;
             document.getElementById('btnAdminToggle').innerText = isAdmin ? t.adminLogout : t.adminBtn;
@@ -996,6 +559,7 @@
                 isAdmin = false;
                 document.getElementById('btnAdminToggle').innerText = t.adminBtn;
                 document.getElementById('btnAdminToggle').classList.remove('logged-in');
+                document.getElementById('btnViewPayments').style.display = 'none';
                 renderAds(adsData);
             } else document.getElementById('adminModal').style.display = 'flex';
         };
@@ -1007,11 +571,69 @@
                 isAdmin = true;
                 document.getElementById('btnAdminToggle').innerText = t.adminLogout;
                 document.getElementById('btnAdminToggle').classList.add('logged-in');
+                document.getElementById('btnViewPayments').style.display = 'inline-block';
                 closeAdminModal();
                 alert(t.adminSuccess);
                 renderAds(adsData);
             } else alert("Wrong Password!");
         };
+
+        // Payment System Functions
+        window.submitPaymentReceipt = async () => {
+            const sender = document.getElementById('paySenderName').value.trim();
+            const amount = document.getElementById('payAmount').value.trim();
+            const method = document.getElementById('payMethod').value.trim();
+            const fileInput = document.getElementById('payReceiptFile');
+            const btn = document.getElementById('btnSubmitPayment');
+
+            if (!sender || !amount || !method) { alert("مهرباني وکړئ نوم، اندازه او د تادیې لاره ولیکئ!"); return; }
+            btn.disabled = true;
+
+            let receiptImg = "";
+            if (fileInput.files && fileInput.files[0]) receiptImg = await compressImage(fileInput.files[0]);
+
+            const paymentObj = {
+                sender, amount, method, receiptImg,
+                userEmail: currentUser ? currentUser.email : "Guest",
+                createdAt: Date.now()
+            };
+
+            if (db) {
+                try { await addDoc(collection(db, "payments"), paymentObj); } catch (e) {}
+            }
+            alert("✅ ستاسو د تادیې رسید په بریالیتوب سره مدیر ته واستول شو! ستاسو اعلان به ډېر ژر VIP شي.");
+            document.getElementById('paySenderName').value = '';
+            document.getElementById('payAmount').value = '';
+            document.getElementById('payMethod').value = '';
+            fileInput.value = '';
+            btn.disabled = false;
+            closeVipModal();
+        };
+
+        window.openPaymentsAdminModal = async () => {
+            document.getElementById('paymentsAdminModal').style.display = 'flex';
+            const container = document.getElementById('paymentsListContainer');
+            container.innerHTML = "<p>لوډ کېږي...</p>";
+            if (!db) { container.innerHTML = "<p>ډیټابیس وصل نه دی.</p>"; return; }
+            try {
+                const q = query(collection(db, "payments"), orderBy("createdAt", "desc"));
+                const snap = await getDocs(q);
+                if (snap.empty) { container.innerHTML = "<p style='color:#94a3b8;'>تر اوسه کوم رسید نه دی ثبت شوی.</p>"; return; }
+                container.innerHTML = "";
+                snap.forEach(d => {
+                    const p = d.data();
+                    container.innerHTML += `
+                        <div class="payment-record">
+                            <strong>👤 ${p.sender}</strong> (${p.userEmail})<br>
+                            <span style="color:#34d399;">💵 اندازه: ${p.amount}</span> | <span>🏦 ${p.method}</span><br>
+                            <small style="color:#94a3b8;">🗓️ ${formatExactDate(p.createdAt)}</small>
+                            ${p.receiptImg ? `<br><img src="${p.receiptImg}">` : ''}
+                        </div>
+                    `;
+                });
+            } catch (e) { container.innerHTML = "<p>تېروتنه رامنځته شوه.</p>"; }
+        };
+        window.closePaymentsAdminModal = () => document.getElementById('paymentsAdminModal').style.display = 'none';
 
         window.togglePin = async (id, isSample, currentState) => {
             const newState = !currentState;
@@ -1023,23 +645,32 @@
         };
 
         window.deletePost = async (id, isSample) => {
-            if (!confirm("Delete this post?")) return;
-            if (!isSample && db) {
-                try { await deleteDoc(doc(db, "ads", id)); } catch (e) {}
+            if (!confirm("Delete this post permanently?")) return;
+            if (isSample) {
+                hideSampleForever(id);
+            } else if (db) {
+                try {
+                    await deleteDoc(doc(db, "ads", id));
+                } catch (e) {
+                    alert("Firebase Delete Error: " + e.message);
+                    return;
+                }
             }
             adsData = adsData.filter(ad => ad.id !== id);
             renderAds(adsData);
         };
 
         async function loadFirebaseAds() {
-            if (!db) { renderAds(adsData); return; }
+            const hidden = getHiddenSamples();
+            const activeSamples = defaultSamples.filter(s => !hidden.includes(s.id));
+            if (!db) { adsData = activeSamples; renderAds(adsData); return; }
             try {
                 const q = query(collection(db, "ads"), orderBy("createdAt", "desc"));
                 const snap = await getDocs(q);
                 const dbAds = [];
                 snap.forEach(d => dbAds.push({ id: d.id, isSample: false, ...d.data() }));
-                adsData = [...dbAds, ...adsData];
-            } catch (e) {}
+                adsData = [...dbAds, ...activeSamples];
+            } catch (e) { adsData = activeSamples; }
             renderAds(adsData);
         }
 
