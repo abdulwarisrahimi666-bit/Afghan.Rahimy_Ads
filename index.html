@@ -5,24 +5,22 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ستاسو د اعلاناتو، کارموندنې او خدماتو مرکز</title>
     <style>
-        @import url('https://googleapis.com');
-        
         :root {
             --primary: #2563eb;
-            --primary-hover: #1d4ed8;
             --dark: #0f172a;
             --card-bg: #1e293b;
             --text: #f8fafc;
             --text-muted: #94a3b8;
             --accent: #10b981;
             --whatsapp: #25D366;
+            --featured: #f59e0b;
         }
 
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Noto Naskh Arabic', Tahoma, sans-serif;
+            font-family: Tahoma, 'Segoe UI', Arial, sans-serif;
         }
 
         body {
@@ -31,10 +29,8 @@
             line-height: 1.6;
         }
 
-        /* Header */
         header {
             background: rgba(15, 23, 42, 0.95);
-            backdrop-filter: blur(10px);
             padding: 1rem 5%;
             display: flex;
             justify-content: space-between;
@@ -46,7 +42,7 @@
         }
 
         .logo {
-            font-size: 1.6rem;
+            font-size: 1.5rem;
             font-weight: 700;
             color: #60a5fa;
         }
@@ -61,11 +57,6 @@
             color: var(--text);
             text-decoration: none;
             font-weight: 600;
-            transition: 0.3s;
-        }
-
-        nav a:hover {
-            color: #60a5fa;
         }
 
         .btn-add {
@@ -74,68 +65,94 @@
             padding: 0.6rem 1.2rem;
             border: none;
             border-radius: 8px;
-            font-size: 1rem;
+            font-size: 0.95rem;
             cursor: pointer;
             font-weight: bold;
-            transition: 0.3s;
         }
 
-        .btn-add:hover {
-            background: #059669;
-            transform: translateY(-2px);
-        }
-
-        /* Hero & Search */
         .hero {
             text-align: center;
-            padding: 4rem 5% 3rem;
+            padding: 3.5rem 5% 2.5rem;
             background: radial-gradient(circle at top, #1e3a8a 0%, #0f172a 70%);
         }
 
         .hero h1 {
-            font-size: 2.5rem;
+            font-size: 2.2rem;
             margin-bottom: 0.8rem;
         }
 
         .hero p {
             color: var(--text-muted);
-            font-size: 1.1rem;
         }
 
         .search-box {
-            max-width: 650px;
-            margin: 2rem auto 0;
+            max-width: 600px;
+            margin: 1.8rem auto 0;
             display: flex;
             gap: 10px;
         }
 
         .search-box input {
             flex: 1;
-            padding: 0.9rem 1.2rem;
+            padding: 0.85rem 1rem;
             border-radius: 10px;
             border: 1px solid #475569;
-            background: rgba(15, 23, 42, 0.8);
+            background: #0f172a;
             color: white;
             font-size: 1rem;
-            outline: none;
-        }
-
-        .search-box input:focus {
-            border-color: var(--primary);
         }
 
         .search-box button {
-            padding: 0 1.8rem;
+            padding: 0 1.5rem;
             background: var(--primary);
             color: white;
             border: none;
             border-radius: 10px;
             cursor: pointer;
-            font-size: 1rem;
             font-weight: bold;
         }
 
-        /* Categories */
+        .featured-banner {
+            max-width: 1200px;
+            margin: 1.5rem auto 0;
+            padding: 0 5%;
+        }
+
+        .featured-card {
+            background: linear-gradient(135deg, #1e3a8a 0%, #0f172a 100%);
+            border: 2px solid var(--featured);
+            border-radius: 14px;
+            padding: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            box-shadow: 0 8px 25px rgba(245, 158, 11, 0.15);
+        }
+
+        .featured-tag {
+            background: var(--featured);
+            color: #0f172a;
+            font-weight: bold;
+            padding: 0.25rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            display: inline-block;
+            margin-bottom: 0.5rem;
+        }
+
+        .featured-card h2 {
+            font-size: 1.4rem;
+            color: #ffffff;
+            margin-bottom: 0.3rem;
+        }
+
+        .featured-card p {
+            color: #cbd5e1;
+            font-size: 0.95rem;
+        }
+
         .categories {
             display: flex;
             justify-content: center;
@@ -147,37 +164,33 @@
         .cat-btn {
             background: var(--card-bg);
             color: var(--text);
-            padding: 0.6rem 1.4rem;
+            padding: 0.6rem 1.3rem;
             border-radius: 25px;
             border: 1px solid #334155;
             cursor: pointer;
-            transition: 0.3s;
-            font-size: 0.95rem;
         }
 
-        .cat-btn:hover, .cat-btn.active {
+        .cat-btn.active {
             background: var(--primary);
             border-color: var(--primary);
         }
 
-        /* Main Container */
         .container {
-            padding: 2rem 5%;
-            max-width: 1300px;
+            padding: 1.5rem 5%;
+            max-width: 1200px;
             margin: auto;
         }
 
         .section-title {
-            font-size: 1.6rem;
+            font-size: 1.5rem;
             margin-bottom: 1.5rem;
             border-right: 4px solid var(--primary);
             padding-right: 12px;
         }
 
-        /* Ads Grid */
         .ads-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
             gap: 1.5rem;
         }
 
@@ -186,21 +199,18 @@
             border-radius: 14px;
             overflow: hidden;
             border: 1px solid #334155;
-            transition: 0.3s;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
         }
 
-        .ad-card:hover {
-            transform: translateY(-6px);
-            border-color: #60a5fa;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+        .ad-card.vip {
+            border: 2px solid var(--featured);
         }
 
         .ad-img {
-            height: 160px;
-            background: linear-gradient(45deg, #1e293b, #334155);
+            height: 150px;
+            background: #334155;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -219,13 +229,25 @@
             color: #60a5fa;
         }
 
+        .vip-badge {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: var(--featured);
+            color: #0f172a;
+            font-weight: bold;
+            padding: 3px 10px;
+            border-radius: 6px;
+            font-size: 0.8rem;
+        }
+
         .ad-body {
             padding: 1.2rem;
         }
 
         .ad-price {
             color: var(--accent);
-            font-size: 1.2rem;
+            font-size: 1.15rem;
             font-weight: bold;
             margin: 0.4rem 0;
         }
@@ -245,16 +267,10 @@
             padding: 0.6rem;
             border-radius: 8px;
             font-weight: bold;
-            transition: 0.3s;
         }
 
-        .btn-whatsapp:hover {
-            opacity: 0.9;
-        }
-
-        /* Extra Section: News & Jobs */
         .extra-section {
-            margin-top: 4rem;
+            margin-top: 3.5rem;
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
             gap: 1.5rem;
@@ -281,7 +297,6 @@
             border-bottom: none;
         }
 
-        /* Modal for New Ad */
         .modal {
             display: none;
             position: fixed;
@@ -298,15 +313,11 @@
 
         .modal-content {
             background: var(--card-bg);
-            padding: 2rem;
+            padding: 1.8rem;
             border-radius: 14px;
             width: 100%;
             max-width: 450px;
             border: 1px solid #475569;
-        }
-
-        .modal-content h2 {
-            margin-bottom: 1rem;
         }
 
         .form-group {
@@ -347,14 +358,14 @@
         footer {
             text-align: center;
             padding: 2rem;
-            margin-top: 4rem;
+            margin-top: 3rem;
             border-top: 1px solid #334155;
             color: var(--text-muted);
         }
 
         @media (max-width: 600px) {
             nav a { display: none; }
-            .hero h1 { font-size: 1.8rem; }
+            .hero h1 { font-size: 1.7rem; }
         }
     </style>
 </head>
@@ -373,13 +384,178 @@
         <h1>هر څه دلته واخلئ، وپلورئ او اعلان یې کړئ</h1>
         <p>د موټرو، موبایلونو، کورونو، کارموندنې او مسلکي خدماتو تر ټولو لوی آنلاین مرکز</p>
         <div class="search-box">
-            <input type="text" id="searchInput" onkeyup="filterAds()" placeholder="څه شی لټوئ؟ (لکه: کرولا، آیفون، کور، کندهار...)">
+            <input type="text" id="searchInput" onkeyup="filterAds()" placeholder="څه شی لټوئ؟ (لکه: کرولا، آیفون، اپلیکیشن، کندهار...)">
             <button onclick="filterAds()">لټون</button>
         </div>
     </section>
 
+    <div class="featured-banner">
+        <div class="featured-card">
+            <div>
+                <span class="featured-tag">⭐ تر ټولو مهم اعلان</span>
+                <h2>موږ د نورو د کاروبارونو لپاره اپلیکیشنونه، ویب سایټونه او ډیټابیسونه جوړوو!</h2>
+                <p>د خپل شرکت، دوکان یا سوداګرۍ لپاره عصري موبایل اپلیکیشن، مسلکي ویب سایټ او خوندي ډیټابیس سیستم په لوړ کیفیت جوړ کړئ.</p>
+            </div>
+            <a href="https://wa.me/93700000000" target="_blank" class="btn-whatsapp" style="padding: 0.8rem 1.5rem;">💬 همدا اوس اړیکه ونیسئ</a>
+        </div>
+    </div>
+
     <div class="categories">
         <button class="cat-btn active" onclick="filterCategory('all', this)">ټول اعلانات</button>
+        <button class="cat-btn" onclick="filterCategory('خدمات', this)">مسلکي خدمات</button>
         <button class="cat-btn" onclick="filterCategory('موټر', this)">موټر او وسایط</button>
         <button class="cat-btn" onclick="filterCategory('موبایل', this)">موبایل او الکترونیک</button>
         <button class="cat-btn" onclick="filterCategory('کورونه', this)">کورونه او ځمکې</button>
+    </div>
+
+    <div class="container" id="ads">
+        <h2 class="section-title">تازه او ځانګړي اعلانات</h2>
+        <div class="ads-grid" id="adsGrid"></div>
+
+        <div class="extra-section" id="extras">
+            <div class="info-box">
+                <h3>💼 د کارموندنې اعلانونه (Jobs)</h3>
+                <div class="info-item">
+                    <strong>د کمپیوټر او ډیزاین کارکوونکی</strong>
+                    <p style="color: #94a3b8; font-size: 0.9rem;">کندهار ښار - معاش: ۱۵,۰۰۰ افغانۍ</p>
+                </div>
+                <div class="info-item">
+                    <strong>د پلور او مارکېټینګ استازی</strong>
+                    <p style="color: #94a3b8; font-size: 0.9rem;">کابل - معاش: ۲۰,۰۰۰ افغانۍ</p>
+                </div>
+            </div>
+
+            <div class="info-box">
+                <h3>📢 مهمې خبرتیاوې او خدمات</h3>
+                <div class="info-item">
+                    <strong>د کاروبارونو ډیجیټل کول</strong>
+                    <p style="color: #94a3b8; font-size: 0.9rem;">موږ ستاسو د کاروبار لپاره اپلیکیشنونه، ویب سایټونه او ډیټابیسونه جوړوو.</p>
+                </div>
+                <div class="info-item">
+                    <strong>خپل کاروبار دلته مشهور کړئ!</strong>
+                    <p style="color: #94a3b8; font-size: 0.9rem;">خپل دوکان، شرکت یا خدمات مو زموږ په ویب سایټ کې ثبت کړئ.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="adModal">
+        <div class="modal-content">
+            <h2 style="margin-bottom: 1rem;">نوی اعلان ثبت کړئ</h2>
+            <div class="form-group">
+                <label>د توکي یا خدمت نوم</label>
+                <input type="text" id="adTitle" placeholder="د بېلګې په توګه: کرولا موټر">
+            </div>
+            <div class="form-group">
+                <label>کټګوري</label>
+                <select id="adCategory">
+                    <option value="خدمات">مسلکي خدمات</option>
+                    <option value="موټر">موټر او وسایط</option>
+                    <option value="موبایل">موبایل او الکترونیک</option>
+                    <option value="کورونه">کورونه او ځمکې</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>بیه (په افغانیو)</label>
+                <input type="text" id="adPrice" placeholder="د بېلګې په توګه: ۳۵۰,۰۰۰ افغانۍ">
+            </div>
+            <div class="form-group">
+                <label>ښار او پته</label>
+                <input type="text" id="adLocation" placeholder="د بېلګې په توګه: کندهار">
+            </div>
+            <div class="form-group">
+                <label>د واټساپ شمېره</label>
+                <input type="text" id="adPhone" placeholder="93700000000">
+            </div>
+            <div class="modal-actions">
+                <button class="btn-add" style="flex: 1;" onclick="addNewAd()">اعلان خپور کړئ</button>
+                <button class="btn-cancel" onclick="closeModal()">بندول</button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>© ۲۰۲۶ ټول حقوق خوندي دي - ستاسو د اعلاناتو، کارموندنې او خدماتو مرکز</p>
+    </footer>
+
+    <script>
+        let adsData = [
+            { title: "موږ د نورو د کاروبارونو لپاره اپلیکیشنونه، ویب سایټونه او ډیټابیسونه جوړوو", category: "خدمات", price: "په مناسب قیمت او لوړ کیفیت", location: "کندهار او ټول افغانستان", icon: "💻", phone: "93700000000", vip: true },
+            { title: "ټویوټا کرولا ماډل ۲۰۱۵", category: "موټر", price: "۴۵۰,۰۰۰ افغانۍ", location: "کندهار، عینو مېنه", icon: "🚗", phone: "93700000000", vip: false },
+            { title: "آیفون ۱۴ پرو مکس (پاک)", category: "موبایل", price: "۵۲,۰۰۰ افغانۍ", location: "کابل، شهر نو", icon: "📱", phone: "93700000000", vip: false },
+            { title: "عصري کور د کرایې لپاره", category: "کورونه", price: "۱۵,۰۰۰ افغانۍ / میاشت", location: "هرات، جاده ولایت", icon: "🏠", phone: "93700000000", vip: false }
+        ];
+
+        function renderAds(data) {
+            const grid = document.getElementById('adsGrid');
+            grid.innerHTML = '';
+            data.forEach(ad => {
+                grid.innerHTML += `
+                    <div class="ad-card ${ad.vip ? 'vip' : ''}">
+                        <div class="ad-img">
+                            <span class="ad-badge">${ad.category}</span>
+                            ${ad.vip ? '<span class="vip-badge">⭐ ځانګړی اعلان</span>' : ''}
+                            ${ad.icon}
+                        </div>
+                        <div class="ad-body">
+                            <h3>${ad.title}</h3>
+                            <div class="ad-price">${ad.price}</div>
+                            <p class="ad-loc">📍 ${ad.location}</p>
+                            <a href="https://wa.me/${ad.phone}" target="_blank" class="btn-whatsapp">💬 واټساپ کې اړیکه</a>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        function filterCategory(cat, btn) {
+            document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            if (cat === 'all') {
+                renderAds(adsData);
+            } else {
+                const filtered = adsData.filter(ad => ad.category === cat);
+                renderAds(filtered);
+            }
+        }
+
+        function filterAds() {
+            const term = document.getElementById('searchInput').value.toLowerCase();
+            const filtered = adsData.filter(ad =>
+                ad.title.toLowerCase().includes(term) ||
+                ad.location.toLowerCase().includes(term) ||
+                ad.category.toLowerCase().includes(term)
+            );
+            renderAds(filtered);
+        }
+
+        function openModal() { document.getElementById('adModal').style.display = 'flex'; }
+        function closeModal() { document.getElementById('adModal').style.display = 'none'; }
+
+        function addNewAd() {
+            const title = document.getElementById('adTitle').value;
+            const category = document.getElementById('adCategory').value;
+            const price = document.getElementById('adPrice').value;
+            const location = document.getElementById('adLocation').value;
+            const phone = document.getElementById('adPhone').value || "93700000000";
+
+            if (!title || !price || !location) {
+                alert("مهرباني وکړئ ټول اړین معلومات ډک کړئ!");
+                return;
+            }
+
+            const icons = { "موټر": "🚗", "موبایل": "📱", "کورونه": "🏠", "خدمات": "💻" };
+            adsData.unshift({ title, category, price, location, icon: icons[category] || "📦", phone, vip: false });
+            renderAds(adsData);
+            closeModal();
+
+            document.getElementById('adTitle').value = '';
+            document.getElementById('adPrice').value = '';
+            document.getElementById('adLocation').value = '';
+        }
+
+        renderAds(adsData);
+    </script>
+
+</body>
+</html>
