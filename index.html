@@ -1,10 +1,12 @@
 <!DOCTYPE html>
-<html lang="ps" dir="rtl">
+<html lang="ps" dir="rtl" id="mainHtml">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Afghan Rahimy Ads | د اعلاناتو، کارموندنې او خدماتو مرکز</title>
+    <title>Afghan Rahimy Ads - بازار او خدمات</title>
     <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;600;700&family=Poppins:wght@400;600;700&display=swap');
+        
         :root {
             --primary: #2563eb;
             --dark: #0f172a;
@@ -13,14 +15,15 @@
             --text-muted: #94a3b8;
             --accent: #10b981;
             --whatsapp: #25D366;
-            --featured: #f59e0b;
+            --gold: #f59e0b;
+            --danger: #ef4444;
         }
 
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: Tahoma, 'Segoe UI', Arial, sans-serif;
+            font-family: 'Noto Naskh Arabic', 'Poppins', Tahoma, sans-serif;
         }
 
         body {
@@ -29,9 +32,11 @@
             line-height: 1.6;
         }
 
+        /* Header */
         header {
-            background: rgba(15, 23, 42, 0.95);
-            padding: 1rem 5%;
+            background: rgba(15, 23, 42, 0.96);
+            backdrop-filter: blur(10px);
+            padding: 0.9rem 4%;
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -39,55 +44,119 @@
             position: sticky;
             top: 0;
             z-index: 100;
+            flex-wrap: wrap;
+            gap: 10px;
         }
 
         .logo {
-            font-size: 1.45rem;
+            font-size: 1.35rem;
             font-weight: 700;
             color: #60a5fa;
-        }
-
-        nav {
             display: flex;
-            gap: 1.5rem;
             align-items: center;
+            gap: 6px;
         }
 
-        nav a {
-            color: var(--text);
-            text-decoration: none;
-            font-weight: 600;
+        .header-controls {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .lang-switch {
+            display: flex;
+            background: var(--card-bg);
+            border: 1px solid #475569;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .lang-btn {
+            background: transparent;
+            color: var(--text-muted);
+            border: none;
+            padding: 0.45rem 0.65rem;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        .lang-btn.active {
+            background: var(--primary);
+            color: white;
         }
 
         .btn-add {
             background: var(--accent);
             color: #fff;
-            padding: 0.6rem 1.2rem;
+            padding: 0.5rem 0.95rem;
             border: none;
             border-radius: 8px;
-            font-size: 0.95rem;
+            font-size: 0.88rem;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .btn-add:hover {
+            background: #059669;
+        }
+
+        .btn-auth {
+            background: #1d4ed8;
+            color: white;
+            padding: 0.5rem 0.85rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 0.85rem;
             cursor: pointer;
             font-weight: bold;
         }
 
+        .btn-auth.logged {
+            background: #0f766e;
+        }
+
+        .btn-admin {
+            background: #334155;
+            color: #fbbf24;
+            padding: 0.5rem 0.8rem;
+            border: 1px solid #475569;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .btn-admin.logged-in {
+            background: var(--danger);
+            color: white;
+            border-color: var(--danger);
+        }
+
+        /* Hero & Search */
         .hero {
             text-align: center;
-            padding: 3.5rem 5% 2.5rem;
-            background: radial-gradient(circle at top, #1e3a8a 0%, #0f172a 70%);
+            padding: 3rem 5% 2rem;
+            background: radial-gradient(circle at top, #1e3a8a 0%, #0f172a 75%);
         }
 
         .hero h1 {
-            font-size: 2.2rem;
-            margin-bottom: 0.8rem;
+            font-size: 2.1rem;
+            margin-bottom: 0.7rem;
         }
 
         .hero p {
             color: var(--text-muted);
+            max-width: 700px;
+            margin: auto;
         }
 
         .search-box {
-            max-width: 600px;
-            margin: 1.8rem auto 0;
+            max-width: 620px;
+            margin: 1.6rem auto 0;
             display: flex;
             gap: 10px;
         }
@@ -99,11 +168,11 @@
             border: 1px solid #475569;
             background: #0f172a;
             color: white;
-            font-size: 1rem;
+            font-size: 0.95rem;
         }
 
         .search-box button {
-            padding: 0 1.5rem;
+            padding: 0 1.4rem;
             background: var(--primary);
             color: white;
             border: none;
@@ -112,62 +181,78 @@
             font-weight: bold;
         }
 
-        .featured-banner {
+        /* VIP Featured Banner */
+        .vip-banner {
             max-width: 1200px;
-            margin: 1.5rem auto 0;
+            margin: 1.5rem auto 0.5rem;
             padding: 0 5%;
         }
 
-        .featured-card {
-            background: linear-gradient(135deg, #1e3a8a 0%, #0f172a 100%);
-            border: 2px solid var(--featured);
-            border-radius: 14px;
-            padding: 1.5rem;
+        .vip-card {
+            background: linear-gradient(135deg, #1e3a8a 0%, #172554 100%);
+            border: 2px solid var(--gold);
+            border-radius: 16px;
+            padding: 1.6rem;
             display: flex;
-            justify-content: space-between;
-            align-items: center;
             flex-wrap: wrap;
-            gap: 1rem;
-            box-shadow: 0 8px 25px rgba(245, 158, 11, 0.15);
+            align-items: center;
+            justify-content: space-between;
+            gap: 1.2rem;
+            box-shadow: 0 10px 25px rgba(245, 158, 11, 0.15);
         }
 
-        .featured-tag {
-            background: var(--featured);
+        .vip-badge {
+            background: var(--gold);
             color: #0f172a;
-            font-weight: bold;
-            padding: 0.25rem 0.8rem;
+            padding: 3px 12px;
             border-radius: 20px;
             font-size: 0.85rem;
+            font-weight: bold;
             display: inline-block;
             margin-bottom: 0.5rem;
         }
 
-        .featured-card h2 {
-            font-size: 1.4rem;
-            color: #ffffff;
+        .vip-text h2 {
+            font-size: 1.45rem;
+            color: #fff;
             margin-bottom: 0.3rem;
         }
 
-        .featured-card p {
+        .vip-text p {
             color: #cbd5e1;
             font-size: 0.95rem;
         }
 
+        .vip-btn {
+            background: var(--whatsapp);
+            color: #0f172a;
+            text-decoration: none;
+            padding: 0.8rem 1.4rem;
+            border-radius: 10px;
+            font-weight: bold;
+            font-size: 1rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Categories */
         .categories {
             display: flex;
             justify-content: center;
-            gap: 0.8rem;
-            padding: 1.5rem 5%;
+            gap: 0.7rem;
+            padding: 1.2rem 5%;
             flex-wrap: wrap;
         }
 
         .cat-btn {
             background: var(--card-bg);
             color: var(--text);
-            padding: 0.6rem 1.3rem;
+            padding: 0.55rem 1.2rem;
             border-radius: 25px;
             border: 1px solid #334155;
             cursor: pointer;
+            font-size: 0.9rem;
         }
 
         .cat-btn.active {
@@ -175,23 +260,25 @@
             border-color: var(--primary);
         }
 
+        /* Main Container */
         .container {
-            padding: 1.5rem 5%;
+            padding: 1.2rem 5%;
             max-width: 1200px;
             margin: auto;
         }
 
         .section-title {
-            font-size: 1.5rem;
-            margin-bottom: 1.5rem;
-            border-right: 4px solid var(--primary);
-            padding-right: 12px;
+            font-size: 1.4rem;
+            margin-bottom: 1.3rem;
+            border-inline-start: 4px solid var(--primary);
+            padding-inline-start: 12px;
         }
 
+        /* Ads Grid */
         .ads-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 1.5rem;
+            gap: 1.4rem;
         }
 
         .ad-card {
@@ -202,10 +289,7 @@
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-        }
-
-        .ad-card.vip {
-            border: 2px solid var(--featured);
+            position: relative;
         }
 
         .ad-img {
@@ -228,8 +312,8 @@
         .ad-badge {
             position: absolute;
             top: 10px;
-            right: 10px;
-            background: rgba(15, 23, 42, 0.85);
+            inset-inline-start: 10px;
+            background: rgba(15, 23, 42, 0.88);
             padding: 3px 10px;
             border-radius: 6px;
             font-size: 0.8rem;
@@ -237,34 +321,43 @@
             z-index: 2;
         }
 
-        .vip-badge {
+        .delete-btn {
             position: absolute;
             top: 10px;
-            left: 10px;
-            background: var(--featured);
-            color: #0f172a;
-            font-weight: bold;
-            padding: 3px 10px;
+            inset-inline-end: 10px;
+            background: var(--danger);
+            color: white;
+            border: none;
+            padding: 5px 10px;
             border-radius: 6px;
             font-size: 0.8rem;
-            z-index: 2;
+            font-weight: bold;
+            cursor: pointer;
+            z-index: 5;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.4);
         }
 
         .ad-body {
-            padding: 1.2rem;
+            padding: 1.1rem;
         }
 
         .ad-price {
             color: var(--accent);
             font-size: 1.15rem;
             font-weight: bold;
-            margin: 0.4rem 0;
+            margin: 0.35rem 0;
         }
 
         .ad-loc {
-            font-size: 0.9rem;
+            font-size: 0.88rem;
             color: var(--text-muted);
-            margin-bottom: 1rem;
+            margin-bottom: 0.4rem;
+        }
+
+        .ad-author {
+            font-size: 0.78rem;
+            color: #64748b;
+            margin-bottom: 0.8rem;
         }
 
         .btn-whatsapp {
@@ -273,21 +366,23 @@
             background: var(--whatsapp);
             color: #0f172a;
             text-decoration: none;
-            padding: 0.65rem;
+            padding: 0.6rem;
             border-radius: 8px;
             font-weight: bold;
+            font-size: 0.95rem;
         }
 
+        /* Extra Section */
         .extra-section {
             margin-top: 3.5rem;
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 1.5rem;
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            gap: 1.4rem;
         }
 
         .info-box {
             background: var(--card-bg);
-            padding: 1.5rem;
+            padding: 1.4rem;
             border-radius: 14px;
             border: 1px solid #334155;
         }
@@ -298,7 +393,7 @@
         }
 
         .info-item {
-            padding: 0.8rem 0;
+            padding: 0.75rem 0;
             border-bottom: 1px solid #334155;
         }
 
@@ -306,6 +401,7 @@
             border-bottom: none;
         }
 
+        /* Modals */
         .modal {
             display: none;
             position: fixed;
@@ -313,7 +409,7 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background: rgba(0, 0, 0, 0.8);
+            background: rgba(0, 0, 0, 0.82);
             z-index: 200;
             justify-content: center;
             align-items: center;
@@ -326,18 +422,43 @@
             padding: 1.6rem;
             border-radius: 14px;
             width: 100%;
-            max-width: 460px;
+            max-width: 440px;
             border: 1px solid #475569;
         }
 
+        .auth-tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 1.2rem;
+            background: var(--dark);
+            padding: 5px;
+            border-radius: 10px;
+        }
+
+        .auth-tab {
+            flex: 1;
+            padding: 0.55rem;
+            border: none;
+            background: transparent;
+            color: var(--text-muted);
+            border-radius: 7px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .auth-tab.active {
+            background: var(--primary);
+            color: white;
+        }
+
         .form-group {
-            margin-bottom: 0.85rem;
+            margin-bottom: 0.9rem;
         }
 
         .form-group label {
             display: block;
             margin-bottom: 0.3rem;
-            font-size: 0.9rem;
+            font-size: 0.88rem;
         }
 
         .form-group input, .form-group select {
@@ -352,37 +473,31 @@
         .modal-actions {
             display: flex;
             gap: 10px;
-            margin-top: 1.2rem;
+            margin-top: 1.3rem;
         }
 
         .btn-cancel {
             background: #475569;
             color: white;
             border: none;
-            padding: 0.7rem 1.2rem;
+            padding: 0.65rem 1.1rem;
             border-radius: 8px;
             cursor: pointer;
             flex: 1;
         }
 
-        .loading-text {
-            text-align: center;
-            color: #60a5fa;
-            padding: 2rem;
-            font-size: 1.1rem;
-        }
-
         footer {
             text-align: center;
-            padding: 2rem;
+            padding: 2rem 1rem;
             margin-top: 3rem;
             border-top: 1px solid #334155;
             color: var(--text-muted);
+            font-size: 0.9rem;
         }
 
         @media (max-width: 600px) {
-            nav a { display: none; }
-            .hero h1 { font-size: 1.65rem; }
+            .hero h1 { font-size: 1.6rem; }
+            .logo { font-size: 1.15rem; }
         }
     </style>
 </head>
@@ -390,120 +505,165 @@
 
     <header>
         <div class="logo">🌟 Afghan Rahimy Ads</div>
-        <nav>
-            <a href="#ads">اعلانات</a>
-            <a href="#extras">کارموندنه او خبرتیاوې</a>
-            <button class="btn-add" onclick="openModal()">+ نوی اعلان ثبت کړئ</button>
-        </nav>
+        <div class="header-controls">
+            <div class="lang-switch">
+                <button class="lang-btn active" onclick="setLanguage('ps', this)">پښتو</button>
+                <button class="lang-btn" onclick="setLanguage('fa', this)">دری</button>
+                <button class="lang-btn" onclick="setLanguage('en', this)">EN</button>
+            </div>
+            <button class="btn-auth" id="btnUserAuth" onclick="openAuthModal()">👤 Sign In / Up</button>
+            <button class="btn-add" id="btnPostAd" onclick="handlePostAdClick()">+ نوی اعلان</button>
+            <button class="btn-admin" id="btnAdminToggle" onclick="handleAdminClick()">🔐 مدیر</button>
+        </div>
     </header>
 
     <section class="hero">
-        <h1>Afghan Rahimy Ads - ستاسو د باور وړ آنلاین بازار</h1>
-        <p>د موټرو، موبایلونو، کورونو، کارموندنې او مسلکي خدماتو تر ټولو لوی آنلاین مرکز</p>
+        <h1 id="heroTitle">Afghan Rahimy Ads - ستاسو د باور وړ آنلاین بازار</h1>
+        <p id="heroSub">د موټرو، موبایلونو، کورونو، کارموندنې او مسلکي خدماتو تر ټولو لوی آنلاین مرکز</p>
         <div class="search-box">
             <input type="text" id="searchInput" onkeyup="filterAds()" placeholder="څه شی لټوئ؟ (لکه: کرولا، آیفون، اپلیکیشن، کندهار...)">
-            <button onclick="filterAds()">لټون</button>
+            <button id="btnSearch" onclick="filterAds()">لټون</button>
         </div>
     </section>
 
-    <div class="featured-banner">
-        <div class="featured-card">
-            <div>
-                <span class="featured-tag">⭐ ځانګړی اعلان - Afghan Rahimy Ads</span>
-                <h2>موږ د نورو د کاروبارونو لپاره اپلیکیشنونه، ویب سایټونه او ډیټابیسونه جوړوو!</h2>
-                <p>د خپل شرکت، دوکان یا سوداګرۍ لپاره عصري موبایل اپلیکیشن، مسلکي ویب سایټ او خوندي ډیټابیس سیستم په لوړ کیفیت جوړ کړئ.</p>
+    <div class="vip-banner">
+        <div class="vip-card">
+            <div class="vip-text">
+                <span class="vip-badge" id="vipBadge">⭐ ځانګړی اعلان - Afghan Rahimy Ads</span>
+                <h2 id="vipTitle">موږ د نورو د کاروبارونو لپاره اپلیکیشنونه، ویب سایټونه او ډیټابیسونه جوړوو!</h2>
+                <p id="vipSub">د خپل شرکت، دوکان یا سوداګرۍ لپاره عصري موبایل اپلیکیشن، مسلکي ویب سایټ او خوندي ډیټابیس سیستم په لوړ کیفیت جوړ کړئ.</p>
             </div>
-            <a href="https://wa.me/93707065851?text=سلام، ستاسو د اپلیکیشن، ویب سایټ او ډیټابیس جوړولو خدماتو په اړه معلومات غواړم." target="_blank" class="btn-whatsapp" style="padding: 0.8rem 1.5rem;">💬 همدا اوس اړیکه ونیسئ</a>
+            <a id="vipLink" href="https://wa.me/93707065851?text=سلام،%20غواړم%20د%20خپل%20کاروبار%20لپاره%20اپلیکیشن،%20ویب%20سایټ%20یا%20ډیټابیس%20جوړ%20کړم." target="_blank" class="vip-btn">
+                <span id="vipBtnText">💬 همدا اوس اړیکه ونیسئ</span>
+            </a>
         </div>
     </div>
 
     <div class="categories">
-        <button class="cat-btn active" onclick="filterCategory('all', this)">ټول اعلانات</button>
-        <button class="cat-btn" onclick="filterCategory('خدمات', this)">مسلکي خدمات</button>
-        <button class="cat-btn" onclick="filterCategory('موټر', this)">موټر او وسایط</button>
-        <button class="cat-btn" onclick="filterCategory('موبایل', this)">موبایل او الکترونیک</button>
-        <button class="cat-btn" onclick="filterCategory('کورونه', this)">کورونه او ځمکې</button>
+        <button class="cat-btn active" id="catAll" onclick="filterCategory('all', this)">ټول اعلانات</button>
+        <button class="cat-btn" id="catTech" onclick="filterCategory('خدمات', this)">مسلکي خدمات</button>
+        <button class="cat-btn" id="catCars" onclick="filterCategory('موټر', this)">موټر او وسایط</button>
+        <button class="cat-btn" id="catMobiles" onclick="filterCategory('موبایل', this)">موبایل او الکترونیک</button>
+        <button class="cat-btn" id="catHomes" onclick="filterCategory('کورونه', this)">کورونه او ځمکې</button>
     </div>
 
     <div class="container" id="ads">
-        <h2 class="section-title">تازه او ځانګړي اعلانات</h2>
-        <div id="loadingStatus" class="loading-text">اعلانات پورته کېږي...</div>
+        <h2 class="section-title" id="latestAdsTitle">تازه اعلانات</h2>
         <div class="ads-grid" id="adsGrid"></div>
 
         <div class="extra-section" id="extras">
             <div class="info-box">
-                <h3>💼 د کارموندنې اعلانونه (Jobs)</h3>
+                <h3 id="jobsTitle">💼 د کارموندنې اعلانونه (Jobs)</h3>
                 <div class="info-item">
-                    <strong>د کمپیوټر او ډیزاین کارکوونکی</strong>
-                    <p style="color: #94a3b8; font-size: 0.9rem;">کندهار ښار - معاش: ۱۵,۰۰۰ افغانۍ</p>
+                    <strong id="job1Title">د کمپیوټر او ډیزاین کارکوونکی</strong>
+                    <p id="job1Desc" style="color: #94a3b8; font-size: 0.9rem;">کندهار ښار - معاش: ۱۵,۰۰۰ افغانۍ</p>
                 </div>
                 <div class="info-item">
-                    <strong>د پلور او مارکېټینګ استازی</strong>
-                    <p style="color: #94a3b8; font-size: 0.9rem;">کابل - معاش: ۲۰,۰۰۰ افغانۍ</p>
+                    <strong id="job2Title">د پلور او مارکېټینګ استازی</strong>
+                    <p id="job2Desc" style="color: #94a3b8; font-size: 0.9rem;">کابل - معاش: ۲۰,۰۰۰ افغانۍ</p>
                 </div>
             </div>
 
             <div class="info-box">
-                <h3>📢 مهمې خبرتیاوې او خدمات</h3>
+                <h3 id="noticesTitle">📢 مهمې خبرتیاوې او خدمات</h3>
                 <div class="info-item">
-                    <strong>د کاروبارونو ډیجیټل کول (Afghan Rahimy Ads)</strong>
-                    <p style="color: #94a3b8; font-size: 0.9rem;">موږ ستاسو د کاروبار لپاره اپلیکیشنونه، ویب سایټونه او ډیټابیسونه جوړوو. اړیکه: 0707065851</p>
+                    <strong id="notice1Title">د سافټویر او ویب سایټ جوړولو خدمات</strong>
+                    <p id="notice1Desc" style="color: #94a3b8; font-size: 0.9rem;">موږ ستاسو د کاروبار لپاره اپلیکیشنونه، ویب سایټونه او ډیټابیسونه ډیزاین او جوړوو.</p>
                 </div>
                 <div class="info-item">
-                    <strong>خپل کاروبار دلته مشهور کړئ!</strong>
-                    <p style="color: #94a3b8; font-size: 0.9rem;">خپل دوکان، شرکت یا خدمات مو زموږ په ویب سایټ کې ثبت کړئ.</p>
+                    <strong id="notice2Title">خپل کاروبار دلته مشهور کړئ!</strong>
+                    <p id="notice2Desc" style="color: #94a3b8; font-size: 0.9rem;">خپل توکي او خدمات زموږ په آنلاین بازار کې په وړیا ډول ثبت کړئ.</p>
                 </div>
             </div>
         </div>
     </div>
 
-    <div class="modal" id="adModal">
+    <!-- Modal for User Sign In / Sign Up -->
+    <div class="modal" id="authModal">
         <div class="modal-content">
-            <h2 style="margin-bottom: 1rem;">نوی اعلان ثبت کړئ</h2>
+            <div class="auth-tabs">
+                <button class="auth-tab active" id="tabSignIn" onclick="switchAuthTab('signin')">Sign In (ننوتل)</button>
+                <button class="auth-tab" id="tabSignUp" onclick="switchAuthTab('signup')">Sign Up (نوی اکاونټ)</button>
+            </div>
+            <p id="authNotice" style="font-size: 0.85rem; color: #94a3b8; margin-bottom: 1rem;">د اعلان ثبتولو لپاره خپل ایمېل او پټنوم داخل کړئ:</p>
             <div class="form-group">
-                <label>د توکي یا خدمت نوم *</label>
-                <input type="text" id="adTitle" placeholder="د بېلګې په توګه: کرولا موټر">
+                <label id="lblAuthEmail">ایمېل ادرس (Email)</label>
+                <input type="email" id="authEmail" placeholder="example@gmail.com">
             </div>
             <div class="form-group">
-                <label>کټګوري *</label>
+                <label id="lblAuthPass">پټنوم (Password - لږ تر لږه ۶ توري)</label>
+                <input type="password" id="authPass" placeholder="••••••">
+            </div>
+            <div class="modal-actions">
+                <button class="btn-add" style="flex: 2;" id="btnSubmitAuth" onclick="submitAuth()">Sign In</button>
+                <button class="btn-cancel" id="btnCancelAuth" onclick="closeAuthModal()">بندول</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal for New Ad -->
+    <div class="modal" id="adModal">
+        <div class="modal-content">
+            <h2 id="modalTitle" style="margin-bottom: 1rem;">نوی اعلان ثبت کړئ</h2>
+            <div class="form-group">
+                <label id="lblTitle">د توکي یا خدمت نوم</label>
+                <input type="text" id="adTitle" placeholder="Toyota Corolla 2015 / iPhone 14">
+            </div>
+            <div class="form-group">
+                <label id="lblCat">کټګوري</label>
                 <select id="adCategory">
-                    <option value="خدمات">مسلکي خدمات</option>
-                    <option value="موټر">موټر او وسایط</option>
-                    <option value="موبایل">موبایل او الکترونیک</option>
-                    <option value="کورونه">کورونه او ځمکې</option>
+                    <option value="خدمات">مسلکي خدمات / Services</option>
+                    <option value="موټر">موټر او وسایط / Vehicles</option>
+                    <option value="موبایل">موبایل او الکترونیک / Electronics</option>
+                    <option value="کورونه">کورونه او ځمکې / Real Estate</option>
                 </select>
             </div>
             <div class="form-group">
-                <label>بیه (په افغانیو) *</label>
-                <input type="text" id="adPrice" placeholder="د بېلګې په توګه: ۳۵۰,۰۰۰ افغانۍ">
+                <label id="lblPrice">بیه (په افغانیو یا ډالرو)</label>
+                <input type="text" id="adPrice" placeholder="450,000 AFN">
             </div>
             <div class="form-group">
-                <label>ښار او پته *</label>
-                <input type="text" id="adLocation" placeholder="د بېلګې په توګه: کندهار">
+                <label id="lblLoc">ښار او پته</label>
+                <input type="text" id="adLocation" placeholder="Kandahar / Kabul">
             </div>
             <div class="form-group">
-                <label>د واټساپ شمېره *</label>
+                <label id="lblPhone">د واټساپ شمېره</label>
                 <input type="text" id="adPhone" placeholder="93707065851">
             </div>
             <div class="form-group">
-                <label>د توکي عکس وټاکئ (اختیاري)</label>
+                <label id="lblImg">د توکي عکس انتخاب کړئ (اختیاري)</label>
                 <input type="file" id="adImageFile" accept="image/*">
             </div>
             <div class="modal-actions">
-                <button class="btn-add" id="submitBtn" style="flex: 1;" onclick="addNewAd()">اعلان خپور کړئ</button>
-                <button class="btn-cancel" onclick="closeModal()">بندول</button>
+                <button class="btn-add" style="flex: 2;" id="submitAdBtn" onclick="addNewAd()">اعلان خپور کړئ</button>
+                <button class="btn-cancel" id="btnCancel" onclick="closeModal()">بندول</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal for Admin Login -->
+    <div class="modal" id="adminModal">
+        <div class="modal-content">
+            <h2 id="adminModalTitle" style="margin-bottom: 1rem;">🔐 د مدیر ننوتل (Admin)</h2>
+            <div class="form-group">
+                <label id="lblAdminPass">د مدیر پټنوم (Password) ولیکئ:</label>
+                <input type="password" id="adminPassInput" placeholder="••••••">
+            </div>
+            <div class="modal-actions">
+                <button class="btn-add" style="flex: 2;" id="btnAdminLogin" onclick="verifyAdmin()">ننوتل</button>
+                <button class="btn-cancel" id="btnAdminCancel" onclick="closeAdminModal()">بندول</button>
             </div>
         </div>
     </div>
 
     <footer>
-        <p>© ۲۰۲۶ Afghan Rahimy Ads - ټول حقوق خوندي دي | واټساپ: 0707065851</p>
+        <p id="footerText">© ۲۰۲۶ Afghan Rahimy Ads - ټول حقوق خوندي دي | اړیکه: +93707065851</p>
     </footer>
 
-    <!-- Firebase SDKs -->
     <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-        import { getFirestore, collection, addDoc, getDocs, query, orderBy, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        import { getFirestore, collection, addDoc, getDocs, deleteDoc, doc, query, orderBy } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+        import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
 
         const firebaseConfig = {
             apiKey: "AIzaSyDZtKhq25p3ua6qZX__u7Pe3n-CKcoi_3E",
@@ -515,84 +675,402 @@
             measurementId: "G-BYMFQ9VXRN"
         };
 
-        const app = initializeApp(firebaseConfig);
-        const db = getFirestore(app);
+        const ADMIN_PASSWORD = "7070";
+        let isAdmin = false;
+        let currentUser = null;
+        let authMode = 'signin';
+        let currentLang = 'ps';
 
-        const defaultAds = [
-            { title: "موږ د نورو د کاروبارونو لپاره اپلیکیشنونه، ویب سایټونه او ډیټابیسونه جوړوو", category: "خدمات", price: "په مناسب قیمت او لوړ کیفیت", location: "کندهار او ټول افغانستان", icon: "💻", imageUrl: "", phone: "93707065851", vip: true },
-            { title: "ټویوټا کرولا ماډل ۲۰۱۵", category: "موټر", price: "۴۵۰,۰۰۰ افغانۍ", location: "کندهار، عینو مېنه", icon: "🚗", imageUrl: "", phone: "93707065851", vip: false },
-            { title: "آیفون ۱۴ پرو مکس (پاک)", category: "موبایل", price: "۵۲,۰۰۰ افغانۍ", location: "کابل، شهر نو", icon: "📱", imageUrl: "", phone: "93707065851", vip: false },
-            { title: "عصري کور د کرایې لپاره", category: "کورونه", price: "۱۵,۰۰۰ افغانۍ / میاشت", location: "هرات، جاده ولایت", icon: "🏠", imageUrl: "", phone: "93707065851", vip: false }
+        let db = null;
+        let auth = null;
+        try {
+            const app = initializeApp(firebaseConfig);
+            db = getFirestore(app);
+            auth = getAuth(app);
+
+            onAuthStateChanged(auth, (user) => {
+                currentUser = user;
+                updateAuthButton();
+                renderAds(adsData);
+            });
+        } catch (e) {
+            console.log("Firebase Init Error:", e);
+        }
+
+        const translations = {
+            ps: {
+                dir: "rtl",
+                postAd: "+ نوی اعلان",
+                signInUp: "👤 Sign In / Up",
+                signOutUser: "👤 وتل",
+                adminBtn: "🔐 مدیر",
+                adminLogout: "🚪 وتل (مدیر)",
+                heroTitle: "Afghan Rahimy Ads - ستاسو د باور وړ آنلاین بازار",
+                heroSub: "د موټرو، موبایلونو، کورونو، کارموندنې او مسلکي خدماتو تر ټولو لوی آنلاین مرکز",
+                searchPlaceholder: "څه شی لټوئ؟ (لکه: کرولا، آیفون، اپلیکیشن، کندهار...)",
+                searchBtn: "لټون",
+                vipBadge: "⭐ ځانګړی اعلان - Afghan Rahimy Ads",
+                vipTitle: "موږ د نورو د کاروبارونو لپاره اپلیکیشنونه، ویب سایټونه او ډیټابیسونه جوړوو!",
+                vipSub: "د خپل شرکت، دوکان یا سوداګرۍ لپاره عصري موبایل اپلیکیشن، مسلکي ویب سایټ او خوندي ډیټابیس سیستم په لوړ کیفیت جوړ کړئ.",
+                vipBtn: "💬 همدا اوس اړیکه ونیسئ",
+                catAll: "ټول اعلانات",
+                catTech: "مسلکي خدمات",
+                catCars: "موټر او وسایط",
+                catMobiles: "موبایل او الکترونیک",
+                catHomes: "کورونه او ځمکې",
+                latestAds: "تازه اعلانات",
+                contactWa: "💬 واټساپ کې اړیکه",
+                deleteBtn: "🗑️ ډیلیټ",
+                jobsTitle: "💼 د کارموندنې اعلانونه (Jobs)",
+                job1Title: "د کمپیوټر او ډیزاین کارکوونکی",
+                job1Desc: "کندهار ښار - معاش: ۱۵,۰۰۰ افغانۍ",
+                job2Title: "د پلور او مارکېټینګ استازی",
+                job2Desc: "کابل - معاش: ۲۰,۰۰۰ افغانۍ",
+                noticesTitle: "📢 مهمې خبرتیاوې او خدمات",
+                notice1Title: "د سافټویر او ویب سایټ جوړولو خدمات",
+                notice1Desc: "موږ ستاسو د کاروبار لپاره اپلیکیشنونه، ویب سایټونه او ډیټابیسونه ډیزاین او جوړوو.",
+                notice2Title: "خپل کاروبار دلته مشهور کړئ!",
+                notice2Desc: "خپل توکي او خدمات زموږ په آنلاین بازار کې په وړیا ډول ثبت کړئ.",
+                modalTitle: "نوی اعلان ثبت کړئ",
+                lblTitle: "د توکي یا خدمت نوم",
+                lblCat: "کټګوري",
+                lblPrice: "بیه (په افغانیو یا ډالرو)",
+                lblLoc: "ښار او پته",
+                lblPhone: "د واټساپ شمېره",
+                lblImg: "د توکي عکس انتخاب کړئ (اختیاري)",
+                submitAd: "اعلان خپور کړئ",
+                saving: "خوندي کېږي...",
+                cancel: "بندول",
+                adminModalTitle: "🔐 د مدیر ننوتل (Admin)",
+                lblAdminPass: "د مدیر پټنوم (Password) ولیکئ:",
+                btnAdminLogin: "ننوتل",
+                footer: "© ۲۰۲۶ Afghan Rahimy Ads - ټول حقوق خوندي دي | اړیکه: +93707065851",
+                confirmDelete: "ایا ډاډه یاست چې دا اعلان ډیلیټ کړئ؟",
+                wrongPass: "پټنوم غلط دی!",
+                adminSuccess: "تاسو د مدیر په توګه داخل شوئ! اوس کولای شئ اعلانات ډیلیټ کړئ.",
+                loginRequired: "مهرباني وکړئ لومړی په خپل ایمېل (Sign In یا Sign Up) داخل شئ ترڅو اعلان ثبت کړای شئ!",
+                authNotice: "د اعلان ثبتولو لپاره خپل ایمېل او پټنوم داخل کړئ:",
+                lblAuthEmail: "ایمېل ادرس (Email)",
+                lblAuthPass: "پټنوم (لږ تر لږه ۶ توري)",
+                confirmLogout: "ایا غواړئ له خپل ایمېل اکاونټ څخه ووځئ؟"
+            },
+            fa: {
+                dir: "rtl",
+                postAd: "+ اعلان جدید",
+                signInUp: "👤 Sign In / Up",
+                signOutUser: "👤 خروج",
+                adminBtn: "🔐 مدیر",
+                adminLogout: "🚪 خروج (مدیر)",
+                heroTitle: "Afghan Rahimy Ads - بازار آنلاین قابل اعتماد شما",
+                heroSub: "بزرگترین مرکز آنلاین موترها، موبایل‌ها، خانه‌ها، کاریابی و خدمات مسلکی",
+                searchPlaceholder: "چه چیزی جستجو می‌کنید؟ (مثلاً: کرولا، آیفون، اپلیکیشن، کندهار...)",
+                searchBtn: "جستجو",
+                vipBadge: "⭐ اعلان ویژه - Afghan Rahimy Ads",
+                vipTitle: "ما برای کسب‌وکارهای دیگر اپلیکیشن، وب‌سایت و دیتابیس می‌سازیم!",
+                vipSub: "برای شرکت، فروشگاه یا تجارت خود اپلیکیشن موبایل مدرن، وب‌سایت مسلکی و سیستم دیتابیس مطمئن با کیفیت عالی بسازید.",
+                vipBtn: "💬 همین حالا تماس بگیرید",
+                catAll: "همه اعلانات",
+                catTech: "خدمات مسلکی",
+                catCars: "موتر و وسایط",
+                catMobiles: "موبایل و الکترونیک",
+                catHomes: "خانه و زمین",
+                latestAds: "تازه‌ترین اعلانات",
+                contactWa: "💬 تماس در واتساپ",
+                deleteBtn: "🗑️ حذف",
+                jobsTitle: "💼 اعلانات کاریابی (Jobs)",
+                job1Title: "کارمند کمپیوتر و دیزاین",
+                job1Desc: "شهر کندهار - معاش: ۱۵,۰۰۰ افغانی",
+                job2Title: "نماینده فروش و بازاریابی",
+                job2Desc: "کابل - معاش: ۲۰,۰۰۰ افغانی",
+                noticesTitle: "📢 اطلاعیه‌ها و خدمات مهم",
+                notice1Title: "خدمات ساخت نرم‌افزار و وب‌سایت",
+                notice1Desc: "ما برای کسب‌وکار شما اپلیکیشن‌ها، وب‌سایت‌ها و دیتابیس‌ها را طراحی و می‌سازیم.",
+                notice2Title: "کسب‌وکار خود را اینجا مشهور سازید!",
+                notice2Desc: "اجناس و خدمات خود را در بازار آنلاین ما به صورت رایگان ثبت کنید.",
+                modalTitle: "ثبت اعلان جدید",
+                lblTitle: "نام جنس یا خدمات",
+                lblCat: "کتگوری",
+                lblPrice: "قیمت (به افغانی یا دالر)",
+                lblLoc: "شهر و آدرس",
+                lblPhone: "شماره واتساپ",
+                lblImg: "انتخاب عکس جنس (اختیاری)",
+                submitAd: "نشر اعلان",
+                saving: "در حال ذخیره...",
+                cancel: "بستن",
+                adminModalTitle: "🔐 ورود مدیر (Admin)",
+                lblAdminPass: "رمز عبور مدیر را وارد کنید:",
+                btnAdminLogin: "ورود",
+                footer: "© ۲۰۲۶ Afghan Rahimy Ads - تمامی حقوق محفوظ است | تماس: +93707065851",
+                confirmDelete: "آیا مطمئن هستید که می‌خواهید این اعلان را حذف کنید؟",
+                wrongPass: "رمز عبور اشتباه است!",
+                adminSuccess: "شما به عنوان مدیر وارد شدید! اکنون می‌توانید اعلانات را حذف کنید.",
+                loginRequired: "لطفاً ابتدا با ایمیل خود وارد شوید (Sign In / Up) تا بتوانید اعلان ثبت کنید!",
+                authNotice: "برای ثبت اعلان ایمیل و رمز عبور خود را وارد کنید:",
+                lblAuthEmail: "آدرس ایمیل (Email)",
+                lblAuthPass: "رمز عبور (حداقل ۶ حرف)",
+                confirmLogout: "آیا می‌خواهید از حساب ایمیل خود خارج شوید؟"
+            },
+            en: {
+                dir: "ltr",
+                postAd: "+ Post Ad",
+                signInUp: "👤 Sign In / Up",
+                signOutUser: "👤 Logout",
+                adminBtn: "🔐 Admin",
+                adminLogout: "🚪 Logout",
+                heroTitle: "Afghan Rahimy Ads - Your Trusted Online Marketplace",
+                heroSub: "The largest online hub for vehicles, electronics, real estate, jobs, and professional services",
+                searchPlaceholder: "What are you looking for? (e.g. Corolla, iPhone, App, Kandahar...)",
+                searchBtn: "Search",
+                vipBadge: "⭐ Featured Ad - Afghan Rahimy Ads",
+                vipTitle: "We Build Apps, Websites & Databases for Businesses!",
+                vipSub: "Get a modern mobile app, professional website, and secure database system built for your company or business.",
+                vipBtn: "💬 Contact Us Now",
+                catAll: "All Ads",
+                catTech: "Services",
+                catCars: "Vehicles",
+                catMobiles: "Electronics",
+                catHomes: "Real Estate",
+                latestAds: "Latest Advertisements",
+                contactWa: "💬 Contact on WhatsApp",
+                deleteBtn: "🗑️ Delete",
+                jobsTitle: "💼 Job Opportunities",
+                job1Title: "Computer & Graphic Designer",
+                job1Desc: "Kandahar City - Salary: 15,000 AFN",
+                job2Title: "Sales & Marketing Representative",
+                job2Desc: "Kabul - Salary: 20,000 AFN",
+                noticesTitle: "📢 Important Notices & Services",
+                notice1Title: "Software & Web Development Services",
+                notice1Desc: "We design and build custom mobile apps, websites, and databases for your business.",
+                notice2Title: "Promote Your Business Here!",
+                notice2Desc: "List your products and services for free on our online marketplace.",
+                modalTitle: "Post a New Ad",
+                lblTitle: "Item or Service Title",
+                lblCat: "Category",
+                lblPrice: "Price (AFN or USD)",
+                lblLoc: "City & Location",
+                lblPhone: "WhatsApp Number",
+                lblImg: "Select Image (Optional)",
+                submitAd: "Publish Ad",
+                saving: "Saving...",
+                cancel: "Cancel",
+                adminModalTitle: "🔐 Admin Login",
+                lblAdminPass: "Enter Admin Password:",
+                btnAdminLogin: "Login",
+                footer: "© 2026 Afghan Rahimy Ads - All Rights Reserved | Contact: +93707065851",
+                confirmDelete: "Are you sure you want to delete this ad?",
+                wrongPass: "Incorrect password!",
+                adminSuccess: "Logged in as Admin! You can now delete any post directly on the page.",
+                loginRequired: "Please Sign In or Sign Up with your email first to post an ad!",
+                authNotice: "Enter your email and password to post ads:",
+                lblAuthEmail: "Email Address",
+                lblAuthPass: "Password (min 6 characters)",
+                confirmLogout: "Do you want to sign out of your email account?"
+            }
+        };
+
+        let adsData = [
+            { id: "sample1", isSample: true, authorEmail: "admin@rahimyads.com", title: "د اپلیکیشنونو، ویب سایټونو او ډیټابیسونو جوړول", category: "خدمات", price: "مناسبه بیه", location: "کندهار او ټول افغانستان", icon: "💻", image: "", phone: "93707065851" },
+            { id: "sample2", isSample: true, authorEmail: "admin@rahimyads.com", title: "ټویوټا کرولا ماډل ۲۰۱۵ (Toyota Corolla)", category: "موټر", price: "۴۵۰,۰۰۰ افغانۍ", location: "کندهار، عینو مېنه", icon: "🚗", image: "", phone: "93707065851" },
+            { id: "sample3", isSample: true, authorEmail: "admin@rahimyads.com", title: "آیفون ۱۴ پرو مکس (iPhone 14 Pro Max)", category: "موبایل", price: "۵۲,۰۰۰ افغانۍ", location: "کابل، شهر نو", icon: "📱", image: "", phone: "93707065851" }
         ];
 
-        let allAds = [...defaultAds];
+        function updateAuthButton() {
+            const t = translations[currentLang];
+            const btn = document.getElementById('btnUserAuth');
+            if (currentUser) {
+                const shortEmail = currentUser.email.split('@')[0];
+                btn.innerText = `${t.signOutUser} (${shortEmail})`;
+                btn.classList.add('logged');
+            } else {
+                btn.innerText = t.signInUp;
+                btn.classList.remove('logged');
+            }
+        }
 
-        async function loadAds() {
-            const loadingEl = document.getElementById('loadingStatus');
+        window.openAuthModal = function() {
+            const t = translations[currentLang];
+            if (currentUser) {
+                if (confirm(t.confirmLogout)) {
+                    signOut(auth);
+                }
+            } else {
+                document.getElementById('authModal').style.display = 'flex';
+            }
+        };
+
+        window.closeAuthModal = function() {
+            document.getElementById('authModal').style.display = 'none';
+        };
+
+        window.switchAuthTab = function(mode) {
+            authMode = mode;
+            document.getElementById('tabSignIn').classList.toggle('active', mode === 'signin');
+            document.getElementById('tabSignUp').classList.toggle('active', mode === 'signup');
+            document.getElementById('btnSubmitAuth').innerText = mode === 'signin' ? 'Sign In' : 'Sign Up';
+        };
+
+        window.submitAuth = async function() {
+            const email = document.getElementById('authEmail').value.trim();
+            const pass = document.getElementById('authPass').value;
+            const btn = document.getElementById('btnSubmitAuth');
+
+            if (!email || pass.length < 6) {
+                alert("مهرباني وکړئ سم ایمېل او لږ تر لږه ۶ توري پټنوم ولیکئ! / Please enter a valid email and 6+ char password.");
+                return;
+            }
+
+            btn.disabled = true;
+            try {
+                if (authMode === 'signup') {
+                    await createUserWithEmailAndPassword(auth, email, pass);
+                } else {
+                    await signInWithEmailAndPassword(auth, email, pass);
+                }
+                closeAuthModal();
+                document.getElementById('authEmail').value = '';
+                document.getElementById('authPass').value = '';
+            } catch (error) {
+                alert("تېروتنه / Error: " + error.message);
+            }
+            btn.disabled = false;
+        };
+
+        window.handlePostAdClick = function() {
+            const t = translations[currentLang];
+            if (!currentUser && !isAdmin) {
+                alert(t.loginRequired);
+                document.getElementById('authModal').style.display = 'flex';
+                return;
+            }
+            document.getElementById('adModal').style.display = 'flex';
+        };
+
+        window.setLanguage = function(lang, btn) {
+            currentLang = lang;
+            document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            const t = translations[lang];
+            document.getElementById('mainHtml').setAttribute('dir', t.dir);
+            document.getElementById('mainHtml').setAttribute('lang', lang);
+
+            updateAuthButton();
+            document.getElementById('btnPostAd').innerText = t.postAd;
+            document.getElementById('btnAdminToggle').innerText = isAdmin ? t.adminLogout : t.adminBtn;
+            document.getElementById('heroTitle').innerText = t.heroTitle;
+            document.getElementById('heroSub').innerText = t.heroSub;
+            document.getElementById('searchInput').placeholder = t.searchPlaceholder;
+            document.getElementById('btnSearch').innerText = t.searchBtn;
+            document.getElementById('vipBadge').innerText = t.vipBadge;
+            document.getElementById('vipTitle').innerText = t.vipTitle;
+            document.getElementById('vipSub').innerText = t.vipSub;
+            document.getElementById('vipBtnText').innerText = t.vipBtn;
+            document.getElementById('catAll').innerText = t.catAll;
+            document.getElementById('catTech').innerText = t.catTech;
+            document.getElementById('catCars').innerText = t.catCars;
+            document.getElementById('catMobiles').innerText = t.catMobiles;
+            document.getElementById('catHomes').innerText = t.catHomes;
+            document.getElementById('latestAdsTitle').innerText = t.latestAds;
+            document.getElementById('jobsTitle').innerText = t.jobsTitle;
+            document.getElementById('job1Title').innerText = t.job1Title;
+            document.getElementById('job1Desc').innerText = t.job1Desc;
+            document.getElementById('job2Title').innerText = t.job2Title;
+            document.getElementById('job2Desc').innerText = t.job2Desc;
+            document.getElementById('noticesTitle').innerText = t.noticesTitle;
+            document.getElementById('notice1Title').innerText = t.notice1Title;
+            document.getElementById('notice1Desc').innerText = t.notice1Desc;
+            document.getElementById('notice2Title').innerText = t.notice2Title;
+            document.getElementById('notice2Desc').innerText = t.notice2Desc;
+            document.getElementById('modalTitle').innerText = t.modalTitle;
+            document.getElementById('lblTitle').innerText = t.lblTitle;
+            document.getElementById('lblCat').innerText = t.lblCat;
+            document.getElementById('lblPrice').innerText = t.lblPrice;
+            document.getElementById('lblLoc').innerText = t.lblLoc;
+            document.getElementById('lblPhone').innerText = t.lblPhone;
+            document.getElementById('lblImg').innerText = t.lblImg;
+            document.getElementById('submitAdBtn').innerText = t.submitAd;
+            document.getElementById('btnCancel').innerText = t.cancel;
+            document.getElementById('adminModalTitle').innerText = t.adminModalTitle;
+            document.getElementById('lblAdminPass').innerText = t.lblAdminPass;
+            document.getElementById('btnAdminLogin').innerText = t.btnAdminLogin;
+            document.getElementById('btnAdminCancel').innerText = t.cancel;
+            document.getElementById('authNotice').innerText = t.authNotice;
+            document.getElementById('lblAuthEmail').innerText = t.lblAuthEmail;
+            document.getElementById('lblAuthPass').innerText = t.lblAuthPass;
+            document.getElementById('btnCancelAuth').innerText = t.cancel;
+            document.getElementById('footerText').innerText = t.footer;
+
+            renderAds(adsData);
+        };
+
+        window.handleAdminClick = function() {
+            const t = translations[currentLang];
+            if (isAdmin) {
+                isAdmin = false;
+                const btn = document.getElementById('btnAdminToggle');
+                btn.innerText = t.adminBtn;
+                btn.classList.remove('logged-in');
+                renderAds(adsData);
+            } else {
+                document.getElementById('adminModal').style.display = 'flex';
+            }
+        };
+
+        window.closeAdminModal = function() {
+            document.getElementById('adminModal').style.display = 'none';
+            document.getElementById('adminPassInput').value = '';
+        };
+
+        window.verifyAdmin = function() {
+            const t = translations[currentLang];
+            const pass = document.getElementById('adminPassInput').value;
+            if (pass === ADMIN_PASSWORD) {
+                isAdmin = true;
+                const btn = document.getElementById('btnAdminToggle');
+                btn.innerText = t.adminLogout;
+                btn.classList.add('logged-in');
+                closeAdminModal();
+                alert(t.adminSuccess);
+                renderAds(adsData);
+            } else {
+                alert(t.wrongPass);
+            }
+        };
+
+        window.deletePost = async function(id, isSample) {
+            const t = translations[currentLang];
+            if (!confirm(t.confirmDelete)) return;
+
+            if (!isSample && db) {
+                try {
+                    await deleteDoc(doc(db, "ads", id));
+                } catch (e) {
+                    console.error("Delete error:", e);
+                }
+            }
+            adsData = adsData.filter(ad => ad.id !== id);
+            renderAds(adsData);
+        };
+
+        async function loadFirebaseAds() {
+            if (!db) {
+                renderAds(adsData);
+                return;
+            }
             try {
                 const q = query(collection(db, "ads"), orderBy("createdAt", "desc"));
                 const querySnapshot = await getDocs(q);
                 const dbAds = [];
-                querySnapshot.forEach((doc) => {
-                    dbAds.push(doc.data());
+                querySnapshot.forEach((docSnap) => {
+                    dbAds.push({ id: docSnap.id, isSample: false, ...docSnap.data() });
                 });
-                allAds = [defaultAds[0], ...dbAds, ...defaultAds.slice(1)];
-            } catch (error) {
-                console.error("Error loading from Firebase:", error);
+                adsData = [...dbAds, ...adsData];
+                renderAds(adsData);
+            } catch (err) {
+                console.log("Loading default ads:", err);
+                renderAds(adsData);
             }
-            loadingEl.style.display = 'none';
-            renderAds(allAds);
         }
-
-        window.renderAds = function(data) {
-            const grid = document.getElementById('adsGrid');
-            grid.innerHTML = '';
-            data.forEach(ad => {
-                const mediaHtml = ad.imageUrl 
-                    ? `<img src="${ad.imageUrl}" alt="${ad.title}">` 
-                    : `${ad.icon || '📦'}`;
-                const cleanPhone = (ad.phone || "93707065851").replace(/[^0-9]/g, '');
-                grid.innerHTML += `
-                    <div class="ad-card ${ad.vip ? 'vip' : ''}">
-                        <div class="ad-img">
-                            <span class="ad-badge">${ad.category}</span>
-                            ${ad.vip ? '<span class="vip-badge">⭐ ځانګړی اعلان</span>' : ''}
-                            ${mediaHtml}
-                        </div>
-                        <div class="ad-body">
-                            <h3>${ad.title}</h3>
-                            <div class="ad-price">${ad.price}</div>
-                            <p class="ad-loc">📍 ${ad.location}</p>
-                            <a href="https://wa.me/${cleanPhone}?text=سلام، ستاسو د (${ad.title}) اعلان په اړه معلومات غواړم." target="_blank" class="btn-whatsapp">💬 واټساپ کې اړیکه</a>
-                        </div>
-                    </div>
-                `;
-            });
-        };
-
-        window.filterCategory = function(cat, btn) {
-            document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
-            if (cat === 'all') {
-                renderAds(allAds);
-            } else {
-                const filtered = allAds.filter(ad => ad.category === cat);
-                renderAds(filtered);
-            }
-        };
-
-        window.filterAds = function() {
-            const term = document.getElementById('searchInput').value.toLowerCase();
-            const filtered = allAds.filter(ad =>
-                ad.title.toLowerCase().includes(term) ||
-                ad.location.toLowerCase().includes(term) ||
-                ad.category.toLowerCase().includes(term)
-            );
-            renderAds(filtered);
-        };
-
-        window.openModal = function() { document.getElementById('adModal').style.display = 'flex'; };
-        window.closeModal = function() { document.getElementById('adModal').style.display = 'none'; };
 
         function compressImage(file) {
             return new Promise((resolve) => {
@@ -604,9 +1082,9 @@
                     img.onload = () => {
                         const canvas = document.createElement('canvas');
                         const maxWidth = 600;
-                        const scale = maxWidth / img.width;
-                        canvas.width = img.width > maxWidth ? maxWidth : img.width;
-                        canvas.height = img.width > maxWidth ? img.height * scale : img.height;
+                        const scaleSize = maxWidth / img.width;
+                        canvas.width = maxWidth;
+                        canvas.height = img.height * scaleSize;
                         const ctx = canvas.getContext('2d');
                         ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
                         resolve(canvas.toDataURL('image/jpeg', 0.7));
@@ -615,64 +1093,125 @@
             });
         }
 
+        window.renderAds = function(data) {
+            const t = translations[currentLang];
+            const grid = document.getElementById('adsGrid');
+            grid.innerHTML = '';
+            data.forEach(ad => {
+                const mediaHtml = ad.image 
+                    ? `<img src="${ad.image}" alt="${ad.title}">` 
+                    : `${ad.icon || '📦'}`;
+                const canDelete = isAdmin || (currentUser && ad.authorEmail === currentUser.email && !ad.isSample);
+                const deleteHtml = canDelete 
+                    ? `<button class="delete-btn" onclick="deletePost('${ad.id}', ${ad.isSample})">${t.deleteBtn}</button>` 
+                    : '';
+                const authorHtml = ad.authorEmail ? `<div class="ad-author">✉️ ${ad.authorEmail}</div>` : '';
+                grid.innerHTML += `
+                    <div class="ad-card">
+                        <div>
+                            <div class="ad-img">
+                                <span class="ad-badge">${ad.category}</span>
+                                ${deleteHtml}
+                                ${mediaHtml}
+                            </div>
+                            <div class="ad-body">
+                                <h3>${ad.title}</h3>
+                                <div class="ad-price">${ad.price}</div>
+                                <p class="ad-loc">📍 ${ad.location}</p>
+                                ${authorHtml}
+                            </div>
+                        </div>
+                        <div style="padding: 0 1.1rem 1.1rem;">
+                            <a href="https://wa.me/${ad.phone}?text=Salam,%20${encodeURIComponent(ad.title)}" target="_blank" class="btn-whatsapp">${t.contactWa}</a>
+                        </div>
+                    </div>
+                `;
+            });
+        };
+
+        window.filterCategory = function(cat, btn) {
+            document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            if (cat === 'all') {
+                renderAds(adsData);
+            } else {
+                const filtered = adsData.filter(ad => ad.category === cat);
+                renderAds(filtered);
+            }
+        };
+
+        window.filterAds = function() {
+            const term = document.getElementById('searchInput').value.toLowerCase();
+            const filtered = adsData.filter(ad => 
+                ad.title.toLowerCase().includes(term) || 
+                ad.location.toLowerCase().includes(term) ||
+                ad.category.toLowerCase().includes(term)
+            );
+            renderAds(filtered);
+        };
+
+        window.closeModal = function() { document.getElementById('adModal').style.display = 'none'; };
+
         window.addNewAd = async function() {
-            const title = document.getElementById('adTitle').value.trim();
+            const t = translations[currentLang];
+            const title = document.getElementById('adTitle').value;
             const category = document.getElementById('adCategory').value;
-            const price = document.getElementById('adPrice').value.trim();
-            const location = document.getElementById('adLocation').value.trim();
-            const phone = document.getElementById('adPhone').value.trim() || "93707065851";
+            const price = document.getElementById('adPrice').value;
+            const location = document.getElementById('adLocation').value;
+            const phone = document.getElementById('adPhone').value || "93707065851";
             const fileInput = document.getElementById('adImageFile');
-            const submitBtn = document.getElementById('submitBtn');
+            const submitBtn = document.getElementById('submitAdBtn');
 
             if (!title || !price || !location) {
-                alert("مهرباني وکړئ ټول اړین معلومات (*) ډک کړئ!");
+                alert("Please fill in all required fields!");
                 return;
             }
 
+            submitBtn.innerText = t.saving;
             submitBtn.disabled = true;
-            submitBtn.innerText = "خپرېږي...";
 
-            let imageUrl = "";
+            let base64Image = "";
             if (fileInput.files && fileInput.files[0]) {
-                imageUrl = await compressImage(fileInput.files[0]);
+                base64Image = await compressImage(fileInput.files[0]);
             }
 
             const icons = { "موټر": "🚗", "موبایل": "📱", "کورونه": "🏠", "خدمات": "💻" };
+            const authorEmail = currentUser ? currentUser.email : "admin@rahimyads.com";
             const newAdObj = {
                 title,
                 category,
                 price,
                 location,
-                icon: icons[category] || "📦",
-                imageUrl,
                 phone,
-                vip: false
+                authorEmail,
+                image: base64Image,
+                icon: icons[category] || "📦",
+                createdAt: Date.now()
             };
 
-            try {
-                await addDoc(collection(db, "ads"), {
-                    ...newAdObj,
-                    createdAt: serverTimestamp()
-                });
-                allAds.splice(1, 0, newAdObj);
-                renderAds(allAds);
-                closeModal();
-
-                document.getElementById('adTitle').value = '';
-                document.getElementById('adPrice').value = '';
-                document.getElementById('adLocation').value = '';
-                document.getElementById('adPhone').value = '';
-                fileInput.value = '';
-            } catch (e) {
-                alert("په ډیټابیس کې د خوندي کولو پر مهال تېروتنه وشوه: " + e.message + "\nډاډ ترلاسه کړئ چې Firestore Database مو په Test Mode کې جوړ کړی وي.");
+            let savedId = "local_" + Date.now();
+            if (db) {
+                try {
+                    const docRef = await addDoc(collection(db, "ads"), newAdObj);
+                    savedId = docRef.id;
+                } catch (err) {
+                    console.log("Saved locally:", err);
+                }
             }
 
+            adsData.unshift({ id: savedId, isSample: false, ...newAdObj });
+            renderAds(adsData);
+            closeModal();
+
+            document.getElementById('adTitle').value = '';
+            document.getElementById('adPrice').value = '';
+            document.getElementById('adLocation').value = '';
+            fileInput.value = '';
+            submitBtn.innerText = t.submitAd;
             submitBtn.disabled = false;
-            submitBtn.innerText = "اعلان خپور کړئ";
         };
 
-        loadAds();
+        loadFirebaseAds();
     </script>
-
 </body>
 </html>
