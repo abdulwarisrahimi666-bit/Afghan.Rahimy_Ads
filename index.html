@@ -3,19 +3,23 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Afghan Rahimy Ads - بازار او خدمات</title>
+    <title>Afghan Rahimy Ads - ستاسو د باور وړ آنلاین بازار</title>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;600;700&family=Poppins:wght@400;600;700&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;600;700&family=Poppins:wght@400;600;700;800&display=swap');
         
         :root {
-            --primary: #2563eb;
-            --dark: #0f172a;
-            --card-bg: #1e293b;
+            --bg-main: #050814;
+            --bg-secondary: #0b1126;
+            --glass: rgba(17, 25, 54, 0.72);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --primary: #3b82f6;
+            --cyan: #06b6d4;
+            --purple: #8b5cf6;
+            --gold: #f59e0b;
+            --gold-light: #fcd34d;
             --text: #f8fafc;
             --text-muted: #94a3b8;
-            --accent: #10b981;
             --whatsapp: #25D366;
-            --gold: #f59e0b;
             --danger: #ef4444;
         }
 
@@ -23,49 +27,116 @@
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Noto Naskh Arabic', 'Poppins', Tahoma, sans-serif;
+            font-family: 'Noto Naskh Arabic', 'Poppins', sans-serif;
         }
 
         body {
-            background-color: var(--dark);
+            background-color: var(--bg-main);
             color: var(--text);
             line-height: 1.6;
+            overflow-x: hidden;
+            position: relative;
         }
 
-        /* Header */
+        /* Animated Background Glows */
+        .bg-orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(110px);
+            z-index: -1;
+            opacity: 0.45;
+            animation: floatOrb 12s infinite alternate ease-in-out;
+        }
+        .orb-1 { width: 380px; height: 380px; background: #2563eb; top: -100px; right: -80px; }
+        .orb-2 { width: 320px; height: 320px; background: #7c3aed; bottom: 10%; left: -80px; animation-delay: 3s; }
+        .orb-3 { width: 260px; height: 260px; background: #0891b2; top: 45%; right: 20%; animation-delay: 6s; }
+
+        @keyframes floatOrb {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(30px, 40px) scale(1.12); }
+        }
+
+        /* Top Dates Bar (Hijri Shamsi, Hijri Qamari, Gregorian + Live Clock) */
+        .top-dates-bar {
+            background: linear-gradient(90deg, #090d24, #131c42, #090d24);
+            border-bottom: 1px solid rgba(59, 130, 246, 0.25);
+            padding: 0.5rem 4%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            font-size: 0.85rem;
+            color: #e2e8f0;
+        }
+
+        .dates-group {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .date-pill {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 3px 10px;
+            border-radius: 20px;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .date-pill span.label { color: #38bdf8; font-weight: 600; }
+        .live-clock {
+            color: var(--gold-light);
+            font-weight: bold;
+            background: rgba(245, 158, 11, 0.12);
+            border: 1px solid rgba(245, 158, 11, 0.3);
+            padding: 3px 12px;
+            border-radius: 20px;
+        }
+
+        /* Glassmorphism Header */
         header {
-            background: rgba(15, 23, 42, 0.96);
-            backdrop-filter: blur(10px);
+            background: rgba(8, 13, 33, 0.82);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
             padding: 0.9rem 4%;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            border-bottom: 1px solid #334155;
+            border-bottom: 1px solid var(--glass-border);
             position: sticky;
             top: 0;
             z-index: 100;
             flex-wrap: wrap;
-            gap: 8px;
+            gap: 10px;
         }
 
         .logo {
-            font-size: 1.3rem;
-            font-weight: 700;
-            color: #60a5fa;
+            font-size: 1.45rem;
+            font-weight: 800;
+            background: linear-gradient(90deg, #60a5fa, #38bdf8, #fbbf24);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: flex;
+            align-items: center;
+            gap: 6px;
         }
 
         .header-controls {
             display: flex;
             align-items: center;
-            gap: 6px;
+            gap: 7px;
             flex-wrap: wrap;
         }
 
         .lang-switch {
             display: flex;
-            background: var(--card-bg);
-            border: 1px solid #475569;
-            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid var(--glass-border);
+            border-radius: 10px;
             overflow: hidden;
         }
 
@@ -73,521 +144,490 @@
             background: transparent;
             color: var(--text-muted);
             border: none;
-            padding: 0.4rem 0.6rem;
+            padding: 0.42rem 0.65rem;
             cursor: pointer;
             font-size: 0.82rem;
             font-weight: bold;
+            transition: 0.25s;
         }
 
         .lang-btn.active {
-            background: var(--primary);
+            background: linear-gradient(135deg, var(--primary), var(--cyan));
             color: white;
         }
 
-        .btn-add {
-            background: var(--accent);
-            color: #fff;
-            padding: 0.48rem 0.9rem;
+        .btn-glow {
             border: none;
-            border-radius: 8px;
+            border-radius: 10px;
+            padding: 0.5rem 0.95rem;
             font-size: 0.85rem;
-            cursor: pointer;
             font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .btn-glow:hover { transform: translateY(-2px); filter: brightness(1.1); }
+
+        .btn-add {
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: #fff;
+            box-shadow: 0 4px 15px rgba(16, 185, 129, 0.35);
         }
 
         .btn-vip-plan {
-            background: var(--gold);
-            color: #0f172a;
-            padding: 0.48rem 0.85rem;
-            border: none;
-            border-radius: 8px;
-            font-size: 0.85rem;
-            cursor: pointer;
-            font-weight: bold;
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+            color: #050814;
+            box-shadow: 0 4px 15px rgba(245, 158, 11, 0.35);
         }
 
         .btn-auth {
-            background: #1d4ed8;
+            background: linear-gradient(135deg, #3b82f6, #6366f1);
             color: white;
-            padding: 0.48rem 0.8rem;
-            border: none;
-            border-radius: 8px;
-            font-size: 0.82rem;
-            cursor: pointer;
-            font-weight: bold;
         }
-
-        .btn-auth.logged {
-            background: #0f766e;
-        }
+        .btn-auth.logged { background: linear-gradient(135deg, #0d9488, #0f766e); }
 
         .btn-admin {
-            background: #334155;
-            color: #fbbf24;
-            padding: 0.48rem 0.75rem;
-            border: 1px solid #475569;
-            border-radius: 8px;
-            font-size: 0.82rem;
-            cursor: pointer;
-            font-weight: bold;
+            background: rgba(255, 255, 255, 0.08);
+            color: var(--gold-light);
+            border: 1px solid rgba(251, 191, 36, 0.35);
         }
+        .btn-admin.logged-in { background: var(--danger); color: white; border-color: var(--danger); }
 
-        .btn-admin.logged-in {
-            background: var(--danger);
-            color: white;
-            border-color: var(--danger);
-        }
-
-        /* Hero & Search */
+        /* Hero Section */
         .hero {
             text-align: center;
-            padding: 2.8rem 5% 2rem;
-            background: radial-gradient(circle at top, #1e3a8a 0%, #0f172a 75%);
+            padding: 3.5rem 5% 2.5rem;
+            position: relative;
+        }
+
+        .hero-tag {
+            display: inline-block;
+            background: rgba(56, 189, 248, 0.12);
+            border: 1px solid rgba(56, 189, 248, 0.35);
+            color: #38bdf8;
+            padding: 4px 14px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            margin-bottom: 1rem;
         }
 
         .hero h1 {
-            font-size: 2rem;
-            margin-bottom: 0.6rem;
+            font-size: 2.4rem;
+            font-weight: 800;
+            margin-bottom: 0.8rem;
+            background: linear-gradient(to left, #ffffff, #cbd5e1, #93c5fd);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
         }
 
         .hero p {
             color: var(--text-muted);
-            max-width: 700px;
+            max-width: 720px;
             margin: auto;
+            font-size: 1.05rem;
         }
 
         .search-box {
-            max-width: 620px;
-            margin: 1.5rem auto 0;
+            max-width: 660px;
+            margin: 1.8rem auto 0;
             display: flex;
-            gap: 10px;
+            gap: 8px;
+            background: var(--glass);
+            backdrop-filter: blur(16px);
+            padding: 6px;
+            border-radius: 14px;
+            border: 1px solid rgba(96, 165, 250, 0.35);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
         }
 
         .search-box input {
             flex: 1;
-            padding: 0.85rem 1rem;
-            border-radius: 10px;
-            border: 1px solid #475569;
-            background: #0f172a;
+            padding: 0.75rem 1rem;
+            border: none;
+            background: transparent;
             color: white;
-            font-size: 0.95rem;
+            font-size: 0.98rem;
+            outline: none;
         }
 
         .search-box button {
-            padding: 0 1.4rem;
-            background: var(--primary);
+            padding: 0 1.6rem;
+            background: linear-gradient(135deg, var(--primary), var(--cyan));
             color: white;
             border: none;
             border-radius: 10px;
             cursor: pointer;
             font-weight: bold;
+            font-size: 0.95rem;
+            transition: 0.3s;
         }
 
-        /* VIP Featured Banner */
+        /* VIP Royal Banner */
         .vip-banner {
-            max-width: 1200px;
-            margin: 1.5rem auto 0.5rem;
+            max-width: 1220px;
+            margin: 1rem auto 1.5rem;
             padding: 0 5%;
         }
 
         .vip-card {
-            background: linear-gradient(135deg, #1e3a8a 0%, #172554 100%);
-            border: 2px solid var(--gold);
-            border-radius: 16px;
-            padding: 1.5rem;
+            background: linear-gradient(135deg, rgba(30, 58, 138, 0.75) 0%, rgba(15, 23, 42, 0.92) 100%);
+            backdrop-filter: blur(16px);
+            border: 2px solid transparent;
+            background-clip: padding-box;
+            position: relative;
+            border-radius: 20px;
+            padding: 1.8rem;
             display: flex;
             flex-wrap: wrap;
             align-items: center;
             justify-content: space-between;
-            gap: 1.2rem;
-            box-shadow: 0 10px 25px rgba(245, 158, 11, 0.15);
+            gap: 1.4rem;
+            box-shadow: 0 15px 35px rgba(245, 158, 11, 0.18);
+        }
+
+        .vip-card::before {
+            content: "";
+            position: absolute;
+            inset: -2px;
+            border-radius: 21px;
+            background: linear-gradient(90deg, #f59e0b, #38bdf8, #8b5cf6, #f59e0b);
+            background-size: 300% 300%;
+            z-index: -1;
+            animation: borderGlow 5s linear infinite;
+        }
+
+        @keyframes borderGlow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
         }
 
         .vip-badge {
-            background: var(--gold);
-            color: #0f172a;
-            padding: 3px 12px;
+            background: linear-gradient(135deg, #fbbf24, #d97706);
+            color: #050814;
+            padding: 4px 14px;
             border-radius: 20px;
             font-size: 0.85rem;
-            font-weight: bold;
+            font-weight: 800;
             display: inline-block;
-            margin-bottom: 0.5rem;
+            margin-bottom: 0.6rem;
         }
 
-        .vip-text h2 {
-            font-size: 1.4rem;
-            color: #fff;
-            margin-bottom: 0.3rem;
-        }
-
-        .vip-text p {
-            color: #cbd5e1;
-            font-size: 0.95rem;
-        }
+        .vip-text h2 { font-size: 1.45rem; color: #fff; margin-bottom: 0.4rem; }
+        .vip-text p { color: #cbd5e1; font-size: 0.95rem; max-width: 720px; }
 
         .vip-btn {
-            background: var(--whatsapp);
-            color: #0f172a;
+            background: linear-gradient(135deg, #25D366, #16a34a);
+            color: #050814;
             text-decoration: none;
-            padding: 0.8rem 1.4rem;
-            border-radius: 10px;
-            font-weight: bold;
-            font-size: 0.95rem;
+            padding: 0.85rem 1.5rem;
+            border-radius: 12px;
+            font-weight: 800;
+            font-size: 0.98rem;
             display: inline-flex;
             align-items: center;
             gap: 8px;
+            box-shadow: 0 8px 20px rgba(37, 211, 102, 0.35);
+            transition: 0.3s;
         }
+        .vip-btn:hover { transform: scale(1.04); }
 
         /* Categories */
         .categories {
             display: flex;
             justify-content: center;
-            gap: 0.7rem;
-            padding: 1.2rem 5%;
+            gap: 0.75rem;
+            padding: 1rem 5% 1.5rem;
             flex-wrap: wrap;
         }
 
         .cat-btn {
-            background: var(--card-bg);
+            background: var(--glass);
             color: var(--text);
-            padding: 0.55rem 1.2rem;
-            border-radius: 25px;
-            border: 1px solid #334155;
+            padding: 0.6rem 1.3rem;
+            border-radius: 30px;
+            border: 1px solid var(--glass-border);
             cursor: pointer;
-            font-size: 0.9rem;
+            font-size: 0.92rem;
+            transition: 0.3s;
         }
 
+        .cat-btn:hover { border-color: var(--cyan); }
         .cat-btn.active {
-            background: var(--primary);
-            border-color: var(--primary);
+            background: linear-gradient(135deg, var(--primary), var(--cyan));
+            border-color: transparent;
+            box-shadow: 0 5px 15px rgba(59, 130, 246, 0.4);
+            font-weight: bold;
         }
 
-        /* Main Container */
-        .container {
-            padding: 1.2rem 5%;
-            max-width: 1200px;
-            margin: auto;
-        }
-
+        /* Main Container & Cards */
+        .container { padding: 1rem 5% 2.5rem; max-width: 1220px; margin: auto; }
         .section-title {
-            font-size: 1.4rem;
-            margin-bottom: 1.3rem;
-            border-inline-start: 4px solid var(--primary);
-            padding-inline-start: 12px;
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            border-inline-start: 4px solid var(--cyan);
+            padding-inline-start: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
         }
 
-        /* Ads Grid */
         .ads-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 1.4rem;
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            gap: 1.6rem;
         }
 
         .ad-card {
-            background: var(--card-bg);
-            border-radius: 14px;
+            background: var(--glass);
+            backdrop-filter: blur(14px);
+            border-radius: 18px;
             overflow: hidden;
-            border: 1px solid #334155;
+            border: 1px solid var(--glass-border);
             display: flex;
             flex-direction: column;
             justify-content: space-between;
             position: relative;
+            transition: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        .ad-card:hover {
+            transform: translateY(-7px);
+            border-color: rgba(56, 189, 248, 0.5);
+            box-shadow: 0 18px 35px rgba(0, 0, 0, 0.5);
         }
 
         .ad-card.pinned {
             border: 2px solid var(--gold);
-            box-shadow: 0 0 18px rgba(245, 158, 11, 0.25);
+            box-shadow: 0 10px 28px rgba(245, 158, 11, 0.22);
         }
 
         .ad-img {
-            height: 185px;
-            background: #334155;
+            height: 195px;
+            background: linear-gradient(135deg, #1e293b, #0f172a);
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 3.5rem;
+            font-size: 3.8rem;
             position: relative;
             overflow: hidden;
         }
 
-        .ad-img img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
+        .ad-img img { width: 100%; height: 100%; object-fit: cover; transition: 0.4s; }
+        .ad-card:hover .ad-img img { transform: scale(1.06); }
 
         .ad-badge {
             position: absolute;
-            top: 10px;
-            inset-inline-start: 10px;
-            background: rgba(15, 23, 42, 0.88);
-            padding: 3px 10px;
-            border-radius: 6px;
+            top: 12px;
+            inset-inline-start: 12px;
+            background: rgba(5, 8, 20, 0.85);
+            backdrop-filter: blur(6px);
+            padding: 4px 11px;
+            border-radius: 8px;
             font-size: 0.8rem;
-            color: #60a5fa;
+            color: #38bdf8;
+            border: 1px solid rgba(56, 189, 248, 0.3);
             z-index: 2;
         }
 
         .pinned-tag {
             position: absolute;
-            bottom: 8px;
-            inset-inline-start: 10px;
-            background: var(--gold);
-            color: #0f172a;
-            padding: 2px 8px;
-            border-radius: 5px;
-            font-size: 0.75rem;
-            font-weight: bold;
+            bottom: 10px;
+            inset-inline-start: 12px;
+            background: linear-gradient(135deg, #fbbf24, #d97706);
+            color: #050814;
+            padding: 3px 10px;
+            border-radius: 6px;
+            font-size: 0.78rem;
+            font-weight: 800;
+            z-index: 2;
+        }
+
+        .time-badge {
+            position: absolute;
+            bottom: 10px;
+            inset-inline-end: 12px;
+            background: rgba(5, 8, 20, 0.85);
+            color: #e2e8f0;
+            padding: 3px 9px;
+            border-radius: 6px;
+            font-size: 0.76rem;
+            border: 1px solid rgba(255, 255, 255, 0.12);
             z-index: 2;
         }
 
         .admin-actions {
             position: absolute;
-            top: 10px;
-            inset-inline-end: 10px;
+            top: 12px;
+            inset-inline-end: 12px;
             display: flex;
-            gap: 5px;
+            gap: 6px;
             z-index: 5;
         }
 
-        .delete-btn {
-            background: var(--danger);
-            color: white;
-            border: none;
-            padding: 5px 9px;
-            border-radius: 6px;
-            font-size: 0.78rem;
-            font-weight: bold;
-            cursor: pointer;
-        }
+        .delete-btn { background: var(--danger); color: white; border: none; padding: 5px 9px; border-radius: 7px; font-size: 0.78rem; font-weight: bold; cursor: pointer; }
+        .pin-btn { background: var(--gold); color: #050814; border: none; padding: 5px 9px; border-radius: 7px; font-size: 0.78rem; font-weight: bold; cursor: pointer; }
 
-        .pin-btn {
-            background: var(--gold);
-            color: #0f172a;
-            border: none;
-            padding: 5px 9px;
-            border-radius: 6px;
-            font-size: 0.78rem;
-            font-weight: bold;
-            cursor: pointer;
-        }
-
-        .ad-body {
-            padding: 1.1rem;
-        }
-
-        .ad-price {
-            color: var(--accent);
-            font-size: 1.15rem;
-            font-weight: bold;
-            margin: 0.35rem 0;
-        }
-
-        .ad-loc {
-            font-size: 0.88rem;
+        .ad-body { padding: 1.2rem; }
+        .ad-body h3 { font-size: 1.15rem; margin-bottom: 0.3rem; color: #fff; }
+        .ad-price { color: #34d399; font-size: 1.2rem; font-weight: 800; margin: 0.35rem 0; }
+        .ad-meta {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            font-size: 0.85rem;
             color: var(--text-muted);
-            margin-bottom: 0.4rem;
-        }
-
-        .ad-author {
-            font-size: 0.78rem;
-            color: #64748b;
-            margin-bottom: 0.8rem;
+            margin-top: 0.6rem;
+            padding-top: 0.6rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
         }
 
         .btn-whatsapp {
             display: block;
             text-align: center;
-            background: var(--whatsapp);
-            color: #0f172a;
+            background: linear-gradient(135deg, #25D366, #16a34a);
+            color: #050814;
             text-decoration: none;
-            padding: 0.6rem;
-            border-radius: 8px;
-            font-weight: bold;
+            padding: 0.68rem;
+            border-radius: 10px;
+            font-weight: 800;
             font-size: 0.95rem;
+            transition: 0.3s;
         }
+        .btn-whatsapp:hover { filter: brightness(1.08); }
 
-        /* Extra Section */
-        .extra-section {
-            margin-top: 3.5rem;
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-            gap: 1.4rem;
-        }
-
+        /* Extra Info Boxes */
+        .extra-section { margin-top: 3.5rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
         .info-box {
-            background: var(--card-bg);
-            padding: 1.4rem;
-            border-radius: 14px;
-            border: 1px solid #334155;
+            background: var(--glass);
+            backdrop-filter: blur(14px);
+            padding: 1.5rem;
+            border-radius: 18px;
+            border: 1px solid var(--glass-border);
         }
-
-        .info-box h3 {
-            color: #60a5fa;
-            margin-bottom: 1rem;
-        }
-
-        .info-item {
-            padding: 0.75rem 0;
-            border-bottom: 1px solid #334155;
-        }
-
-        .info-item:last-child {
-            border-bottom: none;
-        }
+        .info-box h3 { color: #38bdf8; margin-bottom: 1rem; font-size: 1.2rem; }
+        .info-item { padding: 0.8rem 0; border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
+        .info-item:last-child { border-bottom: none; }
 
         /* Modals */
         .modal {
             display: none;
             position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0, 0, 0, 0.82);
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(2, 6, 23, 0.86);
+            backdrop-filter: blur(8px);
             z-index: 200;
             justify-content: center;
             align-items: center;
             padding: 1rem;
             overflow-y: auto;
         }
-
         .modal-content {
-            background: var(--card-bg);
-            padding: 1.6rem;
-            border-radius: 14px;
+            background: #0f172a;
+            padding: 1.7rem;
+            border-radius: 18px;
             width: 100%;
-            max-width: 450px;
-            border: 1px solid #475569;
+            max-width: 460px;
+            border: 1px solid rgba(96, 165, 250, 0.35);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
         }
 
-        .plan-card {
-            background: var(--dark);
-            border: 1px solid var(--gold);
-            padding: 1rem;
-            border-radius: 10px;
-            margin-bottom: 0.9rem;
-        }
+        .plan-card { background: #1e293b; border: 1px solid var(--gold); padding: 1rem; border-radius: 12px; margin-bottom: 0.9rem; }
+        .plan-card h4 { color: var(--gold-light); margin-bottom: 0.3rem; }
 
-        .plan-card h4 {
-            color: var(--gold);
-            margin-bottom: 0.3rem;
-        }
+        .auth-tabs { display: flex; gap: 8px; margin-bottom: 1.2rem; background: #1e293b; padding: 5px; border-radius: 10px; }
+        .auth-tab { flex: 1; padding: 0.55rem; border: none; background: transparent; color: var(--text-muted); border-radius: 8px; cursor: pointer; font-weight: bold; }
+        .auth-tab.active { background: var(--primary); color: white; }
 
-        .auth-tabs {
-            display: flex;
-            gap: 8px;
-            margin-bottom: 1.2rem;
-            background: var(--dark);
-            padding: 5px;
-            border-radius: 10px;
-        }
-
-        .auth-tab {
-            flex: 1;
-            padding: 0.55rem;
-            border: none;
-            background: transparent;
-            color: var(--text-muted);
-            border-radius: 7px;
-            cursor: pointer;
-            font-weight: bold;
-        }
-
-        .auth-tab.active {
-            background: var(--primary);
-            color: white;
-        }
-
-        .form-group {
-            margin-bottom: 0.9rem;
-        }
-
-        .form-group label {
-            display: block;
-            margin-bottom: 0.3rem;
-            font-size: 0.88rem;
-        }
-
+        .form-group { margin-bottom: 0.9rem; }
+        .form-group label { display: block; margin-bottom: 0.3rem; font-size: 0.88rem; color: #cbd5e1; }
         .form-group input, .form-group select {
-            width: 100%;
-            padding: 0.65rem;
-            border-radius: 8px;
-            border: 1px solid #475569;
-            background: var(--dark);
-            color: white;
+            width: 100%; padding: 0.7rem; border-radius: 10px;
+            border: 1px solid #334155; background: #1e293b; color: white; outline: none;
         }
+        .form-group input:focus { border-color: var(--cyan); }
 
-        .modal-actions {
-            display: flex;
-            gap: 10px;
-            margin-top: 1.3rem;
-        }
-
-        .btn-cancel {
-            background: #475569;
-            color: white;
-            border: none;
-            padding: 0.65rem 1.1rem;
-            border-radius: 8px;
-            cursor: pointer;
-            flex: 1;
-        }
+        .modal-actions { display: flex; gap: 10px; margin-top: 1.3rem; }
+        .btn-cancel { background: #334155; color: white; border: none; padding: 0.68rem 1.1rem; border-radius: 10px; cursor: pointer; flex: 1; font-weight: bold; }
 
         footer {
             text-align: center;
             padding: 2rem 1rem;
             margin-top: 3rem;
-            border-top: 1px solid #334155;
+            border-top: 1px solid var(--glass-border);
             color: var(--text-muted);
             font-size: 0.9rem;
+            background: rgba(5, 8, 20, 0.9);
         }
 
-        @media (max-width: 600px) {
-            .hero h1 { font-size: 1.55rem; }
-            .logo { font-size: 1.1rem; }
+        @media (max-width: 650px) {
+            .hero h1 { font-size: 1.65rem; }
+            .top-dates-bar { justify-content: center; text-align: center; }
         }
     </style>
 </head>
 <body>
 
+    <!-- Background Orbs -->
+    <div class="bg-orb orb-1"></div>
+    <div class="bg-orb orb-2"></div>
+    <div class="bg-orb orb-3"></div>
+
+    <!-- Top 3 Calendars Bar -->
+    <div class="top-dates-bar">
+        <div class="dates-group">
+            <div class="date-pill"><span class="label">☀️ هجري لمریز:</span> <span id="shamsiDate">...</span></div>
+            <div class="date-pill"><span class="label">🌙 هجري قمري:</span> <span id="qamariDate">...</span></div>
+            <div class="date-pill"><span class="label">📅 میلادي:</span> <span id="gregorianDate">...</span></div>
+        </div>
+        <div class="live-clock" id="liveClock">🕒 00:00:00</div>
+    </div>
+
+    <!-- Sticky Glass Header -->
     <header>
-        <div class="logo">🌟 Afghan Rahimy Ads</div>
+        <div class="logo">💎 Afghan Rahimy Ads</div>
         <div class="header-controls">
             <div class="lang-switch">
                 <button class="lang-btn active" onclick="setLanguage('ps', this)">پښتو</button>
                 <button class="lang-btn" onclick="setLanguage('fa', this)">دری</button>
                 <button class="lang-btn" onclick="setLanguage('en', this)">EN</button>
             </div>
-            <button class="btn-vip-plan" id="btnVipPlan" onclick="openVipModal()">⭐ VIP پلانونه</button>
-            <button class="btn-auth" id="btnUserAuth" onclick="openAuthModal()">👤 Sign In / Up</button>
-            <button class="btn-add" id="btnPostAd" onclick="handlePostAdClick()">+ نوی اعلان</button>
-            <button class="btn-admin" id="btnAdminToggle" onclick="handleAdminClick()">🔐 مدیر</button>
+            <button class="btn-glow btn-vip-plan" id="btnVipPlan" onclick="openVipModal()">⭐ VIP پلانونه</button>
+            <button class="btn-glow btn-auth" id="btnUserAuth" onclick="openAuthModal()">👤 Sign In / Up</button>
+            <button class="btn-glow btn-add" id="btnPostAd" onclick="handlePostAdClick()">+ نوی اعلان</button>
+            <button class="btn-glow btn-admin" id="btnAdminToggle" onclick="handleAdminClick()">🔐 مدیر</button>
         </div>
     </header>
 
+    <!-- Hero -->
     <section class="hero">
+        <span class="hero-tag" id="heroTag">✨ د افغانستان تر ټولو عصري ډیجیټل بازار</span>
         <h1 id="heroTitle">Afghan Rahimy Ads - ستاسو د باور وړ آنلاین بازار</h1>
-        <p id="heroSub">د موټرو، موبایلونو، کورونو، کارموندنې او مسلکي خدماتو تر ټولو لوی آنلاین مرکز</p>
+        <p id="heroSub">د موټرو، موبایلونو، کورونو، کارموندنې او مسلکي تخنیکي خدماتو تر ټولو ستر آنلاین مرکز</p>
         <div class="search-box">
             <input type="text" id="searchInput" onkeyup="filterAds()" placeholder="څه شی لټوئ؟ (لکه: کرولا، آیفون، اپلیکیشن، کندهار...)">
             <button id="btnSearch" onclick="filterAds()">لټون</button>
         </div>
     </section>
 
+    <!-- VIP Royal Banner -->
     <div class="vip-banner">
         <div class="vip-card">
             <div class="vip-text">
-                <span class="vip-badge" id="vipBadge">⭐ ځانګړی اعلان - Afghan Rahimy Ads</span>
+                <span class="vip-badge" id="vipBadge">👑 ځانګړی اعلان - Afghan Rahimy Ads</span>
                 <h2 id="vipTitle">موږ د نورو د کاروبارونو لپاره اپلیکیشنونه، ویب سایټونه او ډیټابیسونه جوړوو!</h2>
                 <p id="vipSub">د خپل شرکت، دوکان یا سوداګرۍ لپاره عصري موبایل اپلیکیشن، مسلکي ویب سایټ او خوندي ډیټابیس سیستم په لوړ کیفیت جوړ کړئ.</p>
             </div>
-            <a id="vipLink" href="https://wa.me/93707065851?text=سلام،%20غواړم%20د%20خپل%20کاروبار%20لپاره%20اپلیکیشن،%20ویب%20سایټ%20یا%20ډیټابیس%20جوړ%20کړم." target="_blank" class="vip-btn">
+            <a href="https://wa.me/93707065851?text=سلام،%20غواړم%20د%20خپل%20کاروبار%20لپاره%20اپلیکیشن،%20ویب%20سایټ%20یا%20ډیټابیس%20جوړ%20کړم." target="_blank" class="vip-btn">
                 <span id="vipBtnText">💬 همدا اوس اړیکه ونیسئ</span>
             </a>
         </div>
     </div>
 
+    <!-- Categories -->
     <div class="categories">
         <button class="cat-btn active" id="catAll" onclick="filterCategory('all', this)">ټول اعلانات</button>
         <button class="cat-btn" id="catTech" onclick="filterCategory('خدمات', this)">مسلکي خدمات</button>
@@ -596,6 +636,7 @@
         <button class="cat-btn" id="catHomes" onclick="filterCategory('کورونه', this)">کورونه او ځمکې</button>
     </div>
 
+    <!-- Ads Grid -->
     <div class="container" id="ads">
         <h2 class="section-title" id="latestAdsTitle">تازه اعلانات</h2>
         <div class="ads-grid" id="adsGrid"></div>
@@ -604,45 +645,42 @@
             <div class="info-box">
                 <h3 id="jobsTitle">💼 د کارموندنې اعلانونه (Jobs)</h3>
                 <div class="info-item">
-                    <strong id="job1Title">د کمپیوټر او ډیزاین کارکوونکی</strong>
-                    <p id="job1Desc" style="color: #94a3b8; font-size: 0.9rem;">کندهار ښار - معاش: ۱۵,۰۰۰ افغانۍ</p>
+                    <strong>د کمپیوټر او ډیزاین کارکوونکی</strong>
+                    <p style="color: #94a3b8; font-size: 0.9rem;">کندهار ښار - معاش: ۱۵,۰۰۰ افغانۍ</p>
                 </div>
                 <div class="info-item">
-                    <strong id="job2Title">د پلور او مارکېټینګ استازی</strong>
-                    <p id="job2Desc" style="color: #94a3b8; font-size: 0.9rem;">کابل - معاش: ۲۰,۰۰۰ افغانۍ</p>
+                    <strong>د پلور او مارکېټینګ استازی</strong>
+                    <p style="color: #94a3b8; font-size: 0.9rem;">کابل - معاش: ۲۰,۰۰۰ افغانۍ</p>
                 </div>
             </div>
 
             <div class="info-box">
                 <h3 id="noticesTitle">📢 مهمې خبرتیاوې او خدمات</h3>
                 <div class="info-item">
-                    <strong id="notice1Title">د سافټویر او ویب سایټ جوړولو خدمات</strong>
-                    <p id="notice1Desc" style="color: #94a3b8; font-size: 0.9rem;">موږ ستاسو د کاروبار لپاره اپلیکیشنونه، ویب سایټونه او ډیټابیسونه ډیزاین او جوړوو.</p>
+                    <strong>د سافټویر او ویب سایټ جوړولو خدمات</strong>
+                    <p style="color: #94a3b8; font-size: 0.9rem;">موږ ستاسو د کاروبار لپاره اپلیکیشنونه، ویب سایټونه او ډیټابیسونه ډیزاین او جوړوو.</p>
                 </div>
                 <div class="info-item">
-                    <strong id="notice2Title">خپل کاروبار دلته مشهور کړئ!</strong>
-                    <p id="notice2Desc" style="color: #94a3b8; font-size: 0.9rem;">خپل توکي او خدمات زموږ په آنلاین بازار کې په وړیا ډول ثبت کړئ.</p>
+                    <strong>خپل کاروبار دلته مشهور کړئ!</strong>
+                    <p style="color: #94a3b8; font-size: 0.9rem;">خپل توکي او خدمات زموږ په آنلاین بازار کې په وړیا ډول ثبت کړئ.</p>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- Modal for VIP Pricing Plans -->
+    <!-- VIP Modal -->
     <div class="modal" id="vipModal">
         <div class="modal-content">
-            <h2 id="vipModalTitle" style="margin-bottom: 0.5rem; color: var(--gold);">⭐ خپل اعلان ځانګړی (VIP) کړئ</h2>
+            <h2 id="vipModalTitle" style="margin-bottom: 0.5rem; color: var(--gold-light);">⭐ خپل اعلان ځانګړی (VIP) کړئ</h2>
             <p id="vipModalDesc" style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 1rem;">عادي اعلانات وړیا دي، خو د چټک پلور لپاره خپل اعلان د پاڼې په سر کې کلک (Pin) کړئ:</p>
-            
             <div class="plan-card">
                 <h4 id="plan1Title">🥇 اوونیز VIP پلان — ۵۰۰ افغانۍ</h4>
                 <p id="plan1Desc" style="font-size: 0.85rem; color: #cbd5e1;">ستاسو اعلان به د ۷ ورځو لپاره په طلايي چوکاټ کې د پاڼې په سر کې وي.</p>
             </div>
-
             <div class="plan-card">
                 <h4 id="plan2Title">💎 میاشتنی سوداګریز پلان — ۱,۵۰۰ افغانۍ</h4>
                 <p id="plan2Desc" style="font-size: 0.85rem; color: #cbd5e1;">ستاسو د شرکت یا دوکان لوی بېنر به د ۳۰ ورځو لپاره په لومړۍ پاڼه کې وي.</p>
             </div>
-
             <div class="modal-actions">
                 <a href="https://wa.me/93707065851?text=سلام،%20غواړم%20خپل%20اعلان%20VIP%20کړم." target="_blank" class="btn-whatsapp" style="flex: 2; padding: 0.7rem;" id="btnVipOrder">💬 واټساپ کې فرمایش ورکړئ</a>
                 <button class="btn-cancel" id="btnVipClose" onclick="closeVipModal()">بندول</button>
@@ -650,7 +688,7 @@
         </div>
     </div>
 
-    <!-- Modal for User Sign In / Sign Up -->
+    <!-- Auth Modal -->
     <div class="modal" id="authModal">
         <div class="modal-content">
             <div class="auth-tabs">
@@ -659,30 +697,30 @@
             </div>
             <p id="authNotice" style="font-size: 0.85rem; color: #94a3b8; margin-bottom: 1rem;">د اعلان ثبتولو لپاره خپل ایمېل او پټنوم داخل کړئ:</p>
             <div class="form-group">
-                <label id="lblAuthEmail">ایمېل ادرس (Email)</label>
+                <label>ایمېل ادرس (Email)</label>
                 <input type="email" id="authEmail" placeholder="example@gmail.com">
             </div>
             <div class="form-group">
-                <label id="lblAuthPass">پټنوم (لږ تر لږه ۶ توري)</label>
+                <label>پټنوم (لږ تر لږه ۶ توري)</label>
                 <input type="password" id="authPass" placeholder="••••••">
             </div>
             <div class="modal-actions">
-                <button class="btn-add" style="flex: 2;" id="btnSubmitAuth" onclick="submitAuth()">Sign In</button>
-                <button class="btn-cancel" id="btnCancelAuth" onclick="closeAuthModal()">بندول</button>
+                <button class="btn-glow btn-add" style="flex: 2; justify-content: center;" id="btnSubmitAuth" onclick="submitAuth()">Sign In</button>
+                <button class="btn-cancel" onclick="closeAuthModal()">بندول</button>
             </div>
         </div>
     </div>
 
-    <!-- Modal for New Ad -->
+    <!-- New Ad Modal -->
     <div class="modal" id="adModal">
         <div class="modal-content">
-            <h2 id="modalTitle" style="margin-bottom: 1rem;">نوی اعلان ثبت کړئ</h2>
+            <h2 style="margin-bottom: 1rem;">نوی اعلان ثبت کړئ</h2>
             <div class="form-group">
-                <label id="lblTitle">د توکي یا خدمت نوم</label>
+                <label>د توکي یا خدمت نوم</label>
                 <input type="text" id="adTitle" placeholder="Toyota Corolla 2015 / iPhone 14">
             </div>
             <div class="form-group">
-                <label id="lblCat">کټګوري</label>
+                <label>کټګوري</label>
                 <select id="adCategory">
                     <option value="خدمات">مسلکي خدمات / Services</option>
                     <option value="موټر">موټر او وسایط / Vehicles</option>
@@ -691,45 +729,45 @@
                 </select>
             </div>
             <div class="form-group">
-                <label id="lblPrice">بیه (په افغانیو یا ډالرو)</label>
+                <label>بیه (په افغانیو یا ډالرو)</label>
                 <input type="text" id="adPrice" placeholder="450,000 AFN">
             </div>
             <div class="form-group">
-                <label id="lblLoc">ښار او پته</label>
+                <label>ښار او پته</label>
                 <input type="text" id="adLocation" placeholder="Kandahar / Kabul">
             </div>
             <div class="form-group">
-                <label id="lblPhone">د واټساپ شمېره</label>
+                <label>د واټساپ شمېره</label>
                 <input type="text" id="adPhone" placeholder="93707065851">
             </div>
             <div class="form-group">
-                <label id="lblImg">د توکي عکس انتخاب کړئ (اختیاري)</label>
+                <label>د توکي عکس انتخاب کړئ (اختیاري)</label>
                 <input type="file" id="adImageFile" accept="image/*">
             </div>
             <div class="modal-actions">
-                <button class="btn-add" style="flex: 2;" id="submitAdBtn" onclick="addNewAd()">اعلان خپور کړئ</button>
-                <button class="btn-cancel" id="btnCancel" onclick="closeModal()">بندول</button>
+                <button class="btn-glow btn-add" style="flex: 2; justify-content: center;" id="submitAdBtn" onclick="addNewAd()">اعلان خپور کړئ</button>
+                <button class="btn-cancel" onclick="closeModal()">بندول</button>
             </div>
         </div>
     </div>
 
-    <!-- Modal for Admin Login -->
+    <!-- Admin Modal -->
     <div class="modal" id="adminModal">
         <div class="modal-content">
-            <h2 id="adminModalTitle" style="margin-bottom: 1rem;">🔐 د مدیر ننوتل (Admin)</h2>
+            <h2 style="margin-bottom: 1rem;">🔐 د مدیر ننوتل (Admin)</h2>
             <div class="form-group">
-                <label id="lblAdminPass">د مدیر پټنوم (Password) ولیکئ:</label>
+                <label>د مدیر پټنوم (Password) ولیکئ:</label>
                 <input type="password" id="adminPassInput" placeholder="••••••">
             </div>
             <div class="modal-actions">
-                <button class="btn-add" style="flex: 2;" id="btnAdminLogin" onclick="verifyAdmin()">ننوتل</button>
-                <button class="btn-cancel" id="btnAdminCancel" onclick="closeAdminModal()">بندول</button>
+                <button class="btn-glow btn-add" style="flex: 2; justify-content: center;" onclick="verifyAdmin()">ننوتل</button>
+                <button class="btn-cancel" onclick="closeAdminModal()">بندول</button>
             </div>
         </div>
     </div>
 
     <footer>
-        <p id="footerText">© ۲۰۲۶ Afghan Rahimy Ads - ټول حقوق خوندي دي | اړیکه: +93707065851</p>
+        <p>© ۲۰۲۶ Afghan Rahimy Ads - ټول حقوق خوندي دي | اړیکه: +93707065851</p>
     </footer>
 
     <script type="module">
@@ -737,6 +775,61 @@
         import { getFirestore, collection, addDoc, getDocs, deleteDoc, updateDoc, doc, query, orderBy } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
         import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
 
+        // 1. Three Calendars & Live Clock Logic
+        function updateThreeCalendars() {
+            const now = new Date();
+            try {
+                const shamsi = new Intl.DateTimeFormat('fa-AF-u-ca-persian', { year: 'numeric', month: 'long', day: 'numeric' }).format(now);
+                document.getElementById('shamsiDate').innerText = shamsi;
+            } catch (e) { document.getElementById('shamsiDate').innerText = "۱۴۰۵ هـ ش"; }
+
+            try {
+                const qamari = new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura', { year: 'numeric', month: 'long', day: 'numeric' }).format(now);
+                document.getElementById('qamariDate').innerText = qamari;
+            } catch (e) { document.getElementById('qamariDate').innerText = "۱۴۴۸ هـ ق"; }
+
+            const gregorian = new Intl.DateTimeFormat('en-US', { year: 'numeric', month: 'short', day: 'numeric', weekday: 'short' }).format(now);
+            document.getElementById('gregorianDate').innerText = gregorian;
+
+            const timeStr = now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+            document.getElementById('liveClock').innerText = `🕒 ${timeStr}`;
+        }
+        setInterval(updateThreeCalendars, 1000);
+        updateThreeCalendars();
+
+        // 2. Relative Time Formatter ("Time Ago" for Posts)
+        function formatTimeAgo(timestamp, lang) {
+            if (!timestamp) return lang === 'en' ? 'Recently' : 'تازه';
+            const diffSec = Math.floor((Date.now() - timestamp) / 1000);
+            const mins = Math.floor(diffSec / 60);
+            const hours = Math.floor(mins / 60);
+            const days = Math.floor(hours / 24);
+
+            if (lang === 'ps') {
+                if (mins < 1) return "همدا اوس";
+                if (mins < 60) return `${mins} دقیقې مخکې`;
+                if (hours < 24) return `${hours} ساعته مخکې`;
+                return `${days} ورځې مخکې`;
+            } else if (lang === 'fa') {
+                if (mins < 1) return "همین حالا";
+                if (mins < 60) return `${mins} دقیقه پیش`;
+                if (hours < 24) return `${hours} ساعت پیش`;
+                return `${days} روز پیش`;
+            } else {
+                if (mins < 1) return "Just now";
+                if (mins < 60) return `${mins}m ago`;
+                if (hours < 24) return `${hours}h ago`;
+                return `${days}d ago`;
+            }
+        }
+
+        function formatExactDate(timestamp) {
+            if (!timestamp) return "";
+            const d = new Date(timestamp);
+            return d.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }) + " • " + d.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+        }
+
+        // 3. Firebase Config
         const firebaseConfig = {
             apiKey: "AIzaSyDZtKhq25p3ua6qZX__u7Pe3n-CKcoi_3E",
             authDomain: "afghan-rahimy-ads.firebaseapp.com",
@@ -768,68 +861,56 @@
 
         const translations = {
             ps: {
-                dir: "rtl", vipPlanBtn: "⭐ VIP پلانونه", postAd: "+ نوی اعلان", signInUp: "👤 Sign In / Up", signOutUser: "👤 وتل",
+                dir: "rtl", heroTag: "✨ د افغانستان تر ټولو عصري ډیجیټل بازار",
+                vipPlanBtn: "⭐ VIP پلانونه", postAd: "+ نوی اعلان", signInUp: "👤 Sign In / Up", signOutUser: "👤 وتل",
                 adminBtn: "🔐 مدیر", adminLogout: "🚪 وتل (مدیر)", heroTitle: "Afghan Rahimy Ads - ستاسو د باور وړ آنلاین بازار",
-                heroSub: "د موټرو، موبایلونو، کورونو، کارموندنې او مسلکي خدماتو تر ټولو لوی آنلاین مرکز",
+                heroSub: "د موټرو، موبایلونو، کورونو، کارموندنې او مسلکي تخنیکي خدماتو تر ټولو ستر آنلاین مرکز",
                 searchPlaceholder: "څه شی لټوئ؟ (لکه: کرولا، آیفون، اپلیکیشن، کندهار...)", searchBtn: "لټون",
-                vipBadge: "⭐ ځانګړی اعلان - Afghan Rahimy Ads",
+                vipBadge: "👑 ځانګړی اعلان - Afghan Rahimy Ads",
                 vipTitle: "موږ د نورو د کاروبارونو لپاره اپلیکیشنونه، ویب سایټونه او ډیټابیسونه جوړوو!",
                 vipSub: "د خپل شرکت، دوکان یا سوداګرۍ لپاره عصري موبایل اپلیکیشن، مسلکي ویب سایټ او خوندي ډیټابیس سیستم په لوړ کیفیت جوړ کړئ.",
                 vipBtn: "💬 همدا اوس اړیکه ونیسئ", catAll: "ټول اعلانات", catTech: "مسلکي خدمات", catCars: "موټر او وسایط",
                 catMobiles: "موبایل او الکترونیک", catHomes: "کورونه او ځمکې", latestAds: "تازه اعلانات",
                 contactWa: "💬 واټساپ کې اړیکه", deleteBtn: "🗑️ ډیلیټ", pinnedTag: "⭐ VIP اعلان",
-                vipModalTitle: "⭐ خپل اعلان ځانګړی (VIP) کړئ",
-                vipModalDesc: "عادي اعلانات وړیا دي، خو د چټک پلور لپاره خپل اعلان د پاڼې په سر کې کلک (Pin) کړئ:",
-                plan1Title: "🥇 اوونیز VIP پلان — ۵۰۰ افغانۍ", plan1Desc: "ستاسو اعلان به د ۷ ورځو لپاره په طلايي چوکاټ کې د پاڼې په سر کې وي.",
-                plan2Title: "💎 میاشتنی سوداګریز پلان — ۱,۵۰۰ افغانۍ", plan2Desc: "ستاسو د شرکت یا دوکان لوی بېنر به د ۳۰ ورځو لپاره په لومړۍ پاڼه کې وي.",
-                btnVipOrder: "💬 واټساپ کې فرمایش ورکړئ", cancel: "بندول",
                 loginRequired: "مهرباني وکړئ لومړی په خپل ایمېل (Sign In یا Sign Up) داخل شئ ترڅو اعلان ثبت کړای شئ!",
                 adminSuccess: "تاسو د مدیر په توګه داخل شوئ! اوس کولای شئ اعلانات VIP یا ډیلیټ کړئ."
             },
             fa: {
-                dir: "rtl", vipPlanBtn: "⭐ پلان‌های VIP", postAd: "+ اعلان جدید", signInUp: "👤 Sign In / Up", signOutUser: "👤 خروج",
+                dir: "rtl", heroTag: "✨ مدرن‌ترین بازار دیجیتال افغانستان",
+                vipPlanBtn: "⭐ پلان‌های VIP", postAd: "+ اعلان جدید", signInUp: "👤 Sign In / Up", signOutUser: "👤 خروج",
                 adminBtn: "🔐 مدیر", adminLogout: "🚪 خروج (مدیر)", heroTitle: "Afghan Rahimy Ads - بازار آنلاین قابل اعتماد شما",
                 heroSub: "بزرگترین مرکز آنلاین موترها، موبایل‌ها، خانه‌ها، کاریابی و خدمات مسلکی",
                 searchPlaceholder: "چه چیزی جستجو می‌کنید؟ (مثلاً: کرولا، آیفون، اپلیکیشن، کندهار...)", searchBtn: "جستجو",
-                vipBadge: "⭐ اعلان ویژه - Afghan Rahimy Ads",
+                vipBadge: "👑 اعلان ویژه - Afghan Rahimy Ads",
                 vipTitle: "ما برای کسب‌وکارهای دیگر اپلیکیشن، وب‌سایت و دیتابیس می‌سازیم!",
                 vipSub: "برای شرکت، فروشگاه یا تجارت خود اپلیکیشن موبایل مدرن، وب‌سایت مسلکی و سیستم دیتابیس مطمئن با کیفیت عالی بسازید.",
                 vipBtn: "💬 همین حالا تماس بگیرید", catAll: "همه اعلانات", catTech: "خدمات مسلکی", catCars: "موتر و وسایط",
                 catMobiles: "موبایل و الکترونیک", catHomes: "خانه و زمین", latestAds: "تازه‌ترین اعلانات",
                 contactWa: "💬 تماس در واتساپ", deleteBtn: "🗑️ حذف", pinnedTag: "⭐ اعلان VIP",
-                vipModalTitle: "⭐ اعلان خود را ویژه (VIP) سازید",
-                vipModalDesc: "اعلانات عادی رایگان است، اما برای فروش سریع اعلان خود را در صدر صفحه سنجاق (Pin) کنید:",
-                plan1Title: "🥇 پلان هفته‌وار VIP — ۵۰۰ افغانی", plan1Desc: "اعلان شما به مدت ۷ روز در چوکات طلایی در صدر صفحه قرار می‌گیرد.",
-                plan2Title: "💎 پلان ماهوار تجارتی — ۱,۵۰۰ افغانی", plan2Desc: "بنر بزرگ شرکت یا فروشگاه شما به مدت ۳۰ روز در صفحه اول نمایش داده می‌شود.",
-                btnVipOrder: "💬 سفارش در واتساپ", cancel: "بستن",
                 loginRequired: "لطفاً ابتدا با ایمیل خود وارد شوید (Sign In / Up) تا بتوانید اعلان ثبت کنید!",
                 adminSuccess: "شما به عنوان مدیر وارد شدید! اکنون می‌توانید اعلانات را VIP یا حذف کنید."
             },
             en: {
-                dir: "ltr", vipPlanBtn: "⭐ VIP Plans", postAd: "+ Post Ad", signInUp: "👤 Sign In / Up", signOutUser: "👤 Logout",
+                dir: "ltr", heroTag: "✨ Afghanistan's Most Modern Digital Marketplace",
+                vipPlanBtn: "⭐ VIP Plans", postAd: "+ Post Ad", signInUp: "👤 Sign In / Up", signOutUser: "👤 Logout",
                 adminBtn: "🔐 Admin", adminLogout: "🚪 Logout", heroTitle: "Afghan Rahimy Ads - Your Trusted Online Marketplace",
-                heroSub: "The largest online hub for vehicles, electronics, real estate, jobs, and professional services",
+                heroSub: "The largest online hub for vehicles, electronics, real estate, jobs, and professional tech services",
                 searchPlaceholder: "What are you looking for? (e.g. Corolla, iPhone, App, Kandahar...)", searchBtn: "Search",
-                vipBadge: "⭐ Featured Ad - Afghan Rahimy Ads",
+                vipBadge: "👑 Featured Ad - Afghan Rahimy Ads",
                 vipTitle: "We Build Apps, Websites & Databases for Businesses!",
                 vipSub: "Get a modern mobile app, professional website, and secure database system built for your company or business.",
                 vipBtn: "💬 Contact Us Now", catAll: "All Ads", catTech: "Services", catCars: "Vehicles",
                 catMobiles: "Electronics", catHomes: "Real Estate", latestAds: "Latest Advertisements",
                 contactWa: "💬 Contact on WhatsApp", deleteBtn: "🗑️ Delete", pinnedTag: "⭐ VIP Ad",
-                vipModalTitle: "⭐ Upgrade to a VIP Ad",
-                vipModalDesc: "Regular ads are free, or pin your ad to the top of the page for faster sales:",
-                plan1Title: "🥇 Weekly VIP Plan — 500 AFN", plan1Desc: "Your ad stays pinned at the top in a gold frame for 7 days.",
-                plan2Title: "💎 Monthly Business Banner — 1,500 AFN", plan2Desc: "Feature your company banner on the homepage for 30 days.",
-                btnVipOrder: "💬 Order on WhatsApp", cancel: "Cancel",
                 loginRequired: "Please Sign In or Sign Up with your email first to post an ad!",
                 adminSuccess: "Logged in as Admin! You can now pin (VIP) or delete any post."
             }
         };
 
         let adsData = [
-            { id: "sample1", isSample: true, isPinned: true, authorEmail: "admin@rahimyads.com", title: "د اپلیکیشنونو، ویب سایټونو او ډیټابیسونو جوړول", category: "خدمات", price: "مناسبه بیه", location: "کندهار او ټول افغانستان", icon: "💻", image: "", phone: "93707065851" },
-            { id: "sample2", isSample: true, isPinned: false, authorEmail: "admin@rahimyads.com", title: "ټویوټا کرولا ماډل ۲۰۱۵ (Toyota Corolla)", category: "موټر", price: "۴۵۰,۰۰۰ افغانۍ", location: "کندهار، عینو مېنه", icon: "🚗", image: "", phone: "93707065851" },
-            { id: "sample3", isSample: true, isPinned: false, authorEmail: "admin@rahimyads.com", title: "آیفون ۱۴ پرو مکس (iPhone 14 Pro Max)", category: "موبایل", price: "۵۲,۰۰۰ افغانۍ", location: "کابل، شهر نو", icon: "📱", image: "", phone: "93707065851" }
+            { id: "sample1", isSample: true, isPinned: true, createdAt: Date.now() - 3600000, authorEmail: "admin@rahimyads.com", title: "د اپلیکیشنونو، ویب سایټونو او ډیټابیسونو جوړول", category: "خدمات", price: "مناسبه بیه", location: "کندهار او ټول افغانستان", icon: "💻", image: "", phone: "93707065851" },
+            { id: "sample2", isSample: true, isPinned: false, createdAt: Date.now() - 18000000, authorEmail: "admin@rahimyads.com", title: "ټویوټا کرولا ماډل ۲۰۱۵ (Toyota Corolla)", category: "موټر", price: "۴۵۰,۰۰۰ افغانۍ", location: "کندهار، عینو مېنه", icon: "🚗", image: "", phone: "93707065851" },
+            { id: "sample3", isSample: true, isPinned: false, createdAt: Date.now() - 86400000, authorEmail: "admin@rahimyads.com", title: "آیفون ۱۴ پرو مکس (iPhone 14 Pro Max)", category: "موبایل", price: "۵۲,۰۰۰ افغانۍ", location: "کابل، شهر نو", icon: "📱", image: "", phone: "93707065851" }
         ];
 
         window.openVipModal = () => document.getElementById('vipModal').style.display = 'flex';
@@ -888,6 +969,7 @@
             const t = translations[lang];
             document.getElementById('mainHtml').setAttribute('dir', t.dir);
             updateAuthButton();
+            document.getElementById('heroTag').innerText = t.heroTag;
             document.getElementById('btnVipPlan').innerText = t.vipPlanBtn;
             document.getElementById('btnPostAd').innerText = t.postAd;
             document.getElementById('btnAdminToggle').innerText = isAdmin ? t.adminLogout : t.adminBtn;
@@ -905,14 +987,6 @@
             document.getElementById('catMobiles').innerText = t.catMobiles;
             document.getElementById('catHomes').innerText = t.catHomes;
             document.getElementById('latestAdsTitle').innerText = t.latestAds;
-            document.getElementById('vipModalTitle').innerText = t.vipModalTitle;
-            document.getElementById('vipModalDesc').innerText = t.vipModalDesc;
-            document.getElementById('plan1Title').innerText = t.plan1Title;
-            document.getElementById('plan1Desc').innerText = t.plan1Desc;
-            document.getElementById('plan2Title').innerText = t.plan2Title;
-            document.getElementById('plan2Desc').innerText = t.plan2Desc;
-            document.getElementById('btnVipOrder').innerText = t.btnVipOrder;
-            document.getElementById('btnVipClose').innerText = t.cancel;
             renderAds(adsData);
         };
 
@@ -997,9 +1071,11 @@
             sorted.forEach(ad => {
                 const mediaHtml = ad.image ? `<img src="${ad.image}" alt="${ad.title}">` : `${ad.icon || '📦'}`;
                 const pinnedBadge = ad.isPinned ? `<span class="pinned-tag">${t.pinnedTag}</span>` : '';
+                const timeAgoText = formatTimeAgo(ad.createdAt, currentLang);
+                const exactDateText = formatExactDate(ad.createdAt);
                 const canDelete = isAdmin || (currentUser && ad.authorEmail === currentUser.email && !ad.isSample);
                 const adminBtns = `<div class="admin-actions">
-                    ${isAdmin ? `<button class="pin-btn" onclick="togglePin('${ad.id}', ${ad.isSample}, ${ad.isPinned})">⭐ VIP</button>` : ''}
+                    ${isAdmin ? `<button class="pin-btn" onclick="togglePin('${ad.id}', ${ad.isSample}, ${!!ad.isPinned})">⭐ VIP</button>` : ''}
                     ${canDelete ? `<button class="delete-btn" onclick="deletePost('${ad.id}', ${ad.isSample})">${t.deleteBtn}</button>` : ''}
                 </div>`;
                 grid.innerHTML += `
@@ -1008,17 +1084,21 @@
                             <div class="ad-img">
                                 <span class="ad-badge">${ad.category}</span>
                                 ${pinnedBadge}
+                                <span class="time-badge">⏱️ ${timeAgoText}</span>
                                 ${adminBtns}
                                 ${mediaHtml}
                             </div>
                             <div class="ad-body">
                                 <h3>${ad.title}</h3>
                                 <div class="ad-price">${ad.price}</div>
-                                <p class="ad-loc">📍 ${ad.location}</p>
-                                <div class="ad-author">✉️ ${ad.authorEmail || ''}</div>
+                                <div class="ad-meta">
+                                    <span>📍 ${ad.location}</span>
+                                    <span>🗓️ ${exactDateText}</span>
+                                    <span>✉️ ${ad.authorEmail || ''}</span>
+                                </div>
                             </div>
                         </div>
-                        <div style="padding: 0 1.1rem 1.1rem;">
+                        <div style="padding: 0 1.2rem 1.2rem;">
                             <a href="https://wa.me/${ad.phone}?text=Salam,%20${encodeURIComponent(ad.title)}" target="_blank" class="btn-whatsapp">${t.contactWa}</a>
                         </div>
                     </div>
